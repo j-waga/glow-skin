@@ -941,6 +941,88 @@ function resetDiagnosis() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
+<!-- GG-PRICES v3（2026-12-04 本人決定）：値段は「いつの値段か」を明記して載せる。「いま最安」とは書かない。
+     prices.json（週1回・木曜の受け渡し）の値段を「◯月◯日◯時の値段（週1回更新）」として価格帯の下に出す。
+     購入ボタンは差し替えない（楽天・Amazonとも検索結果のまま）。値段の行はその商品ページへのリンク。先週比は出さない。
+     noteへの案内は GG_NOTE_URL（全体）か items[id].note_url（商品ごと）が入っているときだけ出す。空なら出さない。
+     prices.json が無い・壊れている・14日より古い場合は値段を出さない（noteへの案内は出す）。 -->
+<style>.brand-header:has(.gg-live){flex-wrap:wrap}.brand-price:has(.gg-live){flex-basis:100%;margin-top:8px;white-space:normal}.brand-price .gg-live{display:block;margin-top:4px;padding-top:4px;border-top:1px dashed currentColor;font-size:.74rem;font-weight:500;line-height:1.45}
+.brand-price .gg-live b{font-weight:700}.brand-price .gg-live small{display:block;font-size:.66rem;opacity:.8}.brand-price .gg-live a{color:inherit}.brand-price .gg-shop{display:block;font-size:.7rem;font-weight:700}.brand-price a .gg-shop:after{content:' →'}.brand-price .gg-tonote{display:block;margin-top:4px;font-size:.7rem;font-weight:700}</style>
+<script>
+(function () {
+  'use strict';
+  var GG_NOTE_URL = '';   // ★集客の行に書かれる note のURL。確認が済むまで空のまま（空なら案内は出ない）
+  var MAX_AGE_MS = 14 * 864e5, MAX_FUTURE_MS = 864e5;
+  function esc(v) {
+    return String(v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function txt(v, max) { return (typeof v === 'string' && v.trim() && v.length <= max) ? v.trim() : null; }
+  function okUrl(u) { return (typeof u === 'string' && /^https:\/\/note\.com\/[^\s"'<>]+$/.test(u)) ? u : ''; }
+  // generated_at から「12月3日11時」を作る（日本時間）
+  function whenLabel(t) {
+    var d = new Date(t + 9 * 36e5);
+    return (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日' + d.getUTCHours() + '時';
+  }
+  function toNote(id, url) {
+    if (!url) return '';
+    return '<a class="gg-tonote" href="' + esc(url) + '" target="_blank" rel="noopener"'
+      + ' onclick="trackEvent(\'note_click\',{event_category:\'skindiag\',brand_id:\'' + esc(id) + '\'})">'
+      + '週1回更新のため、最安値はnoteで →</a>';
+  }
+  function apply(data) {
+    if (typeof DB === 'undefined' || !DB || !DB.profiles) return 0;
+    var items = null, when = '';
+    if (data && typeof data === 'object' && data.schema === 1 && data.items && typeof data.items === 'object' && !Array.isArray(data.items)) {
+      var t = (typeof data.generated_at === 'string') ? Date.parse(data.generated_at) : NaN, now = Date.now();
+      if (isFinite(t) && now - t <= MAX_AGE_MS && t - now <= MAX_FUTURE_MS) { items = data.items; when = whenLabel(t); }
+    }
+    var n = 0;
+    Object.keys(DB.profiles).forEach(function (id) {
+      try {
+        var p = DB.profiles[id];
+        if (!p || typeof p.price !== 'string') return;
+        var it = items && Object.prototype.hasOwnProperty.call(items, id) ? items[id] : null;
+        var noteUrl = okUrl(it && it.note_url) || okUrl(GG_NOTE_URL);
+        var live = it && it.live, body = '';
+        if (live) {
+          var product = txt(live.product, 80), media = txt(live.media, 12), total = live.total;
+          if (product && media && typeof total === 'number' && isFinite(total) && total > 0 && total < 1e7) {
+            var yen = Math.round(total).toLocaleString('ja-JP') + '円';
+            var note = txt(live.note, 20);
+            if (!note && /詰め?替え?|つめかえ|レフィル|リフィル|refill/i.test(product)) note = '詰め替え用';
+            var shipping = (note && /送料別/.test(note)) ? '（送料は地域によって異なります）' : '（送料込）';
+            body = when + 'の値段（週1回更新）：' + esc(media) + ' <b>' + yen + '</b>' + shipping;
+            var shop = txt(live.shop, 30);
+            if (shop) body += '<span class="gg-shop">' + esc(shop) + '</span>';
+            // 値段の行は、その値段だった商品ページへのリンク（利用者が自分で見て選ぶ）。購入ボタンは差し替えない
+            var url = (typeof live.url === 'string' && /^https:\/\/[^\s"'<>]+$/.test(live.url)) ? live.url : '';
+            if (url) body = '<a href="' + esc(url) + '" target="_blank" rel="sponsored nofollow noopener"'
+              + ' onclick="trackEvent(\'affiliate_click\',{event_category:\'skindiag\',brand_id:\'' + esc(id) + '\',link_type:\'price_line\'})">'
+              + body + (shop ? '' : ' →') + '</a>';
+            body += '<small>' + (note && !/送料別/.test(note) ? esc(note) + '／' : '') + esc(product) + '／値段は変わっている場合があります</small>';
+            n++;
+          }
+        }
+        var tn = toNote(id, noteUrl);
+        if (!body && !tn) return;
+        if (p.__ggBand === undefined) p.__ggBand = p.price;    // 価格帯はそのまま残す
+        p.price = p.__ggBand + '<span class="gg-live">' + body + tn + '</span>';
+      } catch (e) { /* その1件だけ捨てる */ }
+    });
+    return n;
+  }
+  window.__ggPricesApply = apply;
+  try {
+    if (!window.fetch) { apply(null); return; }
+    fetch('/prices.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { window.__ggPricesApplied = apply(d); })
+      .catch(function () { window.__ggPricesApplied = apply(null); });
+  } catch (e) {}
+})();
+</script>
 <div class="share-toast" id="shareToast"></div>
 <footer class="gfoot"><div class="gfoot-in">
 <div class="gfoot-brand">✦ Glow</div>
