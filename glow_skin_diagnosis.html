@@ -681,7 +681,7 @@ const DB = {
 
 
 // Amazonアソシエイト（検索結果へのリンク。楽天と同じ検索語を使う）
-function amzUrl(b){try{var u=(b.__ggBuy!==undefined?b.__ggBuy:b.buyUrl)||'';var m=u.match(/search\/mall\/([^\/?#]+)/);if(!m)return '';var kw=decodeURIComponent(m[1]).replace(/\+/g,' ');return 'https://www.amazon.co.jp/s?k='+encodeURIComponent(kw)+'&tag=glowstats-22';}catch(e){return '';}}
+function amzUrl(b){try{var u=b.buyUrl||'';var m=u.match(/search\/mall\/([^\/?#]+)/);if(!m)return '';var kw=decodeURIComponent(m[1]).replace(/\+/g,' ');return 'https://www.amazon.co.jp/s?k='+encodeURIComponent(kw)+'&tag=glowstats-22';}catch(e){return '';}}
 function showResult() {
   document.querySelectorAll('.step-card').forEach(c => c.classList.remove('active'));
   document.getElementById('progressWrap').style.display = 'none';
@@ -785,7 +785,7 @@ budgetPicks = brandIds.filter(id => DB.profiles[id] && cheaperAllowed.has(id) &&
         ${b.tag?`<span class="chip chip-pharma">${b.tag}</span>`:''}
       </div>
       <div class="brand-note"><span class="stars">${'★'.repeat(b.stars)+'☆'.repeat(5-b.stars)}</span>&nbsp;${b.note}</div>
-      ${b.comingSoon?`<div style="display:inline-block;margin-top:10px;padding:8px 18px;background:linear-gradient(90deg,#c9a86c,#8a6d3b);color:#fff;border-radius:20px;font-size:0.80rem;font-weight:700;">🔜 ${b.comingSoon}｜発売後に購入リンクをご案内します</div>`:(b.buyUrl?`<a href="${b.buyUrl}" target="_blank" rel="sponsored nofollow noopener" onclick="trackEvent('affiliate_click',{event_category:'skindiag',brand_id:'${id}',rank:${idx+1},link_type:'buy_button',live:${b.__ggLive?1:0},skin_type:'${skin}',concern:'${concern}',preference:'${pref}',budget:'${budget}'})" style="display:inline-block;margin-top:10px;padding:8px 20px;background:#bf0000;color:#fff;border-radius:20px;font-size:0.82rem;font-weight:700;text-decoration:none;">🛒 楽天市場で購入(PR)</a>`+` ${(function(){var au=amzUrl(b);return au?`<a href="${au}" target="_blank" rel="sponsored nofollow noopener" onclick="trackEvent('affiliate_click',{event_category:'skindiag',brand_id:'${id}',rank:${idx+1},link_type:'amazon_button',skin_type:'${skin}',concern:'${concern}',preference:'${pref}',budget:'${budget}'})" style="display:inline-block;margin-top:10px;padding:8px 20px;background:#232f3e;color:#fff;border-radius:20px;font-size:0.82rem;font-weight:700;text-decoration:none;">Amazonで見る(PR)</a>`:'';})()}`:'')}
+      ${b.comingSoon?`<div style="display:inline-block;margin-top:10px;padding:8px 18px;background:linear-gradient(90deg,#c9a86c,#8a6d3b);color:#fff;border-radius:20px;font-size:0.80rem;font-weight:700;">🔜 ${b.comingSoon}｜発売後に購入リンクをご案内します</div>`:(b.buyUrl?`<a href="${b.buyUrl}" target="_blank" rel="sponsored nofollow noopener" onclick="trackEvent('affiliate_click',{event_category:'skindiag',brand_id:'${id}',rank:${idx+1},link_type:'buy_button',skin_type:'${skin}',concern:'${concern}',preference:'${pref}',budget:'${budget}'})" style="display:inline-block;margin-top:10px;padding:8px 20px;background:#bf0000;color:#fff;border-radius:20px;font-size:0.82rem;font-weight:700;text-decoration:none;">🛒 楽天市場で購入(PR)</a>`+` ${(function(){var au=amzUrl(b);return au?`<a href="${au}" target="_blank" rel="sponsored nofollow noopener" onclick="trackEvent('affiliate_click',{event_category:'skindiag',brand_id:'${id}',rank:${idx+1},link_type:'amazon_button',skin_type:'${skin}',concern:'${concern}',preference:'${pref}',budget:'${budget}'})" style="display:inline-block;margin-top:10px;padding:8px 20px;background:#232f3e;color:#fff;border-radius:20px;font-size:0.82rem;font-weight:700;text-decoration:none;">Amazonで見る(PR)</a>`:'';})()}`:'')}
     </div>`;
   }).join('');
 
@@ -871,7 +871,7 @@ return `<div class="brand-card" style="border-left:3px solid var(--sage);">
 </div>
 <div class="brand-reason">${b.reason}</div>
 <div class="brand-note">💡 今回選んだ予算帯より手頃な価格で、同じ好みの方に人気の一品です</div>
-${b.comingSoon?`<div style="display:inline-block;margin-top:10px;padding:8px 18px;background:linear-gradient(90deg,#c9a86c,#8a6d3b);color:#fff;border-radius:20px;font-size:0.80rem;font-weight:700;">🔜 ${b.comingSoon}｜発売後に購入リンクをご案内します</div>`:(b.buyUrl?`<a href="${b.buyUrl}" target="_blank" rel="sponsored nofollow noopener" onclick="trackEvent('affiliate_click',{event_category:'skindiag',brand_id:'${id}',rank:'budget_pick',link_type:'buy_button',live:${b.__ggLive?1:0},skin_type:'${skin}',concern:'${concern}',preference:'${pref}',budget:'${budget}'})" style="display:inline-block;margin-top:10px;padding:8px 20px;background:#bf0000;color:#fff;border-radius:20px;font-size:0.82rem;font-weight:700;text-decoration:none;">🛒 楽天市場で購入(PR)</a>`+` ${(function(){var au=amzUrl(b);return au?`<a href="${au}" target="_blank" rel="sponsored nofollow noopener" onclick="trackEvent('affiliate_click',{event_category:'skindiag',brand_id:'${id}',rank:'budget_pick',link_type:'amazon_button',skin_type:'${skin}',concern:'${concern}',preference:'${pref}',budget:'${budget}'})" style="display:inline-block;margin-top:10px;padding:8px 20px;background:#232f3e;color:#fff;border-radius:20px;font-size:0.82rem;font-weight:700;text-decoration:none;">Amazonで見る(PR)</a>`:'';})()}`:'')}
+${b.comingSoon?`<div style="display:inline-block;margin-top:10px;padding:8px 18px;background:linear-gradient(90deg,#c9a86c,#8a6d3b);color:#fff;border-radius:20px;font-size:0.80rem;font-weight:700;">🔜 ${b.comingSoon}｜発売後に購入リンクをご案内します</div>`:(b.buyUrl?`<a href="${b.buyUrl}" target="_blank" rel="sponsored nofollow noopener" onclick="trackEvent('affiliate_click',{event_category:'skindiag',brand_id:'${id}',rank:'budget_pick',link_type:'buy_button',skin_type:'${skin}',concern:'${concern}',preference:'${pref}',budget:'${budget}'})" style="display:inline-block;margin-top:10px;padding:8px 20px;background:#bf0000;color:#fff;border-radius:20px;font-size:0.82rem;font-weight:700;text-decoration:none;">🛒 楽天市場で購入(PR)</a>`+` ${(function(){var au=amzUrl(b);return au?`<a href="${au}" target="_blank" rel="sponsored nofollow noopener" onclick="trackEvent('affiliate_click',{event_category:'skindiag',brand_id:'${id}',rank:'budget_pick',link_type:'amazon_button',skin_type:'${skin}',concern:'${concern}',preference:'${pref}',budget:'${budget}'})" style="display:inline-block;margin-top:10px;padding:8px 20px;background:#232f3e;color:#fff;border-radius:20px;font-size:0.82rem;font-weight:700;text-decoration:none;">Amazonで見る(PR)</a>`:'';})()}`:'')}
 </div>`;
 }).join('');
 } else {
@@ -940,98 +940,6 @@ function resetDiagnosis() {
   gtag('event', 'diagnosis_retry', { event_category: 'skindiag', event_label: 'もう一度診断' });
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-</script>
-<!-- GG-PRICES v2: prices.json があれば価格帯の下に実売1点を足す。無い・壊れている・古い場合は何もしない
-     v2 追加：shop（店名）／prev（先週の総額）／prev_note（先週比の但し書き）。いずれも任意で、無ければ出さない -->
-<style>.brand-header:has(.gg-live){flex-wrap:wrap}.brand-price:has(.gg-live){flex-basis:100%;margin-top:8px;white-space:normal}.brand-price .gg-live{display:block;margin-top:4px;padding-top:4px;border-top:1px dashed currentColor;font-size:.74rem;font-weight:500;line-height:1.45}
-.brand-price .gg-live b{font-weight:700}.brand-price .gg-live small{display:block;font-size:.66rem;opacity:.8}.brand-price .gg-live a{color:inherit}.brand-price .gg-note{display:inline-block;margin-right:6px;padding:0 6px;border:1px solid currentColor;border-radius:6px;font-style:normal;font-size:.64rem;font-weight:700}
-.brand-price .gg-shop{display:block;font-size:.7rem;font-weight:700}.brand-price .gg-diff{display:inline-block;margin-top:2px;padding:1px 7px;border:1px solid currentColor;border-radius:6px;font-size:.64rem;font-weight:700;opacity:.9}</style>
-<script>
-(function () {
-  'use strict';
-  var MAX_AGE_MS = 14 * 864e5, MAX_FUTURE_MS = 864e5;
-  function esc(v) {
-    return String(v).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-  function txt(v, max) {
-    return (typeof v === 'string' && v.trim() && v.length <= max) ? v.trim() : null;
-  }
-  function apply(data) {
-    if (typeof DB === 'undefined' || !DB || !DB.profiles) return 0;                 // [6]
-    if (!data || typeof data !== 'object' || data.schema !== 1) return 0;           // [2]
-    var items = data.items;
-    if (!items || typeof items !== 'object' || Array.isArray(items)) return 0;
-    var t = (typeof data.generated_at === 'string') ? Date.parse(data.generated_at) : NaN;
-    if (!isFinite(t)) return 0;                                                     // [3]
-    var now = Date.now();
-    if (now - t > MAX_AGE_MS) return 0;                                             // [4]
-    if (t - now > MAX_FUTURE_MS) return 0;                                          // [5]
-    var n = 0;
-    Object.keys(items).forEach(function (id) {
-      try {
-        if (!Object.prototype.hasOwnProperty.call(DB.profiles, id)) return;
-        var p = DB.profiles[id], live = items[id] && items[id].live;
-        if (!p || !live || typeof p.price !== 'string') return;
-        var product = txt(live.product, 80), media = txt(live.media, 12), at = txt(live.at_label, 24);
-        var total = live.total;
-        if (!product || !media || !at) return;
-        if (typeof total !== 'number' || !isFinite(total) || total <= 0 || total >= 1e7) return;
-        if (p.__ggBand === undefined) p.__ggBand = p.price;                        // 帯は残す
-        var yen = Math.round(total).toLocaleString('ja-JP') + '円';
-        // 備考：詰め替え等は除外せず明記する。商品名に詰め替えの語があれば note が空でも自動で付ける
-        var note = txt(live.note, 20);
-        if (!note && /詰め?替え?|つめかえ|レフィル|リフィル|refill/i.test(product)) note = '詰め替え用';
-        // note に「送料別」を含む場合は（送料込）を付けない（送料別のはずが送料込と出る矛盾を防ぐ）
-        var head = 'いま最安は ' + esc(media) + ' <b>' + yen + '</b>' + (note && /送料別/.test(note) ? '（送料は地域によって異なります）' : '（送料込）');
-        var url = (typeof live.url === 'string' && /^https:\/\/[^\s"'<>]+$/.test(live.url)) ? live.url : '';
-        // v3-a 実売リンクは計測する。付けないと「本当の商品ページが踏まれたか」が永久に分からない
-        var trk = ' onclick="trackEvent(\'affiliate_click\',{event_category:\'skindiag\',brand_id:\''
-                  + esc(id) + '\',link_type:\'LT\',live:1})"';
-        function aOpen(kind) {
-          return '<a href="' + esc(url) + '" target="_blank" rel="sponsored nofollow noopener"'
-                 + trk.replace('LT', kind) + '>';
-        }
-        if (url) head = aOpen('live_price') + head + '</a>';
-        if (note && !/送料別/.test(note)) head = '<i class="gg-note">' + esc(note) + '</i>' + head;
-        // v2-a 店名。これが無いと「どの店で買うのか」が分からない。無ければ出さないだけ
-        var shop = txt(live.shop, 30);
-        if (shop) {
-          var shopTxt = '<span class="gg-shop">' + esc(shop) + (url ? ' →' : '') + '</span>';
-          head += url ? aOpen('live_shop') + shopTxt + '</a>' : shopTxt;
-        }
-        // v2-b 先週比。⛔️値上げ/値下げの「理由」は機械で判定しない。事実（先週いくらだったか）だけ出す
-        var prev = live.prev, diff = '';
-        if (typeof prev === 'number' && isFinite(prev) && prev > 0 && prev < 1e7) {
-          var d = Math.round(total) - Math.round(prev);
-          var pYen = Math.round(prev).toLocaleString('ja-JP') + '円';
-          var dYen = Math.abs(d).toLocaleString('ja-JP') + '円';
-          diff = (d === 0) ? '先週と同じ値段です'
-               : (d < 0) ? '先週は ' + pYen + '／いまのほうが ' + dYen + '安い'
-                         : '先週は ' + pYen + '／いまのほうが ' + dYen + '高い';
-          var pn = txt(live.prev_note, 24);            // 理由は渡された文面をそのまま出す
-          if (pn) diff += '（' + esc(pn) + '）';
-          diff = '<span class="gg-diff">' + diff + '</span>';
-        }
-        // ★v3-b 購入ボタンの行き先を差し替える。従来は134本すべてが楽天の検索結果ページだった
-        if (url) { if (p.__ggBuy === undefined) p.__ggBuy = p.buyUrl || ''; p.buyUrl = url; p.__ggLive = 1; }
-        p.price = p.__ggBand + '<span class="gg-live">' + head +
-          '<small>' + esc(product) + '／' + esc(at) + '時点' + diff + '</small></span>';
-        n++;
-      } catch (e) { /* その1件だけ捨てる */ }
-    });
-    return n;
-  }
-  window.__ggPricesApply = apply;
-  try {
-    if (!window.fetch) return;
-    fetch('/prices.json', { cache: 'no-cache' })
-      .then(function (r) { return r.ok ? r.json() : null; })                      // [1]
-      .then(function (d) { window.__ggPricesApplied = apply(d); })
-      .catch(function () { window.__ggPricesApplied = 0; });
-  } catch (e) {}
-})();
 </script>
 <div class="share-toast" id="shareToast"></div>
 <footer class="gfoot"><div class="gfoot-in">
