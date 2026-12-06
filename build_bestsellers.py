@@ -218,6 +218,37 @@ HOWTO = """<ul class="howto">
 </ul>"""
 
 
+# ── 商品写真（2026-12-06 GlowGuide）：img/products に写真がある商品だけ、見出しの左に出す。リンク先はAmazonの商品ページ
+#    ⛔️楽天の画像をAmazonへのリンクに使わない。写真が無い商品（タカミ等）は見出しだけ
+ITEM_IMG = {"aestura_atobarrier365": "aestura_atobarrier365", "attenir_cleanse_oil_350": "attenir_cleanse_oil",
+            "elixir_brightening_refill": "elixir_brightening_refill", "elixir_retinopower": "elixir_retinopower",
+            "fancl_mild_cleansing_oil": "fancl_mild_cleansing_oil", "lululun_hydra_ex": "lululun_hydra_ex"}
+ITEM_IMG_CSS = (".item-head{display:flex;align-items:center;gap:14px}.item-head h1{flex:1;min-width:0}"
+                ".item-img{flex:0 0 auto;display:block;width:88px;height:88px;background:#fff;border:1px solid #eee;"
+                "border-radius:12px;overflow:hidden;line-height:0}.item-img img{width:100%;height:100%;object-fit:contain}"
+                "@media(max-width:600px){.item-img{width:68px;height:68px}.item-head{gap:10px}}")
+
+
+def h1_block(d, full):
+    h1 = f'<h1>{E(full)}は、どこで買うと安いか</h1>'
+    img = ITEM_IMG.get(d["slug"])
+    if not img or not d.get("asin"):
+        return h1
+    u = f'https://www.amazon.co.jp/dp/{d["asin"]}?tag={AMAZON_TAG}'
+    ev = f"gtag('event','affiliate_click',{{link_type:'amazon_image',event_category:'glow_item',brand_id:'{d['slug']}'}})"
+    return (f'<div class="item-head"><a class="item-img" href="{u}" target="_blank" rel="sponsored nofollow noopener" onclick="{ev}">'
+            f'<img src="/img/products/{img}.jpg" alt="{E(full)}" width="88" height="88"></a>{h1}</div>')
+
+
+def breadcrumb_ld(d, full, url):
+    """パンくずの構造化データ（2026-12-06）。⛔️Product の構造化データは入れない：値段が古いと検索結果に古い値段が出るため。"""
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Glow", "item": BASE},
+        {"@type": "ListItem", "position": 2, "name": "売れ筋の値段帳", "item": f"{BASE}glow_prices.html"},
+        {"@type": "ListItem", "position": 3, "name": full, "item": url}]}
+    return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "</script>\n"
+
+
 def btn(c):
     return f'<a class="buybtn{" q10" if c.get("media") == "Qoo10" else ""}" href="{E(c["url"])}" target="_blank" rel="sponsored nofollow noopener">{E(c.get("media", "楽天市場"))}で見る</a>'
 
@@ -326,7 +357,7 @@ def item_page(d, items, src):
     head = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + E(desc), head)
     head = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + url, head)
     head = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', "", head, flags=re.S)
-    head = head.replace("</head>", CSS + "</head>")
+    head = head.replace("</head>", CSS + "<style>" + ITEM_IMG_CSS + "</style>\n" + breadcrumb_ld(d, full, url) + "</head>")
 
     def row(c, label, is_best=False):
         ship = "送料込み" if c["incl"] else "送料は店と地域によって異なります"
@@ -363,7 +394,7 @@ def item_page(d, items, src):
 <main class="wrap">
 <p class="pr-inline">※本ページには広告（アフィリエイトリンク）を含みます。報酬の有無は掲載順位に影響していません。</p>
 <p class="crumb"><a href="/glow_prices.html#bestsellers">売れ筋の値段帳</a> ＞ {E(d["brand"])}</p>
-<h1>{E(full)}は、どこで買うと安いか</h1>
+{h1_block(d, full)}
 <p class="lead">楽天市場のスキンケア売れ筋で上位に居続けている商品です。<strong>楽天市場全体の値段を毎日2回、Qoo10の値段もあわせて、送料込みで記録</strong>しています。{E(d["about"])}</p>
 <div class="verdict">
 <div class="s">{jdt(at)}時点・送料込みの最安</div>
@@ -457,7 +488,7 @@ def extra_page(d, items, src):
     head = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + E(desc), head)
     head = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + url, head)
     head = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', "", head, flags=re.S)
-    head = head.replace("</head>", CSS + "</head>")
+    head = head.replace("</head>", CSS + "<style>" + ITEM_IMG_CSS + "</style>\n" + breadcrumb_ld(d, full, url) + "</head>")
 
     def row(c, label, is_best=False):
         ship = "送料込み" if c["incl"] else "送料は店と地域によって異なります"
@@ -503,7 +534,7 @@ def extra_page(d, items, src):
 <main class="wrap">
 <p class="pr-inline">※本ページには広告（アフィリエイトリンク）を含みます。報酬の有無は掲載順位に影響していません。</p>
 <p class="crumb"><a href="/glow_prices.html#bestsellers">売れ筋の値段帳</a> ＞ {E(d["brand"])}</p>
-<h1>{E(full)}は、どこで買うと安いか</h1>
+{h1_block(d, full)}
 <p class="lead">{E(d["about"])}<strong>楽天市場を毎日2回検索し、Qoo10の値段もあわせて、送料込みで記録</strong>しています。同じ商品名・同じ枚数（7枚入）に限って比べています。検索で見つからなかった店は比べられていないことがあります。</p>
 <div class="verdict">
 <div class="s">楽天市場 {jdt(at)}時点{qnote}・送料込みの最安</div>
