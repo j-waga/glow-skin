@@ -681,7 +681,7 @@ const DB = {
 
 
 // Amazonアソシエイト（検索結果へのリンク。楽天と同じ検索語を使う）
-function amzUrl(b){try{var u=b.buyUrl||'';var m=u.match(/search\/mall\/([^\/?#]+)/);if(!m)return '';var kw=decodeURIComponent(m[1]).replace(/\+/g,' ');return 'https://www.amazon.co.jp/s?k='+encodeURIComponent(kw)+'&tag=glowstats-22';}catch(e){return '';}}
+function amzUrl(b){try{var u=b.buyUrl||'';var m=u.match(/search\/mall\/([^\/?#]+)/);if(!m)return '';var kw=decodeURIComponent(m[1]).replace(/\+/g,' ');return 'https://www.amazon.co.jp/s?k='+encodeURIComponent(kw)+'&tag=glowhp-22';}catch(e){return '';}}
 function showResult() {
   document.querySelectorAll('.step-card').forEach(c => c.classList.remove('active'));
   document.getElementById('progressWrap').style.display = 'none';
