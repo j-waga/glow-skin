@@ -427,10 +427,6 @@
       <div class="skin-profile" id="skinProfile"></div>
     </div>
 
-    <!-- ランキング商品との相性 -->
-    <div class="section-title">✨ あなたの肌とランキング商品の相性</div>
-    <div id="rankingCards"></div>
-
     <div class="section-title">👑 おすすめブランド TOP5</div>
     <div id="brandCards"></div>
     <div class="section-title" id="budgetPickTitle" style="display:none;">💡 予算を抑えたい方へのピックアップ</div>
@@ -562,69 +558,6 @@ function trackEvent(name, params) {
 trackEvent('step_view', { event_category: 'skindiag', step: 1 });
 
 
-// ── ランキング商品データ(@cosme・Lips最新版) ──
-const RANKING_PRODUCTS = [
-  {
-    name: 'd プログラム バイタルアクト',
-    kw: 'dプログラム バイタルアクト ローション',
-    img: 'https://tshop.r10s.jp/mandtstore/cabinet/12729152/13187464/imgrc0145510008.jpg?fitin=275:275',
-    source: '@cosme 2026上半期総合大賞',
-    fit: { dry:'good', oily:'good', combo:'good', sensitive:'good', innerdry:'good', aging:'good' },
-    fitReason: {
-      good: '敏感肌特化の医薬部外品を全肌タイプに対応する低刺激処方で@cosme2026上半期総合大賞を受賞。',
-      caution: '',
-      avoid: ''
-    }
-  },
-  {
-    name: 'ソフィーナ iP 角層トリートメント 基礎化粧液',
-    kw: 'ソフィーナiP 角層トリートメント 基礎化粧液',
-    img: 'https://tshop.r10s.jp/tsuruha/cabinet/shouhin75/10163773.jpg?fitin=275:275',
-    source: '@cosme 2025年ベストコスメ アイテム賞',
-    fit: { dry:'good', oily:'good', combo:'good', sensitive:'caution', innerdry:'good', aging:'good' },
-    fitReason: {
-      good: '角層に浸透して水分保持機能の働きを補い、乾燥しがちな環境でも朝から夕方までうるおいが続く花王の化粧液。',
-      caution: '敏感肌の方は成分表を確認の上でパッチテストをおすすめします。',
-      avoid: ''
-    }
-  },
-  {
-    name: 'SK-II フェイシャル トリートメント セラム',
-    kw: 'SK-II フェイシャル トリートメント セラム',
-    img: 'https://tshop.r10s.jp/sk-ii/cabinet/item/thumb/fts/fts.jpg?fitin=275:275',
-    source: '@cosme 美容液2位(2026年7月20日発売)',
-    fit: { dry:'good', oily:'caution', combo:'good', sensitive:'caution', innerdry:'good', aging:'good' },
-    fitReason: {
-      good: '伝説のピテラ成分技術の美容液が透明感・ハリ改善に定評あり。発売前から@cosme美容液2位に急浮上。',
-      caution: '脂性肌・敏感肌の方はパッチテストが推奨。',
-      avoid: ''
-    }
-  },
-  {
-    name: 'DECORTÉ リポソームアドバンストリペアセラム',
-    kw: 'コスメデコルテ リポソーム アドバンスト リペアセラム',
-    img: 'https://tshop.r10s.jp/mycosmeticbox/cabinet/decorte/ripo-adv.jpg?fitin=275:275',
-    source: '@cosme 美容液4位(継続ランクイン)',
-    fit: { dry:'good', oily:'caution', combo:'good', sensitive:'good', innerdry:'good', aging:'good' },
-    fitReason: {
-      good: '独自リポソーム技術で成分を肌深部まで浸透。植物幹細胞エキスによるエイジングケアが百貨店層に絶大な人気。',
-      caution: 'テカりが強い脂性肌の方は使用量を調整してください。',
-      avoid: ''
-    }
-  },
-  {
-    name: 'キュレル 潤浸保湿 定着保湿オイル美容液',
-    kw: 'キュレル 潤浸保湿 定着保湿オイル美容液',
-    img: 'https://tshop.r10s.jp/kenkoukan-r/cabinet/goq001/12431_1.jpg?fitin=275:275',
-    source: '2026年9月5日発売・注目スキンケア',
-    fit: { dry:'good', oily:'avoid', combo:'caution', sensitive:'good', innerdry:'good', aging:'good' },
-    fitReason: {
-      good: 'ブランド初のオイル美容液。セラミドケアにオイルの保護膜を加えた新設計で乾燥肌・敏感肌に最適。',
-      caution: '混合肌の方はUゾーンのみに使用するのがおすすめ。',
-      avoid: '脂性肌の方はテカりを増やす可能性があるため、他のアイテムをご検討ください。'
-    }
-  },
-];
 
 // ── タブ切り替え ──
 function scrollToDiagnosis() {
@@ -757,28 +690,6 @@ const cheaperAllowed = new Set();
 budgetTiers.slice(0, currentTierIndex).forEach(t => (budgetFilter[t] || []).forEach(id => cheaperAllowed.add(id)));
 budgetPicks = brandIds.filter(id => DB.profiles[id] && cheaperAllowed.has(id) && !top5.includes(id));
 }
-
-  // ランキング商品との相性表示
-  const rc = document.getElementById('rankingCards');
-  rc.innerHTML = RANKING_PRODUCTS.map((p, idx) => {
-    const fitLevel = p.fit[skin] || 'caution';
-    const fitText = p.fitReason[fitLevel] || '';
-    const fitClass = fitLevel === 'good' ? 'fit-good' : fitLevel === 'avoid' ? 'fit-avoid' : 'fit-caution';
-    const fitIcon = fitLevel === 'good' ? '◎ 相性◎' : fitLevel === 'avoid' ? '✕ 注意' : '△ 要確認';
-    const rkU = p.kw ? 'https://hb.afl.rakuten.co.jp/hgc/50e535ae.92c750d3.50e535af.a2fe53a8/?pc=https://search.rakuten.co.jp/search/mall/' + encodeURIComponent(p.kw).replace(/%20/g, '%2B') + '/' : '';
-    const amU = p.kw ? 'https://www.amazon.co.jp/s?k=' + encodeURIComponent(p.kw) + '&tag=glowhp-22' : '';
-    const ev = (t) => `trackEvent('affiliate_click',{event_category:'skindiag',item:'ranking',rank:${idx+1},link_type:'${t}',skin_type:'${skin}'})`;
-    return `<div class="ranking-card">
-      <div class="ranking-num">${idx+1}</div>
-      ${p.img && rkU ? `<a class="ranking-img" href="${rkU}" target="_blank" rel="sponsored nofollow noopener" onclick="${ev('ranking_photo')}"><img src="${p.img}" alt="${p.name}" width="64" height="64" loading="lazy" referrerpolicy="no-referrer"></a>` : ''}
-      <div class="ranking-info">
-        <div class="ranking-name">${p.name}</div>
-        <div class="ranking-source">📊 ${p.source}</div>
-        <div class="ranking-fit ${fitClass}">${fitIcon}　${fitText}</div>
-      </div>
-        ${rkU ? `<div class="ranking-btns"><a class="rb-rk" href="${rkU}" target="_blank" rel="sponsored nofollow noopener" onclick="${ev('ranking_rakuten')}">楽天で探す(PR)</a><a class="rb-am" href="${amU}" target="_blank" rel="sponsored nofollow noopener" onclick="${ev('ranking_amazon')}">Amazonで探す(PR)</a></div>` : ''}
-    </div>`;
-  }).join('');
 
   document.getElementById('resultTitle').textContent = `${DB.skinLabel[skin]} × ${DB.concernLabel[concern]} の処方箋`;
   document.getElementById('resultDesc').textContent = `${DB.prefLabel[pref]}・予算${DB.budgetLabel[budget]}に合わせて、AlgoBeautyデータベースから、予算内で最適なブランドをTop${top5.length}選定しました。${skin === 'sensitive' && top5.length === 1 ? '敏感肌向けで、このご予算に当てはまるブランドは1件でした。予算帯を変えると候補が増えます。' : ''}`;
