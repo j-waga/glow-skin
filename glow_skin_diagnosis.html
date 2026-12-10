@@ -241,6 +241,14 @@
   .fit-good { background: var(--sage-light); color: #1e4a30; }
   .fit-caution { background: #fff8e1; color: #7a5800; }
   .fit-avoid { background: #ffeae8; color: #8b1a1a; }
+  .ranking-img { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 10px; overflow: hidden; background: #fff; border: 1px solid rgba(201,104,122,0.12); }
+  .ranking-img img { width: 64px; height: 64px; object-fit: contain; display: block; }
+  .ranking-info { min-width: 0; }
+  .ranking-card:has(.ranking-btns) { flex-wrap: wrap; }
+  .ranking-btns { flex-basis: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+  .ranking-btns a { display: block; text-align: center; padding: 8px 6px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; color: #fff; text-decoration: none; }
+  .ranking-btns .rb-rk { background: #bf0000; }
+  .ranking-btns .rb-am { background: #232f3e; }
 
   @media (max-width: 500px) { .options-grid.cols2 { grid-template-columns: 1fr; } .step-card { padding: 28px 20px; } }
 
@@ -558,6 +566,8 @@ trackEvent('step_view', { event_category: 'skindiag', step: 1 });
 const RANKING_PRODUCTS = [
   {
     name: 'd プログラム バイタルアクト',
+    kw: 'dプログラム バイタルアクト ローション',
+    img: 'https://tshop.r10s.jp/mandtstore/cabinet/12729152/13187464/imgrc0145510008.jpg?fitin=275:275',
     source: '@cosme 2026上半期総合大賞',
     fit: { dry:'good', oily:'good', combo:'good', sensitive:'good', innerdry:'good', aging:'good' },
     fitReason: {
@@ -568,6 +578,8 @@ const RANKING_PRODUCTS = [
   },
   {
     name: 'SOFINA iP 角層バリアメント化粧水',
+    kw: 'ソフィーナiP 角層 化粧水',
+    img: 'https://tshop.r10s.jp/tsuruha/cabinet/shouhin75/10163773.jpg?fitin=275:275',
     source: 'LIPSベストコスメ2025 化粧水部門1位',
     fit: { dry:'good', oily:'good', combo:'good', sensitive:'caution', innerdry:'good', aging:'good' },
     fitReason: {
@@ -578,6 +590,8 @@ const RANKING_PRODUCTS = [
   },
   {
     name: 'SK-II フェイシャル トリートメント セラム',
+    kw: 'SK-II フェイシャル トリートメント セラム',
+    img: 'https://tshop.r10s.jp/sk-ii/cabinet/item/thumb/fts/fts.jpg?fitin=275:275',
     source: '@cosme 美容液2位(2026年7月20日発売)',
     fit: { dry:'good', oily:'caution', combo:'good', sensitive:'caution', innerdry:'good', aging:'good' },
     fitReason: {
@@ -747,13 +761,18 @@ budgetPicks = brandIds.filter(id => DB.profiles[id] && cheaperAllowed.has(id) &&
     const fitText = p.fitReason[fitLevel] || '';
     const fitClass = fitLevel === 'good' ? 'fit-good' : fitLevel === 'avoid' ? 'fit-avoid' : 'fit-caution';
     const fitIcon = fitLevel === 'good' ? '◎ 相性◎' : fitLevel === 'avoid' ? '✕ 注意' : '△ 要確認';
+    const rkU = p.kw ? 'https://hb.afl.rakuten.co.jp/hgc/50e535ae.92c750d3.50e535af.a2fe53a8/?pc=https://search.rakuten.co.jp/search/mall/' + encodeURIComponent(p.kw).replace(/%20/g, '%2B') + '/' : '';
+    const amU = p.kw ? 'https://www.amazon.co.jp/s?k=' + encodeURIComponent(p.kw) + '&tag=glowhp-22' : '';
+    const ev = (t) => `trackEvent('affiliate_click',{event_category:'skindiag',item:'ranking',rank:${idx+1},link_type:'${t}',skin_type:'${skin}'})`;
     return `<div class="ranking-card">
       <div class="ranking-num">${idx+1}</div>
+      ${p.img && rkU ? `<a class="ranking-img" href="${rkU}" target="_blank" rel="sponsored nofollow noopener" onclick="${ev('ranking_photo')}"><img src="${p.img}" alt="${p.name}" width="64" height="64" loading="lazy" referrerpolicy="no-referrer"></a>` : ''}
       <div class="ranking-info">
         <div class="ranking-name">${p.name}</div>
         <div class="ranking-source">📊 ${p.source}</div>
         <div class="ranking-fit ${fitClass}">${fitIcon}　${fitText}</div>
       </div>
+        ${rkU ? `<div class="ranking-btns"><a class="rb-rk" href="${rkU}" target="_blank" rel="sponsored nofollow noopener" onclick="${ev('ranking_rakuten')}">楽天で探す(PR)</a><a class="rb-am" href="${amU}" target="_blank" rel="sponsored nofollow noopener" onclick="${ev('ranking_amazon')}">Amazonで探す(PR)</a></div>` : ''}
     </div>`;
   }).join('');
 
