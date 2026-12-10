@@ -941,13 +941,13 @@ function resetDiagnosis() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
-<!-- GG-PRICES v3（2026-12-04 本人決定）＋v3.1（2026-12-10 本人指示：値段の行に商品写真。prices.json の live.img＝楽天の画像URL）：値段は「いつの値段か」を明記して載せる。「いま最安」とは書かない。
+<!-- GG-PRICES v3（2026-12-04 本人決定）：値段は「いつの値段か」を明記して載せる。「いま最安」とは書かない。
      prices.json（週1回・木曜の受け渡し）の値段を「◯月◯日◯時の値段（週1回更新）」として価格帯の下に出す。
      購入ボタンは差し替えない（楽天・Amazonとも検索結果のまま）。値段の行はその商品ページへのリンク。先週比は出さない。
      noteへの案内は GG_NOTE_ANCHORS に番号があるブランド（診断用28品）か items[id].note_url があるときだけ出す。
      prices.json が無い・壊れている・14日より古い場合は値段を出さない（noteへの案内は出す）。 -->
 <style>.brand-header:has(.gg-live){flex-wrap:wrap}.brand-price:has(.gg-live){flex-basis:100%;margin-top:8px;white-space:normal}.brand-price .gg-live{display:block;margin-top:4px;padding-top:4px;border-top:1px dashed currentColor;font-size:.74rem;font-weight:500;line-height:1.45}
-.brand-price .gg-live .gg-img{float:left;width:44px;height:44px;object-fit:contain;background:#fff;border-radius:6px;margin:2px 8px 2px 0}.brand-price .gg-live:after{content:"";display:block;clear:both}.brand-price .gg-live b{font-weight:700}.brand-price .gg-live small{display:block;font-size:.66rem;opacity:.8}.brand-price .gg-live a{color:inherit}.brand-price .gg-shop{display:block;font-size:.7rem;font-weight:700}.brand-price a .gg-shop:after{content:' →'}.brand-price .gg-tonote{display:block;margin-top:4px;font-size:.7rem;font-weight:700}</style>
+.brand-price .gg-live b{font-weight:700}.brand-price .gg-live small{display:block;font-size:.66rem;opacity:.8}.brand-price .gg-live a{color:inherit}.brand-price .gg-shop{display:block;font-size:.7rem;font-weight:700}.brand-price a .gg-shop:after{content:' →'}.brand-price .gg-tonote{display:block;margin-top:4px;font-size:.7rem;font-weight:700}</style>
 <script>
 (function () {
   'use strict';
@@ -998,10 +998,7 @@ function resetDiagnosis() {
             var note = txt(live.note, 20);
             if (!note && /詰め?替え?|つめかえ|レフィル|リフィル|refill/i.test(product)) note = '詰め替え用';
             var shipping = (note && /送料別/.test(note)) ? '（送料は地域によって異なります）' : '（送料込）';
-            // 商品写真（GG-PRICES v3.1・2026-12-10 本人指示：商品名が長くても写真で分かるように）。楽天の画像サーバーのURLだけ通す
-            var img = (typeof live.img === 'string' && /^https:\/\/tshop\.r10s\.jp\/[^\s"'<>]+$/.test(live.img)) ? live.img : '';
             body = when + 'の値段（週1回更新）：' + esc(media) + ' <b>' + yen + '</b>' + shipping;
-            if (img) body = '<img class="gg-img" src="' + esc(img) + '" alt="' + esc(product) + '" width="44" height="44" loading="lazy" referrerpolicy="no-referrer-when-downgrade">' + body;
             var shop = txt(live.shop, 30);
             if (shop) body += '<span class="gg-shop">' + esc(shop) + '</span>';
             // 値段の行は、その値段だった商品ページへのリンク（利用者が自分で見て選ぶ）。購入ボタンは差し替えない

@@ -1,7 +1,6 @@
 {
   "schema": 1,
   "generated_at": "2026-12-10T11:12:00+09:00",
-  "prev_at": "2026-11-26T11:12:00+09:00",
   "source": "GlowGuide_価格ログ",
   "items": {
     "cosrx": {
@@ -12,8 +11,7 @@
         "at_label": "12月10日 11:01",
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00tkm5m.g1h9qbf6.g00tkm5m.g1h9rbf0/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fflytoyou%2F1059212634%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fflytoyou%2Fi%2F10001154%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "韓国コスメFly ToYou",
-        "prev": 2380,
-        "img": "https://tshop.r10s.jp/flytoyou/cabinet/cosrx/1059212634-8001fly.jpg?fitin=275:275"
+        "prev": 2380
       }
     },
     "theordinary": {
@@ -24,8 +22,7 @@
         "at_label": "12月10日 11:01",
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00tk9ym.g1h9q54c.g00tk9ym.g1h9r9b1/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Froseroseshop%2Ftheordinary_1810009%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Froseroseshop%2Fi%2F10000933%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "RoseRoseShop",
-        "prev": 1399,
-        "img": "https://tshop.r10s.jp/roseroseshop/cabinet/compass1650603931.jpg?fitin=275:275"
+        "prev": 1399
       }
     },
     "lrp": {
@@ -37,8 +34,7 @@
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00raz5m.g1h9q065.g00raz5m.g1h9rea8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flunadea%2F10006559%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flunadea%2Fi%2F10006592%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "ルーナデーア",
         "prev": 3218,
-        "prev_note": "安い店が入れ替わりました",
-        "img": "https://tshop.r10s.jp/lunadea/cabinet/05996914/imgrc0082098240.jpg?fitin=275:275"
+        "prev_note": "安い店が入れ替わりました"
       }
     },
     "sofina_ip": {
@@ -50,8 +46,7 @@
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00rxdnm.g1h9q0ec.g00rxdnm.g1h9ra59/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsian%2F412867sof%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsian%2Fi%2F10012557%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "シャン コスメディア楽天市場店",
         "prev": 2970,
-        "note": "詰め替え用",
-        "img": "https://tshop.r10s.jp/sian/cabinet/12148944/412867sof.jpg?fitin=275:275"
+        "note": "詰め替え用"
       }
     },
     "muji": {
@@ -63,8 +58,7 @@
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00uosam.g1h9qd40.g00uosam.g1h9rc1f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdragondash%2Fb0cl3t2d3v%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdragondash%2Fi%2F10190416%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "DragonDash楽天市場店",
         "prev": 1459,
-        "prev_note": "前回はYahoo!の価格でした",
-        "img": "https://tshop.r10s.jp/dragondash/cabinet/rakuv213_5025/b0cl3t2d3v00.jpg?fitin=275:275"
+        "prev_note": "前回はYahoo!の価格でした"
       }
     },
     "muji_age": {
@@ -76,8 +70,7 @@
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00tkjtm.g1h9q00b.g00tkjtm.g1h9r763/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjatakana%2Fd-item-b0cssps4b6%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjatakana%2Fi%2F10007425%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "ショップ ひまわり",
         "prev": 2980,
-        "prev_note": "前回はYahoo!の価格でした",
-        "img": "https://tshop.r10s.jp/jatakana/cabinet/batch5/pure-4350.jpg?fitin=275:275"
+        "prev_note": "前回はYahoo!の価格でした"
       }
     },
     "muji_clear": {
@@ -89,8 +82,7 @@
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00ux42m.g1h9qe69.g00ux42m.g1h9re74/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsinasahismile%2Fb0d86txklj%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsinasahismile%2Fi%2F10075476%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "シンアサヒスマイル楽天市場店",
         "prev": 2321,
-        "prev_note": "前回はYahoo!の価格でした",
-        "img": "https://tshop.r10s.jp/sinasahismile/cabinet/rakuv213_5031/b0d86txklj00.jpg?fitin=275:275"
+        "prev_note": "前回はYahoo!の価格でした"
       }
     },
     "laneige": {
@@ -101,8 +93,7 @@
         "at_label": "12月10日 11:01",
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00rybkm.g1h9qdcc.g00rybkm.g1h9r1f0/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnet-cosmeleaf%2F8809643053273%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnet-cosmeleaf%2Fi%2F10012807%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "コスメリーフ",
-        "prev": 2080,
-        "img": "https://tshop.r10s.jp/net-cosmeleaf/cabinet/laneige/8809643053273.jpg?fitin=275:275"
+        "prev": 2080
       }
     },
     "obagi": {
@@ -114,8 +105,7 @@
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00u1ixm.g1h9q7d6.g00u1ixm.g1h9r081/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdaikisone%2Fobagi9921%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdaikisone%2Fi%2F10012513%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "ダイキ楽天市場店",
         "prev": 2840,
-        "prev_note": "安い店が入れ替わりました",
-        "img": "https://tshop.r10s.jp/daikisone/cabinet/o/obagi9921_001.jpg?fitin=275:275"
+        "prev_note": "安い店が入れ替わりました"
       }
     },
     "pola": {
@@ -127,8 +117,7 @@
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00ri8cm.g1h9q166.g00ri8cm.g1h9rd87/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmiryoku%2F30926%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmiryoku%2Fi%2F10015887%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "ビューティー銀座",
         "prev": 10480,
-        "prev_note": "安い店が入れ替わりました",
-        "img": "https://tshop.r10s.jp/miryoku/cabinet/03088786/03262569/09525037/30926.jpg?fitin=275:275"
+        "prev_note": "安い店が入れ替わりました"
       }
     },
     "curel": {
@@ -139,8 +128,7 @@
         "at_label": "12月10日 11:01",
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00tlidm.g1h9q3fd.g00tlidm.g1h9r4b9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsunglow%2F4901301236180%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsunglow%2Fi%2F10006001%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "NITIRAKUYA",
-        "prev": 1923,
-        "img": "https://tshop.r10s.jp/sunglow/cabinet/260629_1/4901301236180_1.jpg?fitin=275:275"
+        "prev": 1923
       }
     },
     "clinique": {
@@ -152,8 +140,7 @@
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00qc51m.g1h9q681.g00qc51m.g1h9rbc2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fper-bestone%2F1012737200%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fper-bestone%2Fi%2F10023121%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "コスメ・香水のベストワン",
         "prev": 2803,
-        "prev_note": "安い店が入れ替わりました",
-        "img": "https://tshop.r10s.jp/per-bestone/cabinet/10127/1012737200.jpg?fitin=275:275"
+        "prev_note": "安い店が入れ替わりました"
       }
     },
     "anua": {
@@ -164,8 +151,7 @@
         "at_label": "12月10日 11:01",
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00tx9am.g1h9q0bc.g00tx9am.g1h9r65a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsuzuyaebisudo%2Fr-anua-heartleaf-77%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsuzuyaebisudo%2Fi%2F10000631%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "すずや恵比寿堂",
-        "prev": 2280,
-        "img": "https://tshop.r10s.jp/suzuyaebisudo/cabinet/product/item02/imgrc0125682151.jpg?fitin=275:275"
+        "prev": 2280
       }
     },
     "iope": {
@@ -176,8 +162,7 @@
         "at_label": "12月10日 11:01",
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00toz3m.g1h9q630.g00toz3m.g1h9r5ae/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftowbworld%2Ftowb-0810-3%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftowbworld%2Fi%2F10001456%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "TOWBWORLD",
-        "prev": 5800,
-        "img": "https://tshop.r10s.jp/towbworld/cabinet/07583972/07788486/imgrc0102513411.jpg?fitin=275:275"
+        "prev": 5800
       }
     },
     "cerave": {
@@ -189,8 +174,7 @@
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00ux1bm.g1h9q5b7.g00ux1bm.g1h9r64f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcbbtre%2Fwm-53751%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fcbbtre%2Fi%2F10005481%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "CMG海外トレンドショップ",
         "prev": 1449,
-        "note": "送料別・要確認",
-        "img": "https://tshop.r10s.jp/cbbtre/cabinet/item/wm_52001-54000/wm-53751.jpg?fitin=275:275"
+        "note": "送料別・要確認"
       }
     },
     "etvos": {
@@ -202,8 +186,7 @@
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00uuc4m.g1h9qf6e.g00uuc4m.g1h9r3e2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcosmeitsumi%2Fetvos6571%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fcosmeitsumi%2Fi%2F10006780%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "コスメイツミ",
         "prev": 3226,
-        "prev_note": "安い店が入れ替わりました",
-        "img": "https://tshop.r10s.jp/cosmeitsumi/cabinet/n/etvos6571_001.jpg?fitin=275:275"
+        "prev_note": "安い店が入れ替わりました"
       }
     },
     "chifure": {
@@ -213,8 +196,7 @@
         "total": 900,
         "at_label": "12月10日 11:12",
         "shop": "Goodsaniaマック土居店2ndstore",
-        "prev": 900,
-        "img": "https://tshop.r10s.jp/r-kojima/cabinet/n0000000661/4974972287515_1.jpg?fitin=275:275"
+        "prev": 900
       }
     },
     "hadalabo": {
@@ -226,8 +208,7 @@
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00swq7m.g1h9q2d6.g00swq7m.g1h9r082/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnafco%2Fn20733391%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnafco%2Fi%2F10005930%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "ホームプラザナフコ楽天市場店",
         "prev": 780,
-        "note": "詰め替え用",
-        "img": "https://tshop.r10s.jp/nafco/cabinet/item298/n20733391_1.jpg?fitin=275:275"
+        "note": "詰め替え用"
       }
     },
     "decorte": {
@@ -238,8 +219,7 @@
         "at_label": "12月10日 11:01",
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00t5ukm.g1h9qfbf.g00t5ukm.g1h9r7d2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhappylifestyleshop%2Fmic12l-17-1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhappylifestyleshop%2Fi%2F10132417%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "ハッピーライフスタイルショップ",
-        "prev": 6450,
-        "img": "https://tshop.r10s.jp/happylifestyleshop/cabinet/06814579/12101562/4971710517187-01.jpg?fitin=275:275"
+        "prev": 6450
       }
     },
     "minon": {
@@ -250,8 +230,7 @@
         "at_label": "12月10日 11:01",
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00u1ixm.g1h9q7d6.g00u1ixm.g1h9r081/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdaikisone%2Fminon0335%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdaikisone%2Fi%2F10010901%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "ダイキ楽天市場店",
-        "prev": 1862,
-        "img": "https://tshop.r10s.jp/daikisone/cabinet/l/minon0335_001.jpg?fitin=275:275"
+        "prev": 1862
       }
     },
     "transino": {
@@ -261,8 +240,7 @@
         "total": 2811,
         "at_label": "12月10日 11:12",
         "shop": "くすりのレデイハートショップnice",
-        "prev": 2811,
-        "img": "https://tshop.r10s.jp/ladydrugplus/cabinet/pic2767/4987107673473_1.jpg?fitin=275:275"
+        "prev": 2811
       }
     },
     "arouge": {
@@ -273,8 +251,7 @@
         "at_label": "12月10日 11:01",
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00r22fm.g1h9q6ee.g00r22fm.g1h9r98e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fds-kotobukiya%2F4987305035257-1-a%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fds-kotobukiya%2Fi%2F10023396%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "DS コトブキヤ",
-        "prev": 2100,
-        "img": "https://tshop.r10s.jp/ds-kotobukiya/cabinet/12908948/4987305035257_6.jpg?fitin=275:275"
+        "prev": 2100
       }
     },
     "astalift": {
@@ -287,8 +264,7 @@
         "shop": "おしゃれcafe楽天市場店",
         "prev": 3570,
         "note": "詰め替え用",
-        "prev_note": "安い店が入れ替わりました",
-        "img": "https://tshop.r10s.jp/osharecafe/cabinet/product/ast_images/6055754.jpg?fitin=275:275"
+        "prev_note": "安い店が入れ替わりました"
       }
     },
     "sulwhasoo": {
@@ -299,8 +275,7 @@
         "at_label": "12月10日 11:12",
         "shop": "KSCO",
         "prev": 9900,
-        "prev_note": "前回は楽天の価格でした",
-        "img": "https://tshop.r10s.jp/flytoyou/cabinet/sulwhasoo/1143376862-8001fly.jpg?fitin=275:275"
+        "prev_note": "前回は楽天の価格でした"
       }
     },
     "adryS": {
@@ -311,8 +286,7 @@
         "at_label": "12月10日 11:01",
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00t7cgm.g1h9q8fa.g00t7cgm.g1h9rcfe/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftaisho-directshop%2F1000411%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftaisho-directshop%2Fi%2F10000602%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "大正製薬ダイレクト楽天市場店",
-        "prev": 3850,
-        "img": "https://tshop.r10s.jp/taisho-directshop/cabinet/tmb/433_adrys.jpg?fitin=275:275"
+        "prev": 3850
       }
     },
     "melanocc": {
@@ -323,8 +297,7 @@
         "at_label": "12月10日 11:01",
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00swq7m.g1h9q2d6.g00swq7m.g1h9r082/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnafco%2Fn24101325%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnafco%2Fi%2F10373313%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "ホームプラザナフコ楽天市場店",
-        "prev": 880,
-        "img": "https://tshop.r10s.jp/nafco/cabinet/item317/n24101325_1.jpg?fitin=275:275"
+        "prev": 880
       }
     },
     "biore": {
@@ -335,8 +308,7 @@
         "at_label": "12月10日 11:01",
         "url": "https://hb.afl.rakuten.co.jp/hgc/g00swq7m.g1h9q2d6.g00swq7m.g1h9r082/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnafco%2Fn23826922%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnafco%2Fi%2F10343450%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
         "shop": "ホームプラザナフコ楽天市場店",
-        "prev": 968,
-        "img": "https://tshop.r10s.jp/nafco/cabinet/item299/n23826922_1.jpg?fitin=275:275"
+        "prev": 968
       }
     }
   }

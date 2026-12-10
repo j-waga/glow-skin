@@ -43,15 +43,6 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
-def pimg(l):
-    # 商品写真（2026-12-10 本人指示：商品名が長くても写真で分かるように）。楽天の画像サーバーのURLだけ使う
-    u = l.get("img", "")
-    if not re.match(r'^https://tshop\.r10s\.jp/[^\s"\'<>]+$', u):
-        return ""
-    return (f'<img class="pimg" src="{esc(u)}" alt="{esc(l["product"])}" width="44" height="44" '
-            'loading="lazy" referrerpolicy="no-referrer-when-downgrade">')
-
-
 def yen(n):
     return f"{n:,}円"
 
@@ -64,24 +55,18 @@ def main():
     gen = datetime.datetime.fromisoformat(d["generated_at"])
     asof = f"{gen.year}年{gen.month}月{gen.day}日"
     asof_iso = gen.strftime("%Y-%m-%d")
-    # 前回の調査日（prices.json の prev_at。無ければ「前回」とだけ書く）
-    pa = d.get("prev_at")
-    prevlbl = "前回"
-    if pa:
-        pg = datetime.datetime.fromisoformat(pa)
-        prevlbl = f"前回（{pg.month}月{pg.day}日）"
 
     # ── 集計
     rakuten = [k for k, v in items.items() if v["live"]["media"] == "楽天"]
     yahoo = [k for k, v in items.items() if v["live"]["media"] != "楽天"]
-    # moved … 価格・店・媒体・土台のいずれかが前回と変わった品
+    # moved … 価格・店・媒体・土台のいずれかが先週と変わった品
     # swapped … そのうち、安い店か媒体そのものが入れ替わった品
-    # gated … 前回と土台（送料込み／送料別）が違い、差を出せない品
+    # gated … 先週と土台（送料込み／送料別）が違い、差を出せない品
     moved, swapped, gated = [], [], []
     for k, v in items.items():
         l = v["live"]
         pn = l.get("prev_note", "")
-        if pn.startswith(("前回は送料", "先週は送料")):
+        if pn.startswith("先週は送料"):
             gated.append(k)
         if pn:
             swapped.append(k)
@@ -108,13 +93,13 @@ def main():
     A('<!--BESTSELLERS--><!--/BESTSELLERS-->')
     A(f'<h2 id="diag27">肌診断で紹介している{len(items)}品の値段（毎週更新）</h2>')
     A('<p>無料肌診断で「あなたの肌に合う」として紹介しているスキンケアです。楽天市場とYahoo!ショッピングの送料込みの総額で、毎週同じ時間帯に記録しています。'
-      f'調査は<strong>{asof}</strong>。{prevlbl}の値も並べているので、上がったのか下がったのかそのまま読めます。</p>')
+      f'調査は<strong>{asof}</strong>。先週の値も並べているので、上がったのか下がったのかそのまま読めます。</p>')
 
     A('<div class="glance"><div><span class="g-n">'
       f'{len(items)}</span><span class="g-l">記録した品目</span></div>'
       f'<div><span class="g-n">{len(rakuten)} / {len(yahoo)}</span>'
       '<span class="g-l">楽天 / Yahoo!</span></div>'
-      f'<div><span class="g-n">{len(moved)}</span><span class="g-l">前回から動いた品</span></div>'
+      f'<div><span class="g-n">{len(moved)}</span><span class="g-l">先週から動いた品</span></div>'
       f'<div><span class="g-n">{yen(items[cheapest]["live"]["total"])}</span>'
       '<span class="g-l">いちばん安い品</span></div></div>')
 
@@ -127,7 +112,7 @@ def main():
     A('<li><strong>同じ商品名・同じ容量に限って比べています。</strong>'
       '容量違いやセット品は別物として扱い、突き合わせの対象から外しました。</li>')
     A('<li><strong>店は毎週入れ替わります。</strong>'
-      f'今週は{len(items)}品のうち{len(moved)}品で、価格・店・媒体のいずれかが前回と変わりました。'
+      f'今週は{len(items)}品のうち{len(moved)}品で、価格・店・媒体のいずれかが先週と変わりました。'
       f'そのうち{len(swapped)}品は、いちばん安い店そのものか、媒体が入れ替わっています。'
       '「どこが安いか」は商品ではなく店の都合で動く、というのがこの記録でいちばん繰り返し出てくる事実です。</li>')
     A('<li><strong>価格と在庫は変動します。</strong>'
@@ -135,18 +120,18 @@ def main():
     A('</ul>')
 
     # ── 今週動いたもの
-    A('<h3 id="moved">今週、前回から動いたもの</h3>')
+    A('<h3 id="moved">今週、先週から動いたもの</h3>')
     if not moved:
-        A('<p>今週は、価格・媒体・店のいずれも前回から変わった品目がありませんでした。</p>')
+        A('<p>今週は、価格・媒体・店のいずれも先週から変わった品目がありませんでした。</p>')
     else:
         A(f'<p>{len(items)}品のうち{len(moved)}品が動きました。残り{len(items) - len(moved)}品は'
-          '前回とまったく同じ金額です。</p>')
-        A('<table class="movetbl"><thead><tr><th>品目</th><th>前回</th><th>今週</th>'
+          '先週とまったく同じ金額です。</p>')
+        A('<table class="movetbl"><thead><tr><th>品目</th><th>先週</th><th>今週</th>'
           '<th>差</th><th>何が変わったか</th></tr></thead><tbody>')
         for k in sorted(moved, key=lambda k: -abs(items[k]["live"]["total"] - items[k]["live"]["prev"])):
             l = items[k]["live"]
             diff = l["total"] - l["prev"]
-            if l.get("prev_note", "").startswith(("前回は送料", "先週は送料")):
+            if l.get("prev_note", "").startswith("先週は送料"):
                 sign = '<span class="d-na">比較できません</span>'
             elif diff > 0:
                 sign = f'<span class="d-up">＋{diff:,}円</span>'
@@ -154,9 +139,9 @@ def main():
                 sign = f'<span class="d-dn">−{abs(diff):,}円</span>'
             else:
                 sign = '<span class="d-eq">同額</span>'
-            A(f'<tr><td data-l="品目">{pimg(l)}<strong>{esc(B[k]["name"])}</strong><br>'
+            A(f'<tr><td data-l="品目"><strong>{esc(B[k]["name"])}</strong><br>'
               f'<span class="pname">{esc(l["product"])}</span></td>'
-              f'<td data-l="前回">{yen(l["prev"])}</td>'
+              f'<td data-l="先週">{yen(l["prev"])}</td>'
               f'<td data-l="今週"><strong>{yen(l["total"])}</strong></td>'
               f'<td data-l="差">{sign}</td>'
               f'<td data-l="何が変わったか">{esc(l.get("prev_note") or "価格だけが動きました")}</td></tr>')
@@ -164,7 +149,7 @@ def main():
         if gated:
             g = gated[0]
             A('<p class="caveat"><strong>比べられないものは、比べていません。</strong>'
-              f'{esc(B[g]["name"])}は、前回が送料別の価格、今週が送料込みの総額です。'
+              f'{esc(B[g]["name"])}は、先週が送料別の価格、今週が送料込みの総額です。'
               '土台が違うので、差を出さずに両方の数字だけを載せています。'
               '安くなった・高くなったと書けるのは、同じ土台どうしのときだけです。</p>')
 
@@ -174,7 +159,7 @@ def main():
         keys = sorted(keys, key=lambda k: items[k]["live"]["total"])
         A(f'<h3>{esc(cat)}（{len(keys)}品）</h3>')
         A('<table class="ptbl"><thead><tr><th>ブランド・商品</th><th>媒体・店</th>'
-          '<th>送料込みの総額</th><th>前回</th></tr></thead><tbody>')
+          '<th>送料込みの総額</th><th>先週</th></tr></thead><tbody>')
         for k in keys:
             l = items[k]["live"]
             b = B[k]
@@ -184,7 +169,7 @@ def main():
                 link = (f'<a class="buy" href="{esc(l["url"])}" target="_blank" '
                         f'rel="sponsored nofollow noopener">楽天市場で見る</a>')
             diff = l["total"] - l["prev"]
-            if l.get("prev_note", "").startswith(("前回は送料", "先週は送料")):
+            if l.get("prev_note", "").startswith("先週は送料"):
                 pv = f'{yen(l["prev"])}<br><span class="d-na">土台が違うため比較なし</span>'
             elif diff == 0:
                 pv = f'{yen(l["prev"])}<br><span class="d-eq">同額</span>'
@@ -194,13 +179,13 @@ def main():
                 pv = f'{yen(l["prev"])}<br><span class="d-dn">−{abs(diff):,}円</span>'
             # 販売元がブランド名に含まれているときは重ねて出さない
             mk = "" if b["maker"] in b["name"] else f'<span class="maker">{esc(b["maker"])}</span>'
-            A(f'<tr><td data-l="ブランド・商品">{pimg(l)}<strong>{esc(b["name"])}</strong> {mk}<br>'
+            A(f'<tr><td data-l="ブランド・商品"><strong>{esc(b["name"])}</strong> {mk}<br>'
               f'<span class="pname">{esc(l["product"])}</span> {note}</td>'
               f'<td data-l="媒体・店">{esc(l["media"])}<br>'
               f'<span class="shop">{esc(l["shop"])}</span><br>'
               f'<span class="at">{esc(l["at_label"])} 時点</span></td>'
               f'<td class="total" data-l="送料込みの総額"><strong>{yen(l["total"])}</strong><br>{link}</td>'
-              f'<td data-l="前回">{pv}</td></tr>')
+              f'<td data-l="先週">{pv}</td></tr>')
         A('</tbody></table>')
 
     # ── FAQ
@@ -216,7 +201,7 @@ def main():
         ("Amazonの価格は載せていないのですか？",
          "このページで比べているのは楽天市場とYahoo!ショッピングの2媒体です。"),
         ("価格はいつ更新されますか？",
-         "週に1回、同じ曜日・同じ時間帯に記録しています。前回と同じ条件で測るためです。"
+         "週に1回、同じ曜日・同じ時間帯に記録しています。先週と同じ条件で測るためです。"
          f"最新の記録は{asof}時点のものです。"),
         ("どの商品を選べばいいかわかりません。",
          "肌タイプと悩みから絞るほうが先です。4問・約30秒の無料診断と、肌タイプ別の解説ページを用意しています。"),
@@ -308,7 +293,6 @@ th,td{border:1px solid var(--line);padding:10px 11px;text-align:left;vertical-al
 th{background:#f4f0ec;font-weight:700;font-size:13.5px;white-space:nowrap}
 td.total{white-space:nowrap}
 .pname{color:var(--sub);font-size:13px}
-.pimg{float:left;width:44px;height:44px;object-fit:contain;background:#fff;border-radius:6px;margin:2px 8px 2px 0}
 .maker{color:var(--sub);font-size:12px}
 .shop{font-size:13px}
 .at{color:var(--sub);font-size:12px}
@@ -412,7 +396,7 @@ main.wrap a.buy{color:var(--accent)}
     print(f"★動いた品 {len(moved)} 件（うち店・媒体が入れ替わった品 {len(swapped)} 件）／"
           f"★土台が違い比較を見送った品 {len(gated)} 件")
     same = [k for k in items if k not in moved]
-    print(f"★前回と同額のまま {len(same)} 件（{len(moved)}＋{len(same)}＝{len(items)}："
+    print(f"★先週と同額のまま {len(same)} 件（{len(moved)}＋{len(same)}＝{len(items)}："
           f"{len(moved) + len(same) == len(items)}）")
     print(f"★いちばん安い {B[cheapest]['name']} {yen(items[cheapest]['live']['total'])}／"
           f"★いちばん高い {B[dearest]['name']} {yen(items[dearest]['live']['total'])}")
