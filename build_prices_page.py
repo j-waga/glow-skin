@@ -10,7 +10,8 @@
 import json, re, html, datetime, sys, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PRICES = os.path.join(HERE, "prices.json")
+# 2026-12-11：値段帳ページは data/prices_page.json を読む（⛔️prices.json は診断が読むので触らない）。
+PRICES = os.environ.get("PRICES_PAGE") or os.path.join(HERE, "data", "prices_page.json")
 DIAG = os.path.join(HERE, "glow_skin_diagnosis.html")
 OUT = os.path.join(HERE, "glow_prices.html")
 URL = "https://glow.stats-log.net/glow_prices.html"
@@ -55,6 +56,12 @@ def main():
     gen = datetime.datetime.fromisoformat(d["generated_at"])
     asof = f"{gen.year}年{gen.month}月{gen.day}日"
     asof_iso = gen.strftime("%Y-%m-%d")
+    pg = datetime.datetime.fromisoformat(d["prev_at"]) if d.get("prev_at") else None
+    PV = f"前回（{pg.month}月{pg.day}日）" if pg else "前回"
+    PVs = f"{pg.month}/{pg.day}" if pg else "前回"
+    NW = f"{gen.month}/{gen.day}"
+    for v in items.values():
+        v["live"].setdefault("at_label", f"{gen.month}月{gen.day}日")
 
     # ── 集計
     rakuten = [k for k, v in items.items() if v["live"]["media"] == "楽天"]
@@ -84,8 +91,8 @@ def main():
     A = P.append
 
     A('<h1>売れているスキンケアは、いまどこが安いのか</h1>')
-    A('<p class="lead">楽天市場のスキンケア売れ筋で上位に居続けている商品を<strong>毎日2回</strong>、'
-      f'肌診断で紹介している{len(items)}品を<strong>毎週</strong>、送料込みでいちばん安い店を記録しています。'
+    A('<p class="lead">楽天市場のスキンケア売れ筋に出ていた商品と、'
+      f'肌診断で紹介している{len(items)}品について、送料込みでいちばん安い店を記録し、<strong>毎週更新</strong>しています。'
       '買う前に、同じ商品がもっと安い店がないかをここで確かめられます。</p>')
     A('<p class="pr-inline">※本ページには広告（アフィリエイトリンク）を含みます。'
       '報酬の有無は掲載順位に影響していません。</p>')
@@ -93,13 +100,13 @@ def main():
     A('<!--BESTSELLERS--><!--/BESTSELLERS-->')
     A(f'<h2 id="diag27">肌診断で紹介している{len(items)}品の値段（毎週更新）</h2>')
     A('<p>無料肌診断で「あなたの肌に合う」として紹介しているスキンケアです。楽天市場とYahoo!ショッピングの送料込みの総額で、毎週同じ時間帯に記録しています。'
-      f'調査は<strong>{asof}</strong>。先週の値も並べているので、上がったのか下がったのかそのまま読めます。</p>')
+      f'調査は<strong>{asof}</strong>。{PV}の値も並べているので、上がったのか下がったのかそのまま読めます。</p>')
 
     A('<div class="glance"><div><span class="g-n">'
       f'{len(items)}</span><span class="g-l">記録した品目</span></div>'
       f'<div><span class="g-n">{len(rakuten)} / {len(yahoo)}</span>'
       '<span class="g-l">楽天 / Yahoo!</span></div>'
-      f'<div><span class="g-n">{len(moved)}</span><span class="g-l">先週から動いた品</span></div>'
+      f'<div><span class="g-n">{len(moved)}</span><span class="g-l">{PV}から動いた品</span></div>'
       f'<div><span class="g-n">{yen(items[cheapest]["live"]["total"])}</span>'
       '<span class="g-l">いちばん安い品</span></div></div>')
 
@@ -112,7 +119,7 @@ def main():
     A('<li><strong>同じ商品名・同じ容量に限って比べています。</strong>'
       '容量違いやセット品は別物として扱い、突き合わせの対象から外しました。</li>')
     A('<li><strong>店は毎週入れ替わります。</strong>'
-      f'今週は{len(items)}品のうち{len(moved)}品で、価格・店・媒体のいずれかが先週と変わりました。'
+      f'今回は{len(items)}品のうち{len(moved)}品で、価格・店・媒体のいずれかが{PV}と変わりました。'
       f'そのうち{len(swapped)}品は、いちばん安い店そのものか、媒体が入れ替わっています。'
       '「どこが安いか」は商品ではなく店の都合で動く、というのがこの記録でいちばん繰り返し出てくる事実です。</li>')
     A('<li><strong>価格と在庫は変動します。</strong>'
@@ -120,13 +127,13 @@ def main():
     A('</ul>')
 
     # ── 今週動いたもの
-    A('<h3 id="moved">今週、先週から動いたもの</h3>')
+    A(f'<h3 id="moved">{PV}から動いたもの</h3>')
     if not moved:
-        A('<p>今週は、価格・媒体・店のいずれも先週から変わった品目がありませんでした。</p>')
+        A(f'<p>価格・媒体・店のいずれも{PV}から変わった品目はありませんでした。</p>')
     else:
         A(f'<p>{len(items)}品のうち{len(moved)}品が動きました。残り{len(items) - len(moved)}品は'
-          '先週とまったく同じ金額です。</p>')
-        A('<table class="movetbl"><thead><tr><th>品目</th><th>先週</th><th>今週</th>'
+          f'{PV}とまったく同じ金額です。</p>')
+        A(f'<table class="movetbl"><thead><tr><th>品目</th><th>{PVs}</th><th>{NW}</th>'
           '<th>差</th><th>何が変わったか</th></tr></thead><tbody>')
         for k in sorted(moved, key=lambda k: -abs(items[k]["live"]["total"] - items[k]["live"]["prev"])):
             l = items[k]["live"]
@@ -141,15 +148,15 @@ def main():
                 sign = '<span class="d-eq">同額</span>'
             A(f'<tr><td data-l="品目"><strong>{esc(B[k]["name"])}</strong><br>'
               f'<span class="pname">{esc(l["product"])}</span></td>'
-              f'<td data-l="先週">{yen(l["prev"])}</td>'
-              f'<td data-l="今週"><strong>{yen(l["total"])}</strong></td>'
+              f'<td data-l="{PVs}">{yen(l["prev"])}</td>'
+              f'<td data-l="{NW}"><strong>{yen(l["total"])}</strong></td>'
               f'<td data-l="差">{sign}</td>'
               f'<td data-l="何が変わったか">{esc(l.get("prev_note") or "価格だけが動きました")}</td></tr>')
         A('</tbody></table>')
         if gated:
             g = gated[0]
             A('<p class="caveat"><strong>比べられないものは、比べていません。</strong>'
-              f'{esc(B[g]["name"])}は、先週が送料別の価格、今週が送料込みの総額です。'
+              f'{esc(B[g]["name"])}は、前回が送料別の価格、今回が送料込みの総額です。'
               '土台が違うので、差を出さずに両方の数字だけを載せています。'
               '安くなった・高くなったと書けるのは、同じ土台どうしのときだけです。</p>')
 
@@ -159,7 +166,7 @@ def main():
         keys = sorted(keys, key=lambda k: items[k]["live"]["total"])
         A(f'<h3>{esc(cat)}（{len(keys)}品）</h3>')
         A('<table class="ptbl"><thead><tr><th>ブランド・商品</th><th>媒体・店</th>'
-          '<th>送料込みの総額</th><th>先週</th></tr></thead><tbody>')
+          f'<th>送料込みの総額</th><th>{PVs}</th></tr></thead><tbody>')
         for k in keys:
             l = items[k]["live"]
             b = B[k]
@@ -185,7 +192,7 @@ def main():
               f'<span class="shop">{esc(l["shop"])}</span><br>'
               f'<span class="at">{esc(l["at_label"])} 時点</span></td>'
               f'<td class="total" data-l="送料込みの総額"><strong>{yen(l["total"])}</strong><br>{link}</td>'
-              f'<td data-l="先週">{pv}</td></tr>')
+              f'<td data-l="{PVs}">{pv}</td></tr>')
         A('</tbody></table>')
 
     # ── FAQ
@@ -195,13 +202,13 @@ def main():
          "このページは「いま、いくら払えば届くか」を知るための記録なので、総額でそろえています。"),
         ("安い店が毎週変わるのはなぜですか？",
          "クーポン・ポイント施策・在庫の入れ替わりで、同じ商品を出している店の価格は週単位で動きます。"
-         f"今週も{len(items)}品のうち{len(moved)}品で金額か店が動き、そのうち{len(swapped)}品は"
+         f"{asof}の記録でも、{PV}から{len(items)}品のうち{len(moved)}品で金額か店が動き、そのうち{len(swapped)}品は"
          "いちばん安い店そのものか媒体が入れ替わりました。"
          "だから「この店が安い」ではなく「この週はこの店だった」という記録の形にしています。"),
         ("Amazonの価格は載せていないのですか？",
          "このページで比べているのは楽天市場とYahoo!ショッピングの2媒体です。"),
         ("価格はいつ更新されますか？",
-         "週に1回、同じ曜日・同じ時間帯に記録しています。先週と同じ条件で測るためです。"
+         "週に1回、同じ曜日・同じ時間帯の記録でページを更新しています。毎回同じ条件で測るためです。"
          f"最新の記録は{asof}時点のものです。"),
         ("どの商品を選べばいいかわかりません。",
          "肌タイプと悩みから絞るほうが先です。4問・約30秒の無料診断と、肌タイプ別の解説ページを用意しています。"),
@@ -264,8 +271,8 @@ def main():
     fonts = ('<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700'
              '&family=Zen+Kaku+Gothic+New:wght@300;400;700&display=swap" rel="stylesheet">')
 
-    title = "楽天で売れているスキンケアの最安値を毎日記録｜売れ筋の店より安い店を送料込みで - Glow"
-    desc = ("楽天市場のスキンケア売れ筋で上位に居続けている商品を毎日2回、楽天市場全体で送料込みの最安を記録。"
+    title = "楽天で売れているスキンケアの最安値（毎週更新）｜売れ筋の店より安い店を送料込みで - Glow"
+    desc = ("楽天市場のスキンケア売れ筋に出ていた商品について、楽天市場全体で送料込みの最安を毎週更新。"
             "売れ筋ランキングの店との差、値下がりした品が分かります。"
             f"肌診断で紹介している{len(items)}品の値段（楽天・Yahoo!・毎週）も掲載。")
 

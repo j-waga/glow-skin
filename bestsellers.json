@@ -1,5 +1,5 @@
 {
- "at": "2026-11-03 18:45",
+ "at": "2026-12-11 10:46",
  "items": [
   {
    "slug": "elixir_retinopower",
@@ -19,42 +19,59 @@
     "price": 8800,
     "incl": false,
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00r136m.g1h9q84b.g00r136m.g1h9rc89/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2F4909978214685%2F&rafcid=wsc_i_ra_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "rank": 4,
-    "reviews": 254,
-    "avg": 4.59
+    "rank": 26,
+    "reviews": 288,
+    "avg": 4.6
    },
    "best": {
     "kind": "incl",
     "media": "楽天市場",
     "shop": "MATSUYA COSMETICS 楽天市場店",
-    "price": 6785,
+    "price": 6766,
     "incl": true,
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00ss0em.g1h9q9c1.g00ss0em.g1h9rf61/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmatsuya-cosme%2F21468-1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmatsuya-cosme%2Fi%2F10009925%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
    "body": null,
-   "qoo10": {
-    "kind": "qoo10",
-    "media": "Qoo10",
-    "shop": "Qoo10",
-    "price": 7297,
-    "incl": true,
-    "url": "https://px.a8.net/svt/ejp?a8mat=4AX8OC+BWOVM+4QYG+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.qoo10.jp%2Fg%2F1222259978",
-    "rev": 0
-   },
+   "qoo10": null,
    "hist": [
     {
-     "at": "2026-11-03 10:45",
-     "price": 6785,
+     "at": "2026-12-04 10:46",
+     "price": 6739,
+     "shop": "MATSUYACOSMETICS 2号店"
+    },
+    {
+     "at": "2026-12-05 10:46",
+     "price": 6739,
+     "shop": "MATSUYACOSMETICS 2号店"
+    },
+    {
+     "at": "2026-12-06 10:46",
+     "price": 6759,
      "shop": "MATSUYA COSMETICS 楽天市場店"
     },
     {
-     "at": "2026-11-03 12:41",
-     "price": 6785,
+     "at": "2026-12-07 10:46",
+     "price": 6759,
      "shop": "MATSUYA COSMETICS 楽天市場店"
     },
     {
-     "at": "2026-11-03 18:45",
-     "price": 6785,
+     "at": "2026-12-08 10:46",
+     "price": 6763,
+     "shop": "MATSUYA COSMETICS 楽天市場店"
+    },
+    {
+     "at": "2026-12-09 10:46",
+     "price": 6766,
+     "shop": "MATSUYA COSMETICS 楽天市場店"
+    },
+    {
+     "at": "2026-12-10 10:46",
+     "price": 6766,
+     "shop": "MATSUYA COSMETICS 楽天市場店"
+    },
+    {
+     "at": "2026-12-11 10:46",
+     "price": 6766,
      "shop": "MATSUYA COSMETICS 楽天市場店"
     }
    ],
@@ -62,24 +79,24 @@
     "kind": "incl",
     "media": "楽天市場",
     "shop": "MATSUYA COSMETICS 楽天市場店",
-    "price": 6785,
+    "price": 6766,
     "incl": true,
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00ss0em.g1h9q9c1.g00ss0em.g1h9rf61/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmatsuya-cosme%2F21468-1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmatsuya-cosme%2Fi%2F10009925%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
    "r_prev": {
     "kind": "incl",
     "media": "楽天市場",
-    "shop": "MATSUYA COSMETICS 楽天市場店",
-    "price": 6785,
+    "shop": "MATSUYACOSMETICS 2号店",
+    "price": 6739,
     "incl": true,
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00ss0em.g1h9q9c1.g00ss0em.g1h9rf61/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmatsuya-cosme%2F21468-1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmatsuya-cosme%2Fi%2F10009925%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00tokdm.g1h9qbe8.g00tokdm.g1h9reba/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmatsuya-omatome%2F21468-1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmatsuya-omatome%2Fi%2F10001362%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
    "q_prev": null,
-   "save": 2015,
-   "drop": 0,
-   "prev_price": 6785,
-   "at": "2026-11-03 18:45",
-   "rank_at": "2026-11-03 18:30"
+   "save": 2034,
+   "drop": -27,
+   "prev_price": 6739,
+   "at": "2026-12-11 10:46",
+   "rank_at": "2026-12-11 10:30"
   },
   {
    "slug": "elixir_brightening_refill",
@@ -99,59 +116,76 @@
     "price": 3300,
     "incl": true,
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00r136m.g1h9q84b.g00r136m.g1h9rc89/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2F406685%2F&rafcid=wsc_i_ra_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "rank": 11,
-    "reviews": 481,
+    "rank": 39,
+    "reviews": 512,
     "avg": 4.66
    },
    "best": {
     "kind": "incl",
     "media": "楽天市場",
-    "shop": "MATSUYACOSMETICS 2号店",
+    "shop": "MATSUYA COSMETICS 楽天市場店",
     "price": 2645,
     "incl": true,
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00tokdm.g1h9qbe8.g00tokdm.g1h9reba/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmatsuya-omatome%2F22958-1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmatsuya-omatome%2Fi%2F10001421%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00ss0em.g1h9q9c1.g00ss0em.g1h9rf61/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmatsuya-cosme%2F22958-1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmatsuya-cosme%2Fi%2F10010026%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
    "body": {
     "kind": "body",
     "media": "楽天市場",
     "shop": "MATSUYA COSMETICS 楽天市場店",
-    "price": 2567,
+    "price": 2577,
     "incl": false,
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00ss0em.g1h9q9c1.g00ss0em.g1h9rf61/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmatsuya-cosme%2F22957%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmatsuya-cosme%2Fi%2F10010048%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
-   "qoo10": {
-    "kind": "qoo10",
-    "media": "Qoo10",
-    "shop": "Qoo10",
-    "price": 2800,
-    "incl": false,
-    "url": "https://px.a8.net/svt/ejp?a8mat=4AX8OC+BWOVM+4QYG+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.qoo10.jp%2Fg%2F1196524680",
-    "rev": 2
-   },
+   "qoo10": null,
    "hist": [
     {
-     "at": "2026-11-03 10:45",
+     "at": "2026-12-04 10:46",
      "price": 2645,
      "shop": "MATSUYACOSMETICS 2号店"
     },
     {
-     "at": "2026-11-03 12:41",
+     "at": "2026-12-05 10:46",
      "price": 2645,
      "shop": "MATSUYACOSMETICS 2号店"
     },
     {
-     "at": "2026-11-03 18:45",
+     "at": "2026-12-06 10:46",
      "price": 2645,
-     "shop": "MATSUYACOSMETICS 2号店"
+     "shop": "MATSUYA COSMETICS 楽天市場店"
+    },
+    {
+     "at": "2026-12-07 10:46",
+     "price": 2645,
+     "shop": "MATSUYA COSMETICS 楽天市場店"
+    },
+    {
+     "at": "2026-12-08 10:46",
+     "price": 2645,
+     "shop": "MATSUYA COSMETICS 楽天市場店"
+    },
+    {
+     "at": "2026-12-09 10:46",
+     "price": 2645,
+     "shop": "MATSUYA COSMETICS 楽天市場店"
+    },
+    {
+     "at": "2026-12-10 10:46",
+     "price": 2645,
+     "shop": "MATSUYA COSMETICS 楽天市場店"
+    },
+    {
+     "at": "2026-12-11 10:46",
+     "price": 2645,
+     "shop": "MATSUYA COSMETICS 楽天市場店"
     }
    ],
    "r_now": {
     "kind": "incl",
     "media": "楽天市場",
-    "shop": "MATSUYACOSMETICS 2号店",
+    "shop": "MATSUYA COSMETICS 楽天市場店",
     "price": 2645,
     "incl": true,
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00tokdm.g1h9qbe8.g00tokdm.g1h9reba/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmatsuya-omatome%2F22958-1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmatsuya-omatome%2Fi%2F10001421%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00ss0em.g1h9q9c1.g00ss0em.g1h9rf61/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmatsuya-cosme%2F22958-1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmatsuya-cosme%2Fi%2F10010026%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
    "r_prev": {
     "kind": "incl",
@@ -165,8 +199,8 @@
    "save": 655,
    "drop": 0,
    "prev_price": 2645,
-   "at": "2026-11-03 18:45",
-   "rank_at": "2026-11-03 18:30"
+   "at": "2026-12-11 10:46",
+   "rank_at": "2026-12-11 10:30"
   },
   {
    "slug": "attenir_cleanse_oil_350",
@@ -187,67 +221,83 @@
     "incl": true,
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00tna6m.g1h9q4cc.g00tna6m.g1h9r51e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fattenir%2F166013%2F&rafcid=wsc_i_ra_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
     "rank": 3,
-    "reviews": 50111,
+    "reviews": 50971,
     "avg": 4.8
    },
    "best": {
-    "kind": "qoo10",
-    "media": "Qoo10",
-    "shop": "Qoo10",
-    "price": 2999,
+    "kind": "incl",
+    "media": "楽天市場",
+    "shop": "NITIRAKUYA",
+    "price": 3265,
     "incl": true,
-    "url": "https://px.a8.net/svt/ejp?a8mat=4AX8OC+BWOVM+4QYG+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.qoo10.jp%2Fg%2F1215941999",
-    "rev": 13
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00tlidm.g1h9q3fd.g00tlidm.g1h9r4b9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsunglow%2F4533899346868%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsunglow%2Fi%2F10007075%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
    "body": null,
-   "qoo10": {
-    "kind": "qoo10",
-    "media": "Qoo10",
-    "shop": "Qoo10",
-    "price": 2999,
-    "incl": true,
-    "url": "https://px.a8.net/svt/ejp?a8mat=4AX8OC+BWOVM+4QYG+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.qoo10.jp%2Fg%2F1215941999",
-    "rev": 13
-   },
+   "qoo10": null,
    "hist": [
     {
-     "at": "2026-11-03 10:45",
-     "price": 3050,
+     "at": "2026-12-04 10:46",
+     "price": 3077,
      "shop": "ユウアイ国際"
     },
     {
-     "at": "2026-11-03 12:41",
-     "price": 3050,
+     "at": "2026-12-05 10:46",
+     "price": 3077,
      "shop": "ユウアイ国際"
     },
     {
-     "at": "2026-11-03 18:45",
-     "price": 2999,
-     "shop": "Qoo10"
+     "at": "2026-12-06 10:46",
+     "price": 3088,
+     "shop": "ユウアイ国際"
+    },
+    {
+     "at": "2026-12-07 10:46",
+     "price": 3088,
+     "shop": "ユウアイ国際"
+    },
+    {
+     "at": "2026-12-08 10:46",
+     "price": 3088,
+     "shop": "ユウアイ国際"
+    },
+    {
+     "at": "2026-12-09 10:46",
+     "price": 3099,
+     "shop": "LUNA COSME楽天市場店"
+    },
+    {
+     "at": "2026-12-10 10:46",
+     "price": 3188,
+     "shop": "ユウアイ国際"
+    },
+    {
+     "at": "2026-12-11 10:46",
+     "price": 3265,
+     "shop": "NITIRAKUYA"
     }
    ],
    "r_now": {
     "kind": "incl",
     "media": "楽天市場",
-    "shop": "ユウアイ国際",
-    "price": 3050,
+    "shop": "NITIRAKUYA",
+    "price": 3265,
     "incl": true,
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00umg6m.g1h9q647.g00umg6m.g1h9r7b7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyuaikokusai%2F0995%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyuaikokusai%2Fi%2F10001133%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00tlidm.g1h9q3fd.g00tlidm.g1h9r4b9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsunglow%2F4533899346868%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsunglow%2Fi%2F10007075%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
    "r_prev": {
     "kind": "incl",
     "media": "楽天市場",
     "shop": "ユウアイ国際",
-    "price": 3050,
+    "price": 3077,
     "incl": true,
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00umg6m.g1h9q647.g00umg6m.g1h9r7b7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyuaikokusai%2F0995%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyuaikokusai%2Fi%2F10001133%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00umg6m.g1h9q647.g00umg6m.g1h9r7b7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyuaikokusai%2F0999%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyuaikokusai%2Fi%2F10001137%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
    "q_prev": null,
-   "save": 631,
-   "drop": 0,
-   "prev_price": 3050,
-   "at": "2026-11-03 18:45",
-   "rank_at": "2026-11-03 18:30"
+   "save": 365,
+   "drop": -188,
+   "prev_price": 3077,
+   "at": "2026-12-11 10:46",
+   "rank_at": "2026-12-11 10:30"
   },
   {
    "slug": "aestura_atobarrier365",
@@ -267,50 +317,66 @@
     "price": 3300,
     "incl": true,
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00ukqim.g1h9qc81.g00ukqim.g1h9r378/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Faestura-japan%2Fatobarrier365cream%2F&rafcid=wsc_i_ra_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "rank": 33,
-    "reviews": 2740,
+    "rank": 44,
+    "reviews": 2983,
     "avg": 4.72
    },
    "best": {
     "kind": "incl",
     "media": "楽天市場",
     "shop": "ルーナデーア",
-    "price": 2780,
+    "price": 2880,
     "incl": true,
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00raz5m.g1h9q065.g00raz5m.g1h9rea8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flunadea%2F10006694%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flunadea%2Fi%2F10006732%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
    "body": {
-    "kind": "qoo10",
-    "media": "Qoo10",
-    "shop": "Qoo10",
-    "price": 2277,
+    "kind": "body",
+    "media": "楽天市場",
+    "shop": "ルーナデーア",
+    "price": 2490,
     "incl": false,
-    "url": "https://px.a8.net/svt/ejp?a8mat=4AX8OC+BWOVM+4QYG+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.qoo10.jp%2Fg%2F964061458",
-    "rev": 21
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00raz5m.g1h9q065.g00raz5m.g1h9rea8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flunadea%2F10006679%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flunadea%2Fi%2F10006717%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
-   "qoo10": {
-    "kind": "qoo10",
-    "media": "Qoo10",
-    "shop": "Qoo10",
-    "price": 2800,
-    "incl": true,
-    "url": "https://px.a8.net/svt/ejp?a8mat=4AX8OC+BWOVM+4QYG+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.qoo10.jp%2Fg%2F1137447206",
-    "rev": 314
-   },
+   "qoo10": null,
    "hist": [
     {
-     "at": "2026-11-03 10:45",
+     "at": "2026-12-04 10:46",
+     "price": 2907,
+     "shop": "Nagomi plus なごみプラス"
+    },
+    {
+     "at": "2026-12-05 10:46",
+     "price": 2907,
+     "shop": "Nagomi plus なごみプラス"
+    },
+    {
+     "at": "2026-12-06 10:46",
+     "price": 2907,
+     "shop": "Nagomi plus なごみプラス"
+    },
+    {
+     "at": "2026-12-07 10:46",
+     "price": 2907,
+     "shop": "Nagomi plus なごみプラス"
+    },
+    {
+     "at": "2026-12-08 10:46",
+     "price": 2907,
+     "shop": "Nagomi plus なごみプラス"
+    },
+    {
+     "at": "2026-12-09 10:46",
      "price": 2780,
      "shop": "ルーナデーア"
     },
     {
-     "at": "2026-11-03 12:41",
-     "price": 2780,
+     "at": "2026-12-10 10:46",
+     "price": 2880,
      "shop": "ルーナデーア"
     },
     {
-     "at": "2026-11-03 18:45",
-     "price": 2780,
+     "at": "2026-12-11 10:46",
+     "price": 2880,
      "shop": "ルーナデーア"
     }
    ],
@@ -318,24 +384,24 @@
     "kind": "incl",
     "media": "楽天市場",
     "shop": "ルーナデーア",
-    "price": 2780,
+    "price": 2880,
     "incl": true,
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00raz5m.g1h9q065.g00raz5m.g1h9rea8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flunadea%2F10006694%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flunadea%2Fi%2F10006732%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
    "r_prev": {
     "kind": "incl",
     "media": "楽天市場",
-    "shop": "ルーナデーア",
-    "price": 2780,
+    "shop": "Nagomi plus なごみプラス",
+    "price": 2907,
     "incl": true,
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00raz5m.g1h9q065.g00raz5m.g1h9rea8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flunadea%2F10006694%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flunadea%2Fi%2F10006732%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00urj4m.g1h9q676.g00urj4m.g1h9r9a3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnagomiplus%2F8809013349050%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnagomiplus%2Fi%2F10000149%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
    "q_prev": null,
-   "save": 520,
-   "drop": 0,
-   "prev_price": 2780,
-   "at": "2026-11-03 18:45",
-   "rank_at": "2026-11-03 18:30"
+   "save": 420,
+   "drop": 27,
+   "prev_price": 2907,
+   "at": "2026-12-11 10:46",
+   "rank_at": "2026-12-11 10:30"
   },
   {
    "slug": "fancl_mild_cleansing_oil",
@@ -355,83 +421,91 @@
     "price": 1980,
     "incl": true,
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00sms5m.g1h9qdb7.g00sms5m.g1h9r334/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ffancl-shop%2F3670-21%2F&rafcid=wsc_i_ra_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "rank": 44,
-    "reviews": 15059,
+    "rank": 18,
+    "reviews": 15193,
     "avg": 4.8
    },
    "best": {
-    "kind": "rank",
+    "kind": "incl",
     "media": "楽天市場",
-    "shop": "FANCL公式ショップ 楽天市場店",
-    "price": 1980,
+    "shop": "オリエントストア",
+    "price": 1900,
     "incl": true,
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00sms5m.g1h9qdb7.g00sms5m.g1h9r334/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ffancl-shop%2F3670-21%2F&rafcid=wsc_i_ra_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "rank": 44,
-    "reviews": 15059,
-    "avg": 4.8
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00rxxam.g1h9q259.g00rxxam.g1h9rd9f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Foriennto%2F4908049574376%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Foriennto%2Fi%2F10007079%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
    "body": {
     "kind": "body",
     "media": "楽天市場",
-    "shop": "BOTANIC GARDEN",
-    "price": 1510,
+    "shop": "クスリのアオキ楽天市場店",
+    "price": 1687,
     "incl": false,
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00s4ujm.g1h9q0a3.g00s4ujm.g1h9r556/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbotanic-garden%2F139-013-001%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbotanic-garden%2Fi%2F10043478%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00ty7vm.g1h9qcdf.g00ty7vm.g1h9r5d3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkusuriaoki-r%2F4908049688868%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkusuriaoki-r%2Fi%2F10068607%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
-   "qoo10": {
-    "kind": "qoo10",
-    "media": "Qoo10",
-    "shop": "Qoo10",
-    "price": 2280,
-    "incl": true,
-    "url": "https://px.a8.net/svt/ejp?a8mat=4AX8OC+BWOVM+4QYG+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.qoo10.jp%2Fg%2F1075391111",
-    "rev": 0
-   },
+   "qoo10": null,
    "hist": [
     {
-     "at": "2026-11-03 10:45",
-     "price": 1980,
-     "shop": "FANCL公式ショップ 楽天市場店"
+     "at": "2026-12-04 10:46",
+     "price": 2350,
+     "shop": "おしゃれcafe楽天市場店"
     },
     {
-     "at": "2026-11-03 12:41",
-     "price": 1980,
-     "shop": "FANCL公式ショップ 楽天市場店"
+     "at": "2026-12-05 10:46",
+     "price": 2350,
+     "shop": "おしゃれcafe楽天市場店"
     },
     {
-     "at": "2026-11-03 18:45",
-     "price": 1980,
-     "shop": "FANCL公式ショップ 楽天市場店"
+     "at": "2026-12-06 10:46",
+     "price": 2350,
+     "shop": "おしゃれcafe楽天市場店"
+    },
+    {
+     "at": "2026-12-07 10:46",
+     "price": 2350,
+     "shop": "おしゃれcafe楽天市場店"
+    },
+    {
+     "at": "2026-12-08 10:46",
+     "price": 2350,
+     "shop": "おしゃれcafe楽天市場店"
+    },
+    {
+     "at": "2026-12-09 10:46",
+     "price": 2350,
+     "shop": "おしゃれcafe楽天市場店"
+    },
+    {
+     "at": "2026-12-10 10:46",
+     "price": 1900,
+     "shop": "オリエントストア"
+    },
+    {
+     "at": "2026-12-11 10:46",
+     "price": 1900,
+     "shop": "オリエントストア"
     }
    ],
    "r_now": {
-    "kind": "rank",
+    "kind": "incl",
     "media": "楽天市場",
-    "shop": "FANCL公式ショップ 楽天市場店",
-    "price": 1980,
+    "shop": "オリエントストア",
+    "price": 1900,
     "incl": true,
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00sms5m.g1h9qdb7.g00sms5m.g1h9r334/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ffancl-shop%2F3670-21%2F&rafcid=wsc_i_ra_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "rank": 44,
-    "reviews": 15059,
-    "avg": 4.8
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00rxxam.g1h9q259.g00rxxam.g1h9rd9f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Foriennto%2F4908049574376%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Foriennto%2Fi%2F10007079%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
    "r_prev": {
-    "kind": "rank",
+    "kind": "incl",
     "media": "楽天市場",
-    "shop": "FANCL公式ショップ 楽天市場店",
-    "price": 1980,
+    "shop": "おしゃれcafe楽天市場店",
+    "price": 2350,
     "incl": true,
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00sms5m.g1h9qdb7.g00sms5m.g1h9r334/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ffancl-shop%2F3670-21%2F&rafcid=wsc_i_ra_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "rank": 16,
-    "reviews": 15058,
-    "avg": 4.8
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00quiom.g1h9qdbd.g00quiom.g1h9r332/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fosharecafe%2F6022008_1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fosharecafe%2Fi%2F10089531%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
    "q_prev": null,
-   "save": 0,
-   "drop": 0,
-   "prev_price": 1980,
-   "at": "2026-11-03 18:45",
-   "rank_at": "2026-11-03 18:30"
+   "save": 80,
+   "drop": 450,
+   "prev_price": 2350,
+   "at": "2026-12-11 10:46",
+   "rank_at": "2026-12-11 10:30"
   },
   {
    "slug": "takami_skinpeel",
@@ -451,8 +525,8 @@
     "price": 5720,
     "incl": true,
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00q04mm.g1h9q190.g00q04mm.g1h9r090/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftakami-labo%2Fr-s009%2F&rafcid=wsc_i_ra_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "rank": 10,
-    "reviews": 6586,
+    "rank": 7,
+    "reviews": 6688,
     "avg": 4.69
    },
    "best": {
@@ -462,32 +536,57 @@
     "price": 5720,
     "incl": true,
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00q04mm.g1h9q190.g00q04mm.g1h9r090/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftakami-labo%2Fr-s009%2F&rafcid=wsc_i_ra_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "rank": 10,
-    "reviews": 6586,
+    "rank": 7,
+    "reviews": 6688,
     "avg": 4.69
    },
    "body": {
     "kind": "body",
     "media": "楽天市場",
-    "shop": "DivaStyle 楽天市場店",
-    "price": 5720,
+    "shop": "サニーデイズショップ",
+    "price": 5580,
     "incl": false,
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00t9oum.g1h9q089.g00t9oum.g1h9r869/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdivastyle%2F4571205850623%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdivastyle%2Fi%2F10004314%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00ugu0m.g1h9q404.g00ugu0m.g1h9rf9a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsunnydaystoku%2F4571205850623%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsunnydaystoku%2Fi%2F10000589%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
    "qoo10": null,
    "hist": [
     {
-     "at": "2026-11-03 10:45",
+     "at": "2026-12-04 10:46",
      "price": 5720,
      "shop": "タカミ 公式ショップ楽天市場店"
     },
     {
-     "at": "2026-11-03 12:41",
+     "at": "2026-12-05 10:46",
      "price": 5720,
      "shop": "タカミ 公式ショップ楽天市場店"
     },
     {
-     "at": "2026-11-03 18:45",
+     "at": "2026-12-06 10:46",
+     "price": 5720,
+     "shop": "タカミ 公式ショップ楽天市場店"
+    },
+    {
+     "at": "2026-12-07 10:46",
+     "price": 5720,
+     "shop": "タカミ 公式ショップ楽天市場店"
+    },
+    {
+     "at": "2026-12-08 10:46",
+     "price": 5720,
+     "shop": "タカミ 公式ショップ楽天市場店"
+    },
+    {
+     "at": "2026-12-09 10:46",
+     "price": 5720,
+     "shop": "タカミ 公式ショップ楽天市場店"
+    },
+    {
+     "at": "2026-12-10 10:46",
+     "price": 5720,
+     "shop": "タカミ 公式ショップ楽天市場店"
+    },
+    {
+     "at": "2026-12-11 10:46",
      "price": 5720,
      "shop": "タカミ 公式ショップ楽天市場店"
     }
@@ -499,27 +598,24 @@
     "price": 5720,
     "incl": true,
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00q04mm.g1h9q190.g00q04mm.g1h9r090/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftakami-labo%2Fr-s009%2F&rafcid=wsc_i_ra_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "rank": 10,
-    "reviews": 6586,
+    "rank": 7,
+    "reviews": 6688,
     "avg": 4.69
    },
    "r_prev": {
-    "kind": "rank",
+    "kind": "incl",
     "media": "楽天市場",
     "shop": "タカミ 公式ショップ楽天市場店",
     "price": 5720,
     "incl": true,
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00q04mm.g1h9q190.g00q04mm.g1h9r090/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftakami-labo%2Fr-s009%2F&rafcid=wsc_i_ra_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "rank": 10,
-    "reviews": 6585,
-    "avg": 4.69
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00q04mm.g1h9q190.g00q04mm.g1h9r090/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftakami-labo%2Ft3000%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftakami-labo%2Fi%2F10000435%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2"
    },
    "q_prev": null,
    "save": 0,
    "drop": 0,
    "prev_price": 5720,
-   "at": "2026-11-03 18:45",
-   "rank_at": "2026-11-03 18:30"
+   "at": "2026-12-11 10:46",
+   "rank_at": "2026-12-11 10:30"
   }
  ]
 }

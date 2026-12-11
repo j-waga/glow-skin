@@ -85,7 +85,7 @@ def aff(u):
 
 def snapshot(rank_csv, pop_csv, qoo=None):
     """1回分（ランキング1本＋売れ筋の定番1本）から、商品ごとの候補と最安を出す。"""
-    rank = {r["itemCode"]: r for r in read(rank_csv)}
+    rank = {r["itemCode"]: r for r in read(rank_csv)} if rank_csv else {}
     pop = {r["ブランド"]: r for r in read(pop_csv)}
     out = {}
     for it in ITEMS:
@@ -137,17 +137,17 @@ def collect(rank_csvs, pop_csvs, qoo=None, qoo_prev=None):
     snaps = []
     for pf in sorted(pop_csvs, key=ts_of):
         before = [r for r in ranks if ts_of(r) <= ts_of(pf)]
-        if not before:
-            continue
-        snaps.append((ts_of(pf), ts_of(before[-1]), snapshot(before[-1], pf, qoo if pf == sorted(pop_csvs, key=ts_of)[-1] else None)))
+        last = pf == sorted(pop_csvs, key=ts_of)[-1]
+        rk_file = before[-1] if (before and last) else None   # 売れ筋の店は最新回だけ使う（順位は出さない）
+        snaps.append((ts_of(pf), ts_of(rk_file) if rk_file else ts_of(pf), snapshot(rk_file, pf, qoo if last else None)))
     if not snaps:
         raise SystemExit(__doc__)
     at, rank_at, now = snaps[-1]
-    prev = snaps[-2] if len(snaps) >= 2 else None
+    prev = snaps[0] if len(snaps) >= 2 else None   # 2026-12-11：毎週更新。比べるのは記録の最初（約1週間前）
     items = []
     for it in ITEMS:
         s = now[it["slug"]]
-        if not s["rank"] or not s["best"]:
+        if not s["best"]:
             raise SystemExit(f"⛔️{it['key']} の最新データがそろっていません")
         hist = [dict(at=t.strftime("%Y-%m-%d %H:%M"), price=sn[it["slug"]]["best"]["price"],
                      shop=sn[it["slug"]]["best"]["shop"]) for t, _, sn in snaps if sn[it["slug"]]["best"]]
@@ -155,10 +155,10 @@ def collect(rank_csvs, pop_csvs, qoo=None, qoo_prev=None):
         pb = prev[2][it["slug"]]["best_r"] if prev and prev[2][it["slug"]]["best_r"] else None
         qp = None
         if qoo_prev:
-            qp = snapshot_qoo_only(qoo_prev, it, s["rank"])
+            qp = snapshot_qoo_only(qoo_prev, it, s["rank"]) if s["rank"] else None
         items.append(dict(it, rank_now=s["rank"], best=s["best"], body=s["body"], qoo10=s["qoo10"], hist=hist,
                           r_now=s["best_r"], r_prev=pb, q_prev=qp,
-                          save=s["rank"]["price"] - s["best"]["price"],
+                          save=(s["rank"]["price"] - s["best"]["price"]) if s["rank"] else 0,
                           drop=(pb["price"] - s["best_r"]["price"]) if pb and s["best_r"] else 0, prev_price=pb["price"] if pb else None,
                           at=at.strftime("%Y-%m-%d %H:%M"), rank_at=rank_at.strftime("%Y-%m-%d %H:%M")))
     return items, at, (prev[0] if prev else None)
@@ -210,9 +210,9 @@ q.addEventListener('input',run);bt.forEach(function(b){b.addEventListener('click
 </script>"""
 
 HOWTO = """<ul class="howto">
-<li><strong>楽天市場のスキンケア売れ筋ランキングを毎日2回記録</strong>し、上位に居続けている商品を選んでいます。</li>
-<li>その商品を<strong>楽天市場全体で毎日2回（10時台と18時台）</strong>し、同じ商品名・同じ容量のものだけを比べています。セット品・容量違いは外しています。</li>
-<li><strong>Qoo10も同じ商品名・同じ容量で調べています</strong>（週に数回更新・更新日時は上に表示）。レビューが極端に少なく、値段が売れ筋の店の8割を下回るものは、別の商品のおそれがあるため載せていません。</li>
+<li>2026年10〜11月に<strong>楽天市場のスキンケア売れ筋ランキング</strong>に続けて出ていた商品を選んでいます（順位は載せていません。すぐ入れ替わるためです）。</li>
+<li>その商品の値段を<strong>楽天市場全体で毎日2回（10時台と18時台）自動で記録</strong>し、同じ商品名・同じ容量のものだけを比べています。セット品・容量違いは外しています。<strong>このページは毎週更新</strong>しています（記録の日時は上に表示）。</li>
+<li>Qoo10の値段は、調べた週だけ載せています。レビューが極端に少なく、値段が売れ筋の店の8割を下回るものは、別の商品のおそれがあるため載せていません。</li>
 <li><strong>送料込みの値段で比べています。</strong>送料が別の店は除外せず、本体の値段に「送料は店と地域によって異なります」と添えて載せています。</li>
 <li>クーポンやポイントは含めていません。<strong>値段と在庫は変わります。</strong>買う前に必ずリンク先の表示を確かめてください。</li>
 </ul>"""
@@ -286,11 +286,11 @@ def keyword(d):
 
 
 def section(items, at, prev_at, qoo_at=None):
-    by_save = sorted(items, key=lambda d: (-d["save"], d["rank_now"]["rank"]))
+    by_save = sorted(items, key=lambda d: (-d["save"], d["brand"]))
     top = [d for d in by_save if d["save"] > 0][:3]
     drops = [d for d in items if d["drop"] > 0]
     cards = "".join(
-        f'<div class="bs-card" data-bs="{E(keyword(d))}" data-cat="{d["cat"]}"><div class="k">売れ筋 {d["rank_now"]["rank"]}位・{d["cat"]}</div>'
+        f'<div class="bs-card" data-bs="{E(keyword(d))}" data-cat="{d["cat"]}"><div class="k">{d["cat"]}</div>'
         f'<div class="n"><a href="/glow_item_{d["slug"]}.html">{E(d["brand"])} {E(d["name"])}</a></div>'
         f'<div class="big">{yen(d["best"]["price"])}</div>'
         f'<div class="sv">{E(d["best"]["media"])}・売れ筋の店（{yen(d["rank_now"]["price"])}）より<span class="save">{yen(d["save"])}安い</span></div>'
@@ -300,7 +300,7 @@ def section(items, at, prev_at, qoo_at=None):
             f'<li><a href="/glow_item_{d["slug"]}.html">{E(d["brand"])} {E(d["name"])}</a>：'
             f'楽天市場 {yen(d["prev_price"])} → <strong>{yen(d["prev_price"] - d["drop"])}</strong>（{yen(d["drop"])}値下がり）</li>' for d in drops) + "</ul>"
     else:
-        drop_html = f'<p>{jdt(prev_at) + "の記録から" if prev_at else "前回の記録から"}値下がりした品はありませんでした。</p>'
+        drop_html = f'<p>{jdt(prev_at) + "の記録から" if prev_at else "前週の記録から"}値下がりした品はありませんでした。</p>'
     def cell(c, label, prev):
         if not c:
             return f'<td data-l="{label}" class="num"><span class="sm">見つかりませんでした</span></td>'
@@ -310,25 +310,25 @@ def section(items, at, prev_at, qoo_at=None):
     trs = "".join(
         f'<tr data-bs="{E(keyword(d))}" data-cat="{d["cat"]}">'
         f'<td data-l="商品"><a href="/glow_item_{d["slug"]}.html"><strong>{E(d["brand"])}</strong><br>{E(d["name"])}</a>'
-        f'<span class="sm">{d["cat"]}・売れ筋 {d["rank_now"]["rank"]}位</span>'
-        f'<span class="sm">売れ筋の店 {yen(d["rank_now"]["price"])}（{E(d["rank_now"]["shop"])}）</span>'
-        f'{f"<span class=save>最安は売れ筋の店より{yen(d["save"])}安い（{E(d["best"]["media"])}）</span>" if d["save"] > 0 else "<span class=sm>売れ筋の店がいちばん安い</span>"}</td>'
+        f'<span class="sm">{d["cat"]}</span>'
+        + (f'<span class="sm">売れ筋の店 {yen(d["rank_now"]["price"])}（{E(d["rank_now"]["shop"])}）</span>' if d["rank_now"] else "")
+        +         f'{f"<span class=save>最安は売れ筋の店より{yen(d["save"])}安い（{E(d["best"]["media"])}）</span>" if d["save"] > 0 else ("<span class=sm>売れ筋の店がいちばん安い</span>" if d["rank_now"] else "")}</td>'
         + cell(d["r_now"], "楽天市場（送料込みの最安）", d["r_prev"])
-        + cell(d["qoo10"], "Qoo10", d["q_prev"])
+        + (cell(d["qoo10"], "Qoo10", d["q_prev"]) if qoo_at else "")
         + f'<td data-l="Amazon" class="num">{amazon_btn(d)}</td></tr>'
         for d in by_save)
     catbtn = '<button type="button" data-c="" aria-pressed="true">すべて</button>' + "".join(
         f'<button type="button" data-c="{c}" aria-pressed="false">{c}</button>' for c in CATS)
     return f"""<!--BESTSELLERS-->
-{CSS}<h2 id="bestsellers">楽天スキンケア売れ筋の値段帳（楽天市場・Qoo10）</h2>
-<p class="sm">楽天市場 {jdt(at)}時点{f"・Qoo10 {jdt(qoo_at)}時点" if qoo_at else ""}・送料込み・クーポンとポイントは含めていません。</p>
+{CSS}<h2 id="bestsellers">楽天スキンケア売れ筋の値段帳（{"楽天市場・Qoo10" if qoo_at else "楽天市場"}・毎週更新）</h2>
+<p class="sm">楽天市場 {jdt(at)}時点{f"・Qoo10 {jdt(qoo_at)}時点" if qoo_at else ""}・送料込み・クーポンとポイントは含めていません。このページは毎週更新しています。</p>
 <div class="bs-tools"><input id="bs-q" type="search" placeholder="商品名で探す（例：レチノ、クレンジング）" aria-label="商品名で探す"><div class="bs-cats">{catbtn}</div></div>
-<h3>今日いちばん得な{len(top)}品</h3>
+<h3>{at.month}月{at.day}日の記録でいちばん得な{len(top)}品</h3>
 <div class="bs-top">{cards}</div>
-<h3>前回から値下がりした品</h3>
+<h3>{f"{prev_at.month}月{prev_at.day}日" if prev_at else "前週"}から値下がりした品</h3>
 {drop_html}
-<h3>売れ筋の一覧（楽天市場・Qoo10・Amazon）</h3>\n<p class="sm">並びは「いちばん安い店が、売れ筋の店よりいくら安いか」の大きい順です。▼は前回の記録から下がった額と率、▲は上がった額と率です。</p>
-<table class="bstbl"><thead><tr><th>商品</th><th class="num">楽天市場</th><th class="num">Qoo10</th><th class="num">Amazon</th></tr></thead>
+<h3>売れ筋の一覧（{"楽天市場・Qoo10・Amazon" if qoo_at else "楽天市場・Amazon"}）</h3>\n<p class="sm">並びは「いちばん安い店が、売れ筋の店よりいくら安いか」の大きい順です。▼は{f"{prev_at.month}月{prev_at.day}日" if prev_at else "前週"}の記録から下がった額と率、▲は上がった額と率です。</p>
+<table class="bstbl"><thead><tr><th>商品</th><th class="num">楽天市場</th>{'<th class="num">Qoo10</th>' if qoo_at else ""}<th class="num">Amazon</th></tr></thead>
 <tbody>{trs}</tbody></table>
 <p id="bs-empty" class="bs-empty">見つかりませんでした。別の言葉で探してみてください。</p>
 <p class="sm">商品名を押すと、その商品の値段の記録と、送料別の店も含めた比較が見られます。</p>
@@ -346,9 +346,9 @@ def item_page(d, items, src):
     best, rk, body = d["best"], d["rank_now"], d["body"]
     full = f'{d["brand"]} {d["name"]}'
     at = datetime.strptime(d["at"], "%Y-%m-%d %H:%M")
-    title = f'{full}の最安値は？売れ筋の店と楽天の他店を送料込みで毎日比較 - Glow'
-    desc = (f'{full}の値段を楽天市場で毎日2回記録しています。{jdt(at)}時点の送料込みの最安は{yen(best["price"])}'
-            f'（{best["shop"]}）。売れ筋ランキングに出ている店（{rk["shop"]}）は{yen(rk["price"])}。')
+    title = f'{full}の最安値は？楽天市場の店を送料込みで比較（毎週更新） - Glow'
+    desc = (f'{full}の値段を楽天市場で毎日2回記録し、毎週更新しています。{jdt(at)}時点の送料込みの最安は{yen(best["price"])}'
+            f'（{best["shop"]}）。' + (f'売れ筋ランキングに出ている店（{rk["shop"]}）は{yen(rk["price"])}。' if rk else ''))
     url = f'{BASE}glow_item_{d["slug"]}.html'
     head = re.sub(r"<title>.*?</title>", f"<title>{E(title)}</title>", head, flags=re.S)
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + E(desc), head)
@@ -366,7 +366,7 @@ def item_page(d, items, src):
                 f'<div class="s">{E(c["shop"]) + "・" if c["media"] != "Qoo10" else ""}{ship}{f"・レビュー{c['rev']}件" if c["media"] == "Qoo10" else ""}</div></div><div class="p">{yen(c["price"])}</div>{btn(c)}</div>')
 
     rows = [row(best, "売れ筋ランキングに出ている店" if best is rk else f'{best["media"]}で送料込みの最安', True)]
-    if rk is not best:
+    if rk and rk is not best:
         rows.append(row(rk, "売れ筋ランキングに出ている店"))
     if body and body is not rk and body is not best and body["price"] < best["price"]:
         rows.append(row(body, f'{body["media"]}で本体の値段がいちばん安い店'))
@@ -375,18 +375,20 @@ def item_page(d, items, src):
         rows.append(row(q, "Qoo10"))
     rows.append('<div class="buyrow"><div><div class="m">Amazon</div><div class="s">Amazonの商品ページが開きます</div></div>'
                 f'<div class="p"></div>{amazon_btn(d)}</div>')
-    if d["save"] > 0:
+    if not rk:
+        verdict = f'{E(best["shop"])}が、送料込みでいちばん安い値段でした。'
+    elif d["save"] > 0:
         verdict = f'売れ筋ランキングに出ている店（{E(rk["shop"])}）の{yen(rk["price"])}より<strong>{yen(d["save"])}安い</strong>店があります。'
     else:
         verdict = f'売れ筋ランキングに出ている店（{E(rk["shop"])}）が、送料込みでいちばん安い値段でした。'
     h = d["hist"]
-    if len(h) >= 14:
-        hist_block = ('<h2>値段の記録（楽天市場・送料込みの最安）</h2><table class="bstbl"><thead><tr><th>日時</th><th class="num">値段</th><th>店</th></tr></thead><tbody>'
+    if len(h) >= 3:
+        hist_block = ('<h2>値段の記録（楽天市場・送料込みの最安・毎朝10時台）</h2><table class="bstbl"><thead><tr><th>日時</th><th class="num">値段</th><th>店</th></tr></thead><tbody>'
                       + "".join(f'<tr><td data-l="日時">{jdt(datetime.strptime(x["at"], "%Y-%m-%d %H:%M"))}</td><td data-l="値段" class="num">{yen(x["price"])}</td><td data-l="店">{E(x["shop"])}</td></tr>' for x in h)
                       + "</tbody></table>")
     else:
         hist_block = (f'<h2>値段の記録</h2><p>この商品の値段の記録は{jdt(datetime.strptime(h[0]["at"], "%Y-%m-%d %H:%M"))}から始めました。'
-                      '1週間分たまったら、ここに値段の動き（今が安い時期かどうか）を載せます。</p>')
+                      '記録がたまったら、ここに値段の動きを載せます。</p>')
     rk_at = datetime.strptime(d["rank_at"], "%Y-%m-%d %H:%M")
     others = "".join(f'<li><a href="/glow_item_{o["slug"]}.html">{E(o["brand"])} {E(o["name"])}</a></li>'
                      for o in items if o["slug"] != d["slug"])
@@ -395,22 +397,16 @@ def item_page(d, items, src):
 <p class="pr-inline">※本ページには広告（アフィリエイトリンク）を含みます。報酬の有無は掲載順位に影響していません。</p>
 <p class="crumb"><a href="/glow_prices.html#bestsellers">売れ筋の値段帳</a> ＞ {E(d["brand"])}</p>
 {h1_block(d, full)}
-<p class="lead">楽天市場のスキンケア売れ筋で上位に居続けている商品です。<strong>楽天市場全体の値段を毎日2回、Qoo10の値段もあわせて、送料込みで記録</strong>しています。{E(d["about"])}</p>
+<p class="lead">2026年10〜11月に楽天市場のスキンケア売れ筋に続けて出ていた商品です。<strong>楽天市場全体の値段を毎日2回、送料込みで記録し、このページは毎週更新</strong>しています。{E(d["about"])}</p>
 <div class="verdict">
 <div class="s">{jdt(at)}時点・送料込みの最安</div>
 <div class="big">{yen(best["price"])}</div>
 <div class="sub">{verdict}</div>
 <div class="sub">1{d["unit"]}あたり {best["price"] / d["amount"]:.0f}円（{d["amount"]}{d["unit"]}）</div>
 </div>
-<h2>今日の値段</h2>
+<h2>{at.month}月{at.day}日の値段</h2>
 <div class="buybox">{''.join(rows)}</div>
 <p class="sm">※クーポン・ポイントは含めていません。値段と在庫は変わります。買う前に必ずリンク先の表示を確かめてください。</p>
-<h2>売れ筋の記録</h2>
-<ul class="facts">
-<li>今日の順位<b>{rk["rank"]}位</b>楽天スキンケア売れ筋（{rk_at.month}月{rk_at.day}日）</li>
-<li>10/10〜11/1の売れ筋8回<b>中央{d["median"]:g}位</b>8回すべてで上位に出ていた</li>
-<li>レビュー<b>{rk["reviews"]:,}件</b>平均{rk["avg"]:.2f}（{E(rk["shop"])}）</li>
-</ul>
 {hist_block}
 <h2>このページの調べ方</h2>
 {HOWTO}
@@ -477,8 +473,8 @@ def extra_page(d, items, src):
     best, body, q, last = d["best"], d["body"], d["qoo10"], d["last"]
     full = f'{d["brand"]} {d["name"]}'
     at = d["at"]
-    title = f'{full}の最安値は？楽天市場・Qoo10を送料込みで毎日比較 - Glow'
-    desc = (f'{full}の値段を楽天市場で毎日2回、Qoo10もあわせて記録しています。{jdt(at)}時点の送料込みの最安は'
+    title = f'{full}の最安値は？楽天市場の店を送料込みで比較（毎週更新） - Glow'
+    desc = (f'{full}の値段を楽天市場で毎日2回記録し、毎週更新しています。{jdt(at)}時点の送料込みの最安は'
             f'{yen(best["price"])}（{best["media"]}・{best["shop"] if best["media"] != "Qoo10" else "Qoo10"}）。')
     url = f'{BASE}glow_item_{d["slug"]}.html'
     head = re.sub(r"<title>.*?</title>", f"<title>{E(title)}</title>", head, flags=re.S)
@@ -511,13 +507,13 @@ def extra_page(d, items, src):
     else:
         verdict = f'{E(best["shop"])}（{E(best["media"])}）が送料込みでいちばん安い値段でした。'
     h = d["hist"]
-    if len(h) >= 14:
-        hist_block = ('<h2>値段の記録（楽天市場・送料込みの最安）</h2><table class="bstbl"><thead><tr><th>日時</th><th class="num">値段</th><th>店</th></tr></thead><tbody>'
+    if len(h) >= 3:
+        hist_block = ('<h2>値段の記録（楽天市場・送料込みの最安・毎朝10時台）</h2><table class="bstbl"><thead><tr><th>日時</th><th class="num">値段</th><th>店</th></tr></thead><tbody>'
                       + "".join(f'<tr><td data-l="日時">{jdt(datetime.strptime(x["at"], "%Y-%m-%d %H:%M"))}</td><td data-l="値段" class="num">{yen(x["price"])}</td><td data-l="店">{E(x["shop"])}</td></tr>' for x in h)
                       + "</tbody></table>")
     else:
         hist_block = (f'<h2>値段の記録</h2><p>この商品の値段の記録は{jdt(datetime.strptime(h[0]["at"], "%Y-%m-%d %H:%M"))}から始めました。'
-                      '1週間分たまったら、ここに値段の動き（今が安い時期かどうか）を載せます。</p>')
+                      '記録がたまったら、ここに値段の動きを載せます。</p>')
     f0 = d["first_rank"]
     if last:
         seen_txt = "・".join(f'{t.month}/{t.day} {r}位' for t, r in d["seen"])
@@ -535,23 +531,21 @@ def extra_page(d, items, src):
 <p class="pr-inline">※本ページには広告（アフィリエイトリンク）を含みます。報酬の有無は掲載順位に影響していません。</p>
 <p class="crumb"><a href="/glow_prices.html#bestsellers">売れ筋の値段帳</a> ＞ {E(d["brand"])}</p>
 {h1_block(d, full)}
-<p class="lead">{E(d["about"])}<strong>楽天市場を毎日2回検索し、Qoo10の値段もあわせて、送料込みで記録</strong>しています。同じ商品名・同じ枚数（7枚入）に限って比べています。検索で見つからなかった店は比べられていないことがあります。</p>
+<p class="lead">{E(d["about"])}<strong>楽天市場を毎日2回検索して送料込みで記録し、このページは毎週更新</strong>しています。同じ商品名・同じ枚数（7枚入）に限って比べています。検索で見つからなかった店は比べられていないことがあります。</p>
 <div class="verdict">
 <div class="s">楽天市場 {jdt(at)}時点{qnote}・送料込みの最安</div>
 <div class="big">{yen(best["price"])}</div>
 <div class="sub">{verdict}</div>
 <div class="sub">1{d["unit"]}あたり {best["price"] / d["amount"]:.0f}円（{d["amount"]}{d["unit"]}）</div>
 </div>
-<h2>今日の値段</h2>
+<h2>{at.month}月{at.day}日の値段</h2>
 <div class="buybox">{''.join(rows)}</div>
 <p class="sm">※クーポン・ポイントは含めていません。値段と在庫は変わります。買う前に必ずリンク先の表示を確かめてください。28枚入りや複数個のセットは、このページの比較に入れていません。</p>
-<h2>売れ筋の記録</h2>
-{rank_block}
 {hist_block}
 <h2>このページの調べ方</h2>
 <ul class="howto">
-<li><strong>楽天市場を毎日2回（10時台と18時台）検索</strong>し、見つかった店のうち同じ商品名・同じ枚数のものだけを比べています。セット品・枚数違いは外しています。</li>
-<li><strong>Qoo10も同じ商品名・同じ枚数で調べています</strong>（更新日時は上に表示）。</li>
+<li><strong>楽天市場を毎日2回（10時台と18時台）検索</strong>し、見つかった店のうち同じ商品名・同じ枚数のものだけを比べています。セット品・枚数違いは外しています。<strong>このページは毎週更新</strong>しています。</li>
+<li>Qoo10の値段は、調べた週だけ載せています。</li>
 <li><strong>送料込みの値段で比べています。</strong>送料が別の店は除外せず、本体の値段に「送料は店と地域によって異なります」と添えて載せています。</li>
 <li>クーポンやポイントは含めていません。<strong>値段と在庫は変わります。</strong>買う前に必ずリンク先の表示を確かめてください。</li>
 </ul>
@@ -584,11 +578,11 @@ def main(argv):
         open(f'glow_item_{d["slug"]}.html', "w", encoding="utf-8").write(item_page(d, items, new))
     for d in extra_items(ranks, pops, qoox):
         open(f'glow_item_{d["slug"]}.html', "w", encoding="utf-8").write(extra_page(d, items, new))
-        print(f'{d["slug"]:28} （時々入る）売れ筋{d["n_seen"]}/{d["n_rank"]}回 → 最安 {d["best"]["price"]:>6} {d["best"]["media"]}・{d["best"]["shop"]}')
+        print(f'{d["slug"]:28} （時々入る） → 最安 {d["best"]["price"]:>6} {d["best"]["media"]}・{d["best"]["shop"]}')
     json.dump(dict(at=at.strftime("%Y-%m-%d %H:%M"), items=[{k: v for k, v in d.items() if k != "about"} for d in items]),
               open("bestsellers.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for d in sorted(items, key=lambda d: -d["save"]):
-        print(f'{d["slug"]:28} 売れ筋{d["rank_now"]["rank"]:>3}位 {d["rank_now"]["price"]:>6} → 最安 {d["best"]["price"]:>6}'
+        print(f'{d["slug"]:28} 売れ筋の店 {(d["rank_now"] or {}).get("price","-"):>6} → 最安 {d["best"]["price"]:>6}'
               f' {d["best"]["media"]:4} 差{d["save"]:>6}  前回差{d["drop"]:>5}  記録{len(d["hist"])}点')
 
 
