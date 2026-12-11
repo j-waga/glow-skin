@@ -1,0 +1,309 @@
+{
+ "_説明": "GlowGuideの公開ページに載せる受賞・順位・No.1・累計などの出典台帳（2026-12-11 作成・改善13）。約束チェック glow_promise_check.js が、診断のブランド説明でこれらの言葉を含む項目に、この台帳の出典URLと確認日があるかを検査する。無ければFAIL＝本番に出さない。",
+ "diagnosis": [
+  {
+   "brand": "dprogram",
+   "field": "note",
+   "text": "総合大賞",
+   "urls": [
+    "https://www.cosme.com/static/bestcosme/dir/2026_half/",
+    "https://www.cosme.net/bestcosme/articles/brand-matome1/"
+   ],
+   "checked": "2026-12-11",
+   "how": "12/11にGlowGuideが受賞元・メーカーのページで確認"
+  },
+  {
+   "brand": "dprogram",
+   "field": "reason",
+   "text": "総合大賞",
+   "urls": [
+    "https://www.cosme.com/static/bestcosme/dir/2026_half/"
+   ],
+   "checked": "2026-12-11",
+   "how": "12/11にGlowGuideが受賞元・メーカーのページで確認"
+  },
+  {
+   "brand": "sofina_ip",
+   "field": "note",
+   "text": "ベスト化粧水 第1位",
+   "urls": [
+    "https://www.kao-kirei.com/ja/official/sofina-ip/products/treatmentlotion/"
+   ],
+   "checked": "2026-12-11",
+   "how": "12/11にGlowGuideが受賞元・メーカーのページで確認"
+  },
+  {
+   "brand": "sofina_ip",
+   "field": "reason",
+   "text": "ベスト化粧水 第1位",
+   "urls": [
+    "https://www.kao-kirei.com/ja/official/sofina-ip/products/treatmentlotion/"
+   ],
+   "checked": "2026-12-11",
+   "how": "12/11にGlowGuideが受賞元・メーカーのページで確認"
+  },
+  {
+   "brand": "lululun",
+   "field": "note",
+   "text": "総合TOP10に2製品",
+   "urls": [
+    "https://www.cosme.com/static/bestcosme/dir/2026_half/"
+   ],
+   "checked": "2026-12-11",
+   "how": "12/11にGlowGuideが受賞元・メーカーのページで確認"
+  },
+  {
+   "brand": "lululun",
+   "field": "reason",
+   "text": "シートマスク部門は第1位",
+   "urls": [
+    "https://www.cosme.com/static/bestcosme/dir/2026_half/",
+    "https://www.cosme.net/products/10280839/"
+   ],
+   "checked": "2026-12-11",
+   "how": "12/11にGlowGuideが受賞元・メーカーのページで確認"
+  },
+  {
+   "brand": "axxzia",
+   "field": "note",
+   "text": "累計700万個",
+   "urls": [
+    "https://prtimes.jp/main/html/rd/p/000000225.000067650.html"
+   ],
+   "checked": "2026-12-11",
+   "how": "週次メモ（プロジェクトの claude/GlowGuide_週次収集メモ_*）に記録された出典。12/11はURLの記録を確認したのみ"
+  },
+  {
+   "brand": "axxzia",
+   "field": "reason",
+   "text": "700万個",
+   "urls": [
+    "https://prtimes.jp/main/html/rd/p/000000225.000067650.html"
+   ],
+   "checked": "2026-12-11",
+   "how": "週次メモ（プロジェクトの claude/GlowGuide_週次収集メモ_*）に記録された出典。12/11はURLの記録を確認したのみ"
+  },
+  {
+   "brand": "p1focus",
+   "field": "note",
+   "text": "9年連続1位",
+   "urls": [
+    "https://corporate.shinnihonseiyaku.co.jp/release/archives/10839"
+   ],
+   "checked": "2026-12-11",
+   "how": "週次メモ（プロジェクトの claude/GlowGuide_週次収集メモ_*）に記録された出典。12/11はURLの記録を確認したのみ"
+  },
+  {
+   "brand": "bglen",
+   "field": "note",
+   "text": "累計550万個",
+   "urls": [
+    "https://prtimes.jp/main/html/rd/p/000000091.000021449.html"
+   ],
+   "checked": "2026-12-11",
+   "how": "週次メモ（プロジェクトの claude/GlowGuide_週次収集メモ_*）に記録された出典。12/11はURLの記録を確認したのみ"
+  },
+  {
+   "brand": "perfectone",
+   "field": "note",
+   "text": "9年連続1位",
+   "urls": [
+    "https://corporate.shinnihonseiyaku.co.jp/release/archives/10839",
+    "https://corporate.shinnihonseiyaku.co.jp/release/archives/10895"
+   ],
+   "checked": "2026-12-11",
+   "how": "週次メモ（プロジェクトの claude/GlowGuide_週次収集メモ_*）に記録された出典。12/11はURLの記録を確認したのみ"
+  },
+  {
+   "brand": "perfectone",
+   "field": "reason",
+   "text": "9年連続1位",
+   "urls": [
+    "https://corporate.shinnihonseiyaku.co.jp/release/archives/10839",
+    "https://corporate.shinnihonseiyaku.co.jp/release/archives/10895"
+   ],
+   "checked": "2026-12-11",
+   "how": "週次メモ（プロジェクトの claude/GlowGuide_週次収集メモ_*）に記録された出典。12/11はURLの記録を確認したのみ"
+  },
+  {
+   "brand": "osaji",
+   "field": "note",
+   "text": "累計販売数1位",
+   "urls": [
+    "https://osaji.net/pages/enrichbioserum-5thanniversary"
+   ],
+   "checked": "2026-12-11",
+   "how": "週次メモ（プロジェクトの claude/GlowGuide_週次収集メモ_*）に記録された出典。12/11はURLの記録を確認したのみ"
+  },
+  {
+   "brand": "osaji",
+   "field": "reason",
+   "text": "累計1位",
+   "urls": [
+    "https://osaji.net/pages/enrichbioserum-5thanniversary"
+   ],
+   "checked": "2026-12-11",
+   "how": "週次メモ（プロジェクトの claude/GlowGuide_週次収集メモ_*）に記録された出典。12/11はURLの記録を確認したのみ"
+  },
+  {
+   "brand": "athletia",
+   "field": "note",
+   "text": "美的HEN 2024年下半期",
+   "urls": [
+    "https://www.biteki.com/item/1888073/",
+    "https://www.biteki.com/1920722/"
+   ],
+   "checked": "2026-12-11",
+   "how": "12/11にGlowGuideが受賞元・メーカーのページで確認"
+  },
+  {
+   "brand": "drck",
+   "field": "note",
+   "text": "ベスト洗顔料 第1位",
+   "urls": [
+    "https://www.cosme.net/bestcosme/archive/2026/category-group/skin_care/"
+   ],
+   "checked": "2026-12-11",
+   "how": "12/11にGlowGuideが受賞元・メーカーのページで確認"
+  },
+  {
+   "brand": "attenir",
+   "field": "note",
+   "text": "2025総合大賞",
+   "urls": [
+    "https://www.attenir.co.jp/corporate/news/data/cosme.pdf",
+    "https://business.cosme.net/column/2512_bestcosme"
+   ],
+   "checked": "2026-12-11",
+   "how": "12/11にGlowGuideが受賞元・メーカーのページで確認"
+  },
+  {
+   "brand": "attenir",
+   "field": "reason",
+   "text": "@cosme大賞",
+   "urls": [
+    "https://www.attenir.co.jp/corporate/news/data/cosme.pdf"
+   ],
+   "checked": "2026-12-11",
+   "how": "12/11にGlowGuideが受賞元・メーカーのページで確認"
+  },
+  {
+   "brand": "aqualabel",
+   "field": "note",
+   "text": "13年連続1位",
+   "urls": [
+    "https://corp.shiseido.com/jp/newsimg/4205_j5a26_jp.pdf"
+   ],
+   "checked": "2026-12-11",
+   "how": "12/11にGlowGuideが受賞元・メーカーのページで確認"
+  },
+  {
+   "brand": "manyo",
+   "field": "note",
+   "text": "5年連続1位",
+   "urls": [
+    "https://prtimes.jp/main/html/rd/p/000000443.000016153.html"
+   ],
+   "checked": "2026-12-11",
+   "how": "週次メモ（プロジェクトの claude/GlowGuide_週次収集メモ_*）に記録された出典。12/11はURLの記録を確認したのみ"
+  },
+  {
+   "brand": "natureconc",
+   "field": "note",
+   "text": "LIPS Best Cosmetics 2024",
+   "urls": [
+    "https://prtimes.jp/main/html/rd/p/000000542.000025614.html"
+   ],
+   "checked": "2026-12-11",
+   "how": "12/11にGlowGuideが受賞元・メーカーのページで確認"
+  },
+  {
+   "brand": "elixir",
+   "field": "note",
+   "text": "19年連続No.1",
+   "urls": [
+    "https://corp.shiseido.com/jp/newsimg/4206_s6q22_jp.pdf"
+   ],
+   "checked": "2026-12-11",
+   "how": "12/11にGlowGuideが受賞元・メーカーのページで確認"
+  },
+  {
+   "brand": "est",
+   "field": "note",
+   "text": "価格別賞",
+   "urls": [
+    "https://www.cosme.net/products/10278521/"
+   ],
+   "checked": "2026-12-11",
+   "how": "12/11にGlowGuideが受賞元・メーカーのページで確認"
+  },
+  {
+   "brand": "aestura",
+   "field": "note",
+   "text": "2023年上半期の累積販売額1位",
+   "urls": [
+    "https://www.fashionsnap.com/article/2023-07-28/aestura-japanlaunch-23/"
+   ],
+   "checked": "2026-12-11",
+   "how": "12/11にGlowGuideが受賞元・メーカーのページで確認（メディア記事。メーカーの注釈は引継ぎ書99に記録）"
+  },
+  {
+   "brand": "drg",
+   "field": "note",
+   "text": "浸透率No.1",
+   "urls": [
+    "https://prtimes.jp/main/html/rd/p/000000004.000152955.html"
+   ],
+   "checked": "2026-12-11",
+   "how": "12/11にGlowGuideが受賞元・メーカーのページで確認"
+  },
+  {
+   "brand": "lipopeel",
+   "field": "note",
+   "text": "累計出荷77万本",
+   "urls": [
+    "https://prtimes.jp/main/html/rd/p/000000625.000074187.html"
+   ],
+   "checked": "2026-12-11",
+   "how": "週次メモ（プロジェクトの claude/GlowGuide_週次収集メモ_*）に記録された出典。12/11はURLの記録を確認したのみ"
+  }
+ ],
+ "pages": {
+  "glow_bestcosme_2026.html": {
+   "checked": "2026-12-11",
+   "how": "12/11にGlowGuideが受賞元・メーカーのページで確認",
+   "urls": [
+    "https://www.cosme.net/bestcosme/archive/2026/category-group/skin_care/",
+    "https://www.istyle.co.jp/news/press/2026/11/1118-bc.html",
+    "https://prtimes.jp/main/html/rd/p/000000073.000126707.html",
+    "https://prtimes.jp/main/html/rd/p/000000456.000010341.html",
+    "https://prtimes.jp/main/html/rd/p/000001924.000009276.html",
+    "https://www.cosme.com/products/detail.php?product_id=395034",
+    "https://www.cosme.net/brands/103508/tieup/103508202611-01/page.html",
+    "https://lipscosme.com/articles/12865",
+    "https://lipscosme.com/articles/12870",
+    "https://lipscosme.com/products/571338",
+    "https://lipscosme.com/rankings/148/brand_features/14"
+   ],
+   "badges": {
+    "@cosme 総合2位・アイケア部門1位": "istyle 1118-bc / cosme.net skin_care",
+    "LIPS 目もとケア・アイクリーム部門1位": "lipscosme articles/12865",
+    "@cosme 洗顔料部門3位・ロープライス洗顔料1位": "cosme.net skin_care / prtimes 000001924.000009276",
+    "LIPS 総合大賞2位・クレイ洗顔部門1位": "lipscosme articles/12870",
+    "@cosme 殿堂入り": "prtimes 000000456.000010341",
+    "@cosme SHOPPING ベストヒット賞 総合6位（販売実績）": "prtimes 000000456.000010341",
+    "@cosme クレンジング部門3位・ロープライス クレンジング1位・下半期クレンジング新人賞1位": "cosme.com product 395034",
+    "@cosme クレンジング部門2位": "cosme.net skin_care",
+    "LIPS クレンジングオイル部門1位": "lipscosme products/571338",
+    "@cosme シートマスク部門3位（ハイドラ EX マスク）": "cosme.net skin_care",
+    "@cosme ロープライス シートマスク1位（プレシャス GREEN）": "cosme.net tieup 103508202611-01",
+    "@cosme 総合4位・美容液部門1位": "prtimes 000000073.000126707 / cosme.net skin_care",
+    "LIPS ミスト状化粧水部門1位（同シリーズのミスト）": "lipscosme articles/12865",
+    "@cosme 化粧水部門1位": "cosme.net skin_care",
+    "LIPS 化粧水部門1位": "lipscosme articles/12865",
+    "@cosme フェイスクリーム部門1位（総合5位）": "cosme.net skin_care / istyle 1118-bc",
+    "LIPS フェイスクリーム部門1位": "lipscosme articles/12865"
+   }
+  }
+ }
+}
