@@ -288,7 +288,8 @@ td b{color:#c0392b}
 (function(){var bs=document.querySelectorAll('.wc-filter button'),cs=document.querySelectorAll('.wc');
 bs.forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.t;bs.forEach(function(x){x.classList.toggle('on',x===b)});
 cs.forEach(function(c){c.hidden=!(t==='all'||c.dataset.types.split(' ').indexOf(t)>=0)});
-try{gtag('event','filter_click',{event_category:'winter_moisturizer',skin:t})}catch(e){}})})})();
+try{gtag('event','filter_click',{event_category:'winter_moisturizer',skin:t})}catch(e){}})});
+var h=(location.hash||'').slice(1);if(h){var b=document.querySelector('.wc-filter button[data-t="'+h+'"]');if(b){b.click();b.scrollIntoView({block:'center'})}}})();
 </script>
 
 
