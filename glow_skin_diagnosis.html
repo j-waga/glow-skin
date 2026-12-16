@@ -287,6 +287,8 @@
   .guide-item .guide-more { margin-top: 10px; font-size: 0.8rem; }
   .guide-item .guide-more a { color: var(--plum-dark); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--rose); padding-bottom: 1px; }
   .guide-item .guide-more a:hover { color: var(--rose); }
+  .winter-link { margin: 12px 0 4px; padding: 12px 14px; background: #fff; border: 1px solid var(--rose); border-radius: 12px; font-size: 0.84rem; line-height: 1.7; }
+  .winter-link a { color: var(--plum-dark); font-weight: 700; }
 
   /* ── FOOTER ── */
   .site-footer { background: var(--plum-dark); color: rgba(255,255,255,0.62); padding: 36px 20px 44px; text-align: center; font-size: 0.76rem; line-height: 1.9; }
@@ -434,6 +436,7 @@
 
     <div class="section-title">🧪 あなたの肌に効く成分</div>
     <div class="ingredient-box" id="ingredientBox"></div>
+    <p class="winter-link" id="winterLink" style="display:none;"></p>
 
     <div class="section-title">📋 あなたに必要なスキンケアステップ</div>
     <div class="step-guide" id="stepGuide"></div>
@@ -731,6 +734,14 @@ budgetPicks = brandIds.filter(id => DB.profiles[id] && cheaperAllowed.has(id) &&
     <div class="ingredient-list">${ing.avoid.map(i=>`<span class="i-chip i-avoid">${i}</span>`).join('')}</div>
     ${ing.trend.length?`<h4 style="margin-top:16px">📈 2026年注目トレンド成分</h4>
     <div class="ingredient-list">${ing.trend.map(i=>`<span class="i-chip i-trend">${i}</span>`).join('')}</div>`:''}`;
+
+  // ── 冬の保湿クリーム特集への案内（2026-12-16 追加・乾燥肌／インナードライ／敏感肌のときだけ）──
+  const WINTER_TYPES = { dry: '乾燥肌', innerdry: 'インナードライ', sensitive: '敏感肌' };
+  const wl = document.getElementById('winterLink');
+  if (WINTER_TYPES[skin]) {
+    wl.innerHTML = `<b>冬の注意点</b>：冬は空気が乾き、肌がつっぱりやすくなります。${WINTER_TYPES[skin]}に向く成分を含む保湿クリームを、全成分の事実だけで集めた特集はこちら →<a href="/glow_winter_moisturizer_2026.html#${skin}" onclick="gtag('event','internal_click',{event_category:'diagnosis_result',target:'winter_moisturizer',skin_type:'${skin}'})">冬の保湿クリーム、成分で選ぶ</a>`;
+    wl.style.display = '';
+  } else { wl.innerHTML = ''; wl.style.display = 'none'; }
 
   const sg = DB.steps[skin] || DB.steps['dry'];
   document.getElementById('stepGuide').innerHTML = sg.map(([num,name,desc,req])=>`
