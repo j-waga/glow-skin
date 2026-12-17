@@ -83,6 +83,16 @@ def aff(u):
     return u
 
 
+def other_amount(name, it):
+    import unicodedata
+    n = unicodedata.normalize("NFKC", name).lower().replace(" ", "")
+    unit = it.get("unit", "").lower()
+    if not unit or not it.get("amount"):
+        return False
+    vals = {float(v) for v in re.findall(r"(\d+(?:\.\d+)?)" + re.escape(unit), n)}
+    return any(v != float(it["amount"]) for v in vals)
+
+
 def snapshot(rank_csv, pop_csv, qoo=None):
     """1回分（ランキング1本＋売れ筋の定番1本）から、商品ごとの候補と最安を出す。"""
     rank = {r["itemCode"]: r for r in read(rank_csv)} if rank_csv else {}
@@ -95,6 +105,9 @@ def snapshot(rank_csv, pop_csv, qoo=None):
             cands.append(dict(kind="rank", media="楽天市場", shop=r["shopName"].replace("　", " "), price=int(r["itemPrice"]),
                               incl=r["postageFlag"] == "0", url=aff(r["affiliateUrl"]), rank=int(r["rank"]),
                               reviews=int(r["reviewCount"]), avg=float(r["reviewAverage"])))
+        # 2026-12-18：狙いと違う容量が商品名に入っている出品（「175mL / 350mL」を選ぶページなど）は、表示の値段が別の容量のものなので外す
+        if p and other_amount(p.get("取得商品名", ""), it):
+            p = None
         if p and p["成否"] == "取得" and p["総額"]:
             cands.append(dict(kind="incl", media="楽天市場", shop=p["ショップ名"], price=int(p["総額"]), incl=True, url=aff(p["商品URL"])))
         if p and p.get("本体最安_価格"):
@@ -165,6 +178,10 @@ def collect(rank_csvs, pop_csvs, qoo=None, qoo_prev=None):
 
 
 CSS = """<style>
+.bs-img{display:block;line-height:0;background:#fff;border:1px solid #eee;border-radius:10px;overflow:hidden;width:max-content}
+.bs-img img{display:block;object-fit:contain;background:#fff}
+.bs-card .bs-img{margin:0 auto 8px}
+td .bs-img{float:left;margin:2px 10px 4px 0}
 #bestsellers{scroll-margin-top:60px}
 .bs-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
 .bs-tools input{flex:1 1 220px;font-size:16px;padding:10px 12px;border:1px solid #ccc;border-radius:10px}
@@ -229,6 +246,20 @@ ITEM_IMG_CSS = (".item-head{display:flex;align-items:center;gap:14px}.item-head 
                 "@media(max-width:600px){.item-img{width:68px;height:68px}.item-head{gap:10px}}")
 
 
+# ── 値段帳の売れ筋の欄の写真（2026-12-18 本人「商品箇所に画像が無い。購買欲が違う」）。data/product_images.json の bestsellers
+#    /img/ で始まるものは保存済みの写真、それ以外は楽天の画像サーバーのパス。写真は商品ページへのリンク（商品名と同じ）
+BS_IMG = json.load(open("data/product_images.json", encoding="utf-8"))["bestsellers"]
+
+
+def bs_img(d, size):
+    p = BS_IMG.get(d["slug"], "")
+    if not p:
+        return ""
+    src = p if p.startswith("/img/") else f"https://tshop.r10s.jp/{p}?fitin=275:275"
+    return (f'<a class="bs-img" href="/glow_item_{d["slug"]}.html"><img src="{E(src)}" alt="{E(d["brand"])} {E(d["name"])}" '
+            f'width="{size}" height="{size}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></a>')
+
+
 def h1_block(d, full):
     h1 = f'<h1>{E(full)}は、どこで買うと安いか</h1>'
     img = ITEM_IMG.get(d["slug"])
@@ -290,7 +321,7 @@ def section(items, at, prev_at, qoo_at=None):
     top = [d for d in by_save if d["save"] > 0][:3]
     drops = [d for d in items if d["drop"] > 0]
     cards = "".join(
-        f'<div class="bs-card" data-bs="{E(keyword(d))}" data-cat="{d["cat"]}"><div class="k">{d["cat"]}</div>'
+        f'<div class="bs-card" data-bs="{E(keyword(d))}" data-cat="{d["cat"]}">{bs_img(d, 96)}<div class="k">{d["cat"]}</div>'
         f'<div class="n"><a href="/glow_item_{d["slug"]}.html">{E(d["brand"])} {E(d["name"])}</a></div>'
         f'<div class="big">{yen(d["best"]["price"])}</div>'
         f'<div class="sv">{E(d["best"]["media"])}・売れ筋の店（{yen(d["rank_now"]["price"])}）より<span class="save">{yen(d["save"])}安い</span></div>'
@@ -309,7 +340,7 @@ def section(items, at, prev_at, qoo_at=None):
                 f'{chg(c, prev)}{btn(c)}</td>')
     trs = "".join(
         f'<tr data-bs="{E(keyword(d))}" data-cat="{d["cat"]}">'
-        f'<td data-l="商品"><a href="/glow_item_{d["slug"]}.html"><strong>{E(d["brand"])}</strong><br>{E(d["name"])}</a>'
+        f'<td data-l="商品">{bs_img(d, 56)}<a href="/glow_item_{d["slug"]}.html"><strong>{E(d["brand"])}</strong><br>{E(d["name"])}</a>'
         f'<span class="sm">{d["cat"]}</span>'
         + (f'<span class="sm">売れ筋の店 {yen(d["rank_now"]["price"])}（{E(d["rank_now"]["shop"])}）</span>' if d["rank_now"] else "")
         +         f'{f"<span class=save>最安は売れ筋の店より{yen(d["save"])}安い（{E(d["best"]["media"])}）</span>" if d["save"] > 0 else ("<span class=sm>売れ筋の店がいちばん安い</span>" if d["rank_now"] else "")}</td>'

@@ -44,6 +44,24 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+# ── 商品写真（2026-12-18 本人「商品箇所に画像が無い。購買欲が違う」・司令塔 12/17 5:50）
+#    data/product_images.json の diag（楽天の画像サーバーのパス）を使う。楽天の商品ページがある品は写真も同じリンク先にする
+IMGS = json.load(open(os.path.join(HERE, "data", "product_images.json"), encoding="utf-8"))["diag"]
+
+
+def pimg(k, l, size=64):
+    path = IMGS.get(k, "")
+    if not re.match(r'^[A-Za-z0-9_./\-\[\]]+\.(jpg|jpeg|png|gif)$', path, re.I):
+        return ""
+    src = f"https://tshop.r10s.jp/{path}?fitin=275:275"
+    im = (f'<img src="{esc(src)}" alt="{esc(l["product"])}" width="{size}" height="{size}" loading="lazy" '
+          'referrerpolicy="no-referrer-when-downgrade">')
+    if l.get("url"):
+        return (f'<a class="pimg" href="{esc(l["url"])}" target="_blank" rel="sponsored nofollow noopener" '
+                f'onclick="gtag(\'event\',\'affiliate_click\',{{link_type:\'rakuten_image\',event_category:\'glow_prices\',brand_id:\'{esc(k)}\'}})">{im}</a>')
+    return f'<span class="pimg">{im}</span>'
+
+
 def yen(n):
     return f"{n:,}円"
 
@@ -73,7 +91,7 @@ def main():
     for k, v in items.items():
         l = v["live"]
         pn = l.get("prev_note", "")
-        if pn.startswith("先週は送料"):
+        if pn.startswith(("前回は送料", "先週は送料")):
             gated.append(k)
         if pn:
             swapped.append(k)
@@ -138,7 +156,7 @@ def main():
         for k in sorted(moved, key=lambda k: -abs(items[k]["live"]["total"] - items[k]["live"]["prev"])):
             l = items[k]["live"]
             diff = l["total"] - l["prev"]
-            if l.get("prev_note", "").startswith("先週は送料"):
+            if l.get("prev_note", "").startswith(("前回は送料", "先週は送料")):
                 sign = '<span class="d-na">比較できません</span>'
             elif diff > 0:
                 sign = f'<span class="d-up">＋{diff:,}円</span>'
@@ -146,7 +164,7 @@ def main():
                 sign = f'<span class="d-dn">−{abs(diff):,}円</span>'
             else:
                 sign = '<span class="d-eq">同額</span>'
-            A(f'<tr><td data-l="品目"><strong>{esc(B[k]["name"])}</strong><br>'
+            A(f'<tr><td data-l="品目">{pimg(k, l, 52)}<strong>{esc(B[k]["name"])}</strong><br>'
               f'<span class="pname">{esc(l["product"])}</span></td>'
               f'<td data-l="{PVs}">{yen(l["prev"])}</td>'
               f'<td data-l="{NW}"><strong>{yen(l["total"])}</strong></td>'
@@ -156,8 +174,8 @@ def main():
         if gated:
             g = gated[0]
             A('<p class="caveat"><strong>比べられないものは、比べていません。</strong>'
-              f'{esc(B[g]["name"])}は、前回が送料別の価格、今回が送料込みの総額です。'
-              '土台が違うので、差を出さずに両方の数字だけを載せています。'
+              + (f'{esc(B[g]["name"])}は、前回が送料込みの総額、今回が送料別の本体価格です。' if items[g]["live"].get("prev_note", "").endswith("送料込みの価格でした") else f'{esc(B[g]["name"])}は、前回が送料別の価格、今回が送料込みの総額です。')
+              + '土台が違うので、差を出さずに両方の数字だけを載せています。'
               '安くなった・高くなったと書けるのは、同じ土台どうしのときだけです。</p>')
 
     # ── 全品
@@ -176,7 +194,7 @@ def main():
                 link = (f'<a class="buy" href="{esc(l["url"])}" target="_blank" '
                         f'rel="sponsored nofollow noopener">楽天市場で見る</a>')
             diff = l["total"] - l["prev"]
-            if l.get("prev_note", "").startswith("先週は送料"):
+            if l.get("prev_note", "").startswith(("前回は送料", "先週は送料")):
                 pv = f'{yen(l["prev"])}<br><span class="d-na">土台が違うため比較なし</span>'
             elif diff == 0:
                 pv = f'{yen(l["prev"])}<br><span class="d-eq">同額</span>'
@@ -186,7 +204,7 @@ def main():
                 pv = f'{yen(l["prev"])}<br><span class="d-dn">−{abs(diff):,}円</span>'
             # 販売元がブランド名に含まれているときは重ねて出さない
             mk = "" if b["maker"] in b["name"] else f'<span class="maker">{esc(b["maker"])}</span>'
-            A(f'<tr><td data-l="ブランド・商品"><strong>{esc(b["name"])}</strong> {mk}<br>'
+            A(f'<tr><td data-l="ブランド・商品">{pimg(k, l)}<strong>{esc(b["name"])}</strong> {mk}<br>'
               f'<span class="pname">{esc(l["product"])}</span> {note}</td>'
               f'<td data-l="媒体・店">{esc(l["media"])}<br>'
               f'<span class="shop">{esc(l["shop"])}</span><br>'
@@ -300,6 +318,9 @@ th,td{border:1px solid var(--line);padding:10px 11px;text-align:left;vertical-al
 th{background:#f4f0ec;font-weight:700;font-size:13.5px;white-space:nowrap}
 td.total{white-space:nowrap}
 .pname{color:var(--sub);font-size:13px}
+.pimg{float:left;display:block;margin:2px 12px 4px 0;background:#fff;border:1px solid #eee;border-radius:10px;overflow:hidden;line-height:0}
+.pimg img{display:block;object-fit:contain;background:#fff}
+@media(max-width:600px){.pimg img{width:56px;height:56px}}
 .maker{color:var(--sub);font-size:12px}
 .shop{font-size:13px}
 .at{color:var(--sub);font-size:12px}
