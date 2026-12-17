@@ -1,8 +1,8 @@
 {
  "schema": "glow-prices-page-1",
- "generated_at": "2026-12-10T11:12:00+09:00",
- "prev_at": "2026-11-26T11:12:00+09:00",
- "source": "n8n CSV原本 rakuten_20261210_1101.csv / yahoo_20261210_1112.csv（値段帳ページ専用。診断は読まない）",
+ "generated_at": "2026-12-17T11:12:00+09:00",
+ "prev_at": "2026-12-10T11:12:00+09:00",
+ "source": "n8n CSV原本 rakuten_20261217_1101.csv / yahoo_20261217_1112.csv（値段帳ページ専用。診断は読まない）",
  "items": {
   "cosrx": {
    "live": {
@@ -26,18 +26,18 @@
   },
   "lrp": {
    "live": {
-    "product": "【ラロッシュポゼ】UVイデアXLプロテクショントーンアップ ローズ+ (SPF50+/PA++++) 30mL ※定形外郵便送料無料※規格内",
+    "product": "【楽天モバイル限定 最大3000円OFF】ラロッシュポゼ UVイデアXL プロテクショントーンアップ ローズ+ 30ml SPF50+ PA++++ #ピンク…",
     "media": "楽天",
-    "total": 3220,
-    "shop": "ルーナデーア",
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00raz5m.g1h9q065.g00raz5m.g1h9rea8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flunadea%2F10006559%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flunadea%2Fi%2F10006592%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "prev": 3218,
+    "total": 3218,
+    "shop": "おしゃれcafe楽天市場店",
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00quiom.g1h9qdbd.g00quiom.g1h9r332/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fosharecafe%2F61801204012%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fosharecafe%2Fi%2F10098581%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
+    "prev": 3220,
     "prev_note": "安い店が入れ替わりました"
    }
   },
   "sofina_ip": {
    "live": {
-    "product": "◆スーパーSALE最大2000円OFF&P5倍◆【花王認定ショップ】ソフィーナ iP ベースケア セラム (土台美容液) レフィル(90g) 本体(90g) …",
+    "product": "◆2点で5％OFF◆【花王認定ショップ】ソフィーナ iP ベースケア セラム (土台美容液) レフィル(90g) 本体(90g) レフィル(180g) SOF…",
     "media": "楽天",
     "total": 2970,
     "shop": "シャン コスメディア楽天市場店",
@@ -47,35 +47,32 @@
   },
   "muji": {
    "live": {
-    "product": "【送料無料】MUJI 無印良品 化粧水 敏感肌用 高保湿 300mL 83434991 色：新シリーズ、サイズ：本体",
-    "media": "楽天",
-    "total": 1588,
-    "shop": "DragonDash楽天市場店",
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00uosam.g1h9qd40.g00uosam.g1h9rc1f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdragondash%2Fb0cl3t2d3v%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdragondash%2Fi%2F10190416%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "prev": 1459,
-    "prev_note": "前回はYahoo!の価格でした"
+    "product": "MUJI 無印良品 化粧水 敏感肌用 高保湿 300mL 83434991",
+    "media": "Yahoo!",
+    "total": 1471,
+    "shop": "雑貨屋MelloMellow",
+    "prev": 1588,
+    "prev_note": "前回は楽天の価格でした"
    }
   },
   "muji_age": {
    "live": {
-    "product": "無印良品 無印良品 エイジングケア化粧水 300mL 83451141",
-    "media": "楽天",
-    "total": 3680,
-    "shop": "ショップ ひまわり",
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00tkjtm.g1h9q00b.g00tkjtm.g1h9r763/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjatakana%2Fd-item-b0cssps4b6%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjatakana%2Fi%2F10007425%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "prev": 2980,
-    "prev_note": "前回はYahoo!の価格でした"
+    "product": "MUJI 無印良品 エイジングケア化粧水 300mL 83451141",
+    "media": "Yahoo!",
+    "total": 3069,
+    "shop": "雑貨屋MelloMellow",
+    "prev": 3680,
+    "prev_note": "前回は楽天の価格でした"
    }
   },
   "muji_clear": {
    "live": {
-    "product": "【送料無料】無印良品 薬用クリアケア化粧水 色：—、サイズ：300 ml",
-    "media": "楽天",
-    "total": 2529,
-    "shop": "シンアサヒスマイル楽天市場店",
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00ux42m.g1h9qe69.g00ux42m.g1h9re74/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsinasahismile%2Fb0d86txklj%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsinasahismile%2Fi%2F10075476%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "prev": 2321,
-    "prev_note": "前回はYahoo!の価格でした"
+    "product": "MUJI 無印良品 薬用クリアケア化粧水 300mL OAQ16A4S 83924430",
+    "media": "Yahoo!",
+    "total": 2334,
+    "shop": "雑貨屋MelloMellow",
+    "prev": 2529,
+    "prev_note": "前回は楽天の価格でした"
    }
   },
   "laneige": {
@@ -90,13 +87,12 @@
   },
   "obagi": {
    "live": {
-    "product": "Obagi オバジC5 セラム 12mL 美容液 毛穴 キメ ざらつき ビタミンC ビタミンE [ギフトラッピング対応]",
-    "media": "楽天",
-    "total": 3495,
-    "shop": "ダイキ楽天市場店",
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00u1ixm.g1h9q7d6.g00u1ixm.g1h9r081/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdaikisone%2Fobagi9921%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdaikisone%2Fi%2F10012513%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "prev": 2840,
-    "prev_note": "安い店が入れ替わりました"
+    "product": "Obagi オバジC5 セラム 12mL 美容液 [ギフトラッピング対応]",
+    "media": "Yahoo!",
+    "total": 3069,
+    "shop": "かいちゃんのお店",
+    "prev": 3495,
+    "prev_note": "前回は楽天の価格でした"
    }
   },
   "pola": {
@@ -106,18 +102,17 @@
     "total": 9468,
     "shop": "ビューティー銀座",
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00ri8cm.g1h9q166.g00ri8cm.g1h9rd87/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmiryoku%2F30926%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmiryoku%2Fi%2F10015887%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "prev": 10480,
-    "prev_note": "安い店が入れ替わりました"
+    "prev": 9468
    }
   },
   "curel": {
    "live": {
-    "product": "まとめ買いがお得 Curel キュレル 潤浸保湿 化粧水 III とてもしっとり 150mlローション",
-    "media": "楽天",
-    "total": 1923,
-    "shop": "NITIRAKUYA",
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00tlidm.g1h9q3fd.g00tlidm.g1h9r4b9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsunglow%2F4901301236180%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsunglow%2Fi%2F10006001%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "prev": 1923
+    "product": "キュレル 潤浸保湿 化粧水III とてもしっとり １５０ｍＬ(M)",
+    "media": "Yahoo!",
+    "total": 1922,
+    "shop": "ウェルパークヤフーショッピング店",
+    "prev": 1923,
+    "prev_note": "前回は楽天の価格でした"
    }
   },
   "clinique": {
@@ -127,8 +122,7 @@
     "total": 2920,
     "shop": "コスメ・香水のベストワン",
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00qc51m.g1h9q681.g00qc51m.g1h9rbc2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fper-bestone%2F1012737200%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fper-bestone%2Fi%2F10023121%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "prev": 2803,
-    "prev_note": "安い店が入れ替わりました"
+    "prev": 2920
    }
   },
   "anua": {
@@ -153,33 +147,36 @@
   },
   "cerave": {
    "live": {
-    "product": "【最大1000円OFFクーポン★3日20時-11日2時】セラヴィ デイリーモイスチャライジングローション 87ml CeraVe Daily Moisturi…",
+    "product": "【8000円以上1000円OFFクーポンあり★18日9時迄】セラヴィ デイリーモイスチャライジングローション 87ml CeraVe Daily Moistu…",
     "media": "楽天",
     "total": 1499,
     "shop": "CMG海外トレンドショップ",
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00ux1bm.g1h9q5b7.g00ux1bm.g1h9r64f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcbbtre%2Fwm-53751%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fcbbtre%2Fi%2F10005481%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
     "note": "送料別・要確認",
-    "prev": 1449
+    "prev": 1499
    }
   },
   "etvos": {
    "live": {
     "product": "ETVOS エトヴォス モイスチャライジングローション 本体 150ml 化粧水[ギフトラッピング対応]",
     "media": "楽天",
-    "total": 3198,
-    "shop": "コスメイツミ",
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00uuc4m.g1h9qf6e.g00uuc4m.g1h9r3e2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcosmeitsumi%2Fetvos6571%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fcosmeitsumi%2Fi%2F10006780%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "prev": 3226,
+    "total": 2978,
+    "shop": "DAIKISHOP",
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00u87xm.g1h9qdac.g00u87xm.g1h9rdff/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdaikishop%2Fetvos6571%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdaikishop%2Fi%2F10010537%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
+    "prev": 3198,
     "prev_note": "安い店が入れ替わりました"
    }
   },
   "chifure": {
    "live": {
-    "product": "【送料無料】 ちふれ 保湿化粧水 さっぱり 180ml",
-    "media": "Yahoo!",
-    "total": 900,
-    "shop": "Goodsaniaマック土居店2ndstore",
-    "prev": 900
+    "product": "ちふれ化粧品 保湿化粧水 さっぱりタイプ180mL",
+    "media": "楽天",
+    "total": 660,
+    "shop": "コジマ楽天市場店",
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00r8mvm.g1h9q94f.g00r8mvm.g1h9r87c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4974972287515%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11297785%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
+    "note": "送料別・要確認",
+    "prev": 900,
+    "prev_note": "前回は送料込みの価格でした"
    }
   },
   "hadalabo": {
@@ -194,12 +191,13 @@
   },
   "decorte": {
    "live": {
-    "product": "☆ コスメデコルテ リポソーム アドバンスト リペアセラム 50ml KOSE コーセー COSME DECORTE 導入美容液 エイジングケア 1滴に1兆個…",
+    "product": "コーセー コスメデコルテ リポソームアドバンストリペアセラム 50ml【美容液】【COSME DECORTE】【宅配便送料無料】(6047733)",
     "media": "楽天",
-    "total": 6450,
-    "shop": "ハッピーライフスタイルショップ",
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00t5ukm.g1h9qfbf.g00t5ukm.g1h9r7d2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhappylifestyleshop%2Fmic12l-17-1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhappylifestyleshop%2Fi%2F10132417%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "prev": 6450
+    "total": 7120,
+    "shop": "おしゃれcafe楽天市場店",
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00quiom.g1h9qdbd.g00quiom.g1h9r332/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fosharecafe%2F6047733%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fosharecafe%2Fi%2F10085420%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
+    "prev": 6450,
+    "prev_note": "安い店が入れ替わりました"
    }
   },
   "minon": {
@@ -235,11 +233,10 @@
    "live": {
     "product": "【楽天モバイル限定 最大3000円OFF】【国内正規品】ASTALIFT アスタリフト アドバンスドローション 130ml(レフィル)【化粧水】【宅配便送料無…",
     "media": "楽天",
-    "total": 3587,
+    "total": 3570,
     "shop": "おしゃれcafe楽天市場店",
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00quiom.g1h9qdbd.g00quiom.g1h9r332/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fosharecafe%2F62111203007%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fosharecafe%2Fi%2F10097392%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "prev": 3570,
-    "prev_note": "安い店が入れ替わりました"
+    "prev": 3587
    }
   },
   "sulwhasoo": {
@@ -248,8 +245,7 @@
     "media": "Yahoo!",
     "total": 10400,
     "shop": "KSCO",
-    "prev": 9900,
-    "prev_note": "前回は楽天の価格でした"
+    "prev": 10400
    }
   },
   "adryS": {

@@ -39,7 +39,10 @@ for k in KEY.values():
     p = prev['items'].get(k, {}).get('live')
     if p:
         live['prev'] = p['total']
-        if p['media'] != live['media']: live['prev_note'] = f"前回は{p['media']}の価格でした"
+        # 2026-12-18：前回と土台（送料込み／送料別）が違うときは差を出さない（ページ側で「比較できません」）
+        if ('送料別' in p.get('note', '')) != ('送料別' in live.get('note', '')):
+            live['prev_note'] = '前回は送料込みの価格でした' if '送料別' in live.get('note', '') else '前回は送料別の価格でした'
+        elif p['media'] != live['media']: live['prev_note'] = f"前回は{p['media']}の価格でした"
         elif p.get('shop') != live['shop']: live['prev_note'] = '安い店が入れ替わりました'
     items[k] = {'live': live}
 r_at = next(csv.DictReader(open(rk, encoding='utf-8-sig')))['取得日時']

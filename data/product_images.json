@@ -1,0 +1,41 @@
+{
+ "_about": "値段帳 glow_prices.html の商品写真（2026-12-18 GlowGuide）。diag＝肌診断27品（楽天の画像サーバーのパス）、bestsellers＝売れ筋の値段帳（img/products の保存済み写真、無ければ楽天の画像）。写真は Chrome で一覧にして目で確かめたもの（セールの文字・セット品・別容量は外す）。毎週の値段の更新では変えなくてよい。商品が入れ替わったときだけ足す",
+ "diag": {
+  "cosrx": "flytoyou/cabinet/cosrx/1059212634-8001fly.jpg",
+  "theordinary": "roseroseshop/cabinet/compass1650603931.jpg",
+  "lrp": "osharecafe/cabinet/product_osk/beauty/6056029.jpg",
+  "sofina_ip": "fines-f/cabinet/6/4901301412867.jpg",
+  "muji": "mujirushi-ryohin/cabinet/item35/4550583434991.jpg",
+  "muji_age": "jatakana/cabinet/batch5/pure-4350.jpg",
+  "muji_clear": "mujirushi-ryohin/cabinet/item35/4550583924430.jpg",
+  "laneige": "net-cosmeleaf/cabinet/laneige/8809643053273.jpg",
+  "obagi": "daikisone/cabinet/o/obagi9921_001.jpg",
+  "pola": "miryoku/cabinet/03088786/03262569/09525037/30926.jpg",
+  "curel": "ladydrugplus/cabinet/pic117/4901301236180_1.jpg",
+  "clinique": "per-bestone/cabinet/10127/1012737200.jpg",
+  "anua": "suzuyaebisudo/cabinet/product/item02/imgrc0125682151.jpg",
+  "iope": "towbworld/cabinet/07583972/07788486/imgrc0102513411.jpg",
+  "cerave": "cbbtre/cabinet/item/wm_52001-54000/wm-53751.jpg",
+  "etvos": "daikishop/cabinet/n/etvos6571_001.jpg",
+  "chifure": "r-kojima/cabinet/n0000000661/4974972287515_1.jpg",
+  "hadalabo": "nafco/cabinet/item298/n20733391_1.jpg",
+  "decorte": "osharecafe/cabinet/product/ks_images/ks-6047733.jpg",
+  "minon": "daikisone/cabinet/l/minon0335_001.jpg",
+  "transino": "ladydrugplus/cabinet/pic2767/4987107673473_1.jpg",
+  "arouge": "ds-kotobukiya/cabinet/12908948/4987305035257_6.jpg",
+  "astalift": "osharecafe/cabinet/product_osk/beauty2/6055754.jpg",
+  "sulwhasoo": "flytoyou/cabinet/sulwhasoo/1143376862-8001fly.jpg",
+  "adryS": "taisho-directshop/cabinet/tmb/433_adrys.jpg",
+  "melanocc": "nafco/cabinet/item317/n24101325_1.jpg",
+  "biore": "nafco/cabinet/item299/n23826922_1.jpg"
+ },
+ "bestsellers": {
+  "aestura_atobarrier365": "/img/products/aestura_atobarrier365.jpg",
+  "attenir_cleanse_oil_350": "/img/products/attenir_cleanse_oil.jpg",
+  "elixir_brightening_refill": "/img/products/elixir_brightening_refill.jpg",
+  "elixir_retinopower": "/img/products/elixir_retinopower.jpg",
+  "fancl_mild_cleansing_oil": "/img/products/fancl_mild_cleansing_oil.jpg",
+  "lululun_hydra_ex": "/img/products/lululun_hydra_ex.jpg",
+  "takami_skinpeel": "cosme21/cabinet/q/takami0623_001.jpg"
+ }
+}
