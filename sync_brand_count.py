@@ -28,7 +28,9 @@ TARGETS = ["index.html", "about.html", "glow_skin_diagnosis.html",
            # 9/18 の 132 のまま取り残されていた（計10箇所）。印のあるファイルは必ずここに入れること。
            "glow_type_aging.html", "glow_type_combo.html", "glow_type_innerdry.html",
            "glow_type_oily.html", "glow_type_sensitive.html",
-           "glow_sale_amazon_prime.html"]
+           "glow_sale_amazon_prime.html",
+           # 2026-12-21 追加：検索の関心カレンダー
+           "glow_skin_calendar.html"]
 
 REGION_JA = {"JP": "日本", "KR": "韓国", "US": "アメリカ", "EU": "ヨーロッパ", "AU": "オーストラリア"}
 REGION_ORDER = ["JP", "KR", "US", "EU", "AU"]
