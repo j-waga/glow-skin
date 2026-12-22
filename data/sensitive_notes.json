@@ -1,0 +1,101 @@
+{
+ "reason_sources": [
+  "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/facial-masks-and-skin-care"
+ ],
+ "checked": "2026-12-23",
+ "notes": {
+  "aesop": {
+   "text": "精油を含むスキンケアがあるため、敏感肌には合わない場合があります。",
+   "urls": [
+    "https://www.aesop.com/jp/p/skin/hydrators-and-moisturisers/parsley-seed-anti-oxidant-facial-hydrating-cream/",
+    "https://www.aesop.com/jp/p/skin/hydrators-and-moisturisers/camellia-nut-facial-hydrating-cream/"
+   ]
+  },
+  "johnmasters": {
+   "text": "精油を含むスキンケアがあるため、敏感肌には合わない場合があります。",
+   "urls": [
+    "https://www.johnmasters-select.jp/products/jmp3008",
+    "https://www.johnmasters-select.jp/pages/skincare_trial"
+   ]
+  },
+  "etvos": {
+   "text": "ラベンダー油（精油）を含むスキンケアがあるため、敏感肌には合わない場合があります。",
+   "urls": [
+    "https://etvos.com/shop/g/gCN10694-000/",
+    "https://etvos.com/shop/g/gCN10695-000/"
+   ]
+  },
+  "chanel_b": {
+   "text": "香料を含むスキンケアがあるため、敏感肌には合わない場合があります。",
+   "urls": [
+    "https://www.chanel.com/jp/skincare/p/140880/n1-de-chanel-revitalizing-serum-smooths-illuminates-targets-signs-of-aging/",
+    "https://www.chanel.com/jp/skincare/p/140050/n1-de-chanel-cream-plumps-smooths-protects/"
+   ]
+  },
+  "dior_b": {
+   "text": "香料を含むスキンケアがあるため、敏感肌には合わない場合があります。",
+   "urls": [
+    "https://www.dior.com/ja_jp/beauty/products/%E3%83%97%E3%83%AC%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8-%E3%83%9E%E3%82%A4%E3%82%AF%E3%83%AD-%E3%83%A6%E3%82%A4%E3%83%AB-r-%E3%82%BB%E3%83%A9%E3%83%A0-Y0997186.html"
+   ]
+  },
+  "cledepeau": {
+   "text": "香料・アルコールを含むスキンケアがあるため、敏感肌には合わない場合があります。",
+   "urls": [
+    "https://www.cledepeau-beaute.com/jp/products/skincare/serums/H386.html"
+   ]
+  },
+  "kanebo": {
+   "text": "香料を含むスキンケアがあるため、敏感肌には合わない場合があります。",
+   "urls": [
+    "https://www.kao-kirei.com/ja/item/kbb/kanebo/4973167936511/",
+    "https://www.kao-kirei.com/ja/item/kbb/kanebo/4973167938270/"
+   ]
+  },
+  "laneige": {
+   "text": "香料を含むスキンケアがあるため、敏感肌には合わない場合があります。",
+   "urls": [
+    "https://jp.laneige.com/products/water-sleeping-mask"
+   ]
+  },
+  "haku": {
+   "text": "無香料ですが、アルコール（エタノール）を含むため、敏感肌には合わない場合があります。",
+   "urls": [
+    "https://www.shiseido.co.jp/sw/onlinestore/products/H59402.html"
+   ]
+  },
+  "cosrx": {
+   "text": "酸（AHA・BHA）の角質ケアがあるため、敏感肌には合わない場合があります。",
+   "urls": [
+    "https://www.cosrx.com/products/the-aha-bha-pha-lha-35-peel",
+    "https://official.cosrx.com/article/7"
+   ]
+  },
+  "anua": {
+   "text": "レチノールを含む品があるため、敏感肌には合わない場合があります。",
+   "urls": [
+    "https://anua.com/products/nano-retinol-0-3-niacin-renewing-serum"
+   ]
+  },
+  "theordinary": {
+   "text": "酸の角質ケアは、メーカーが敏感肌に使わないよう案内しています。",
+   "urls": [
+    "https://theordinary.com/en-jp/aha-30-bha-2-peeling-solution-exfoliator-100400.html",
+    "https://theordinary.com/en-jp/lactic-acid-10-ha-exfoliator-100426.html"
+   ]
+  },
+  "clinique": {
+   "text": "ふき取り化粧水にはアルコールを含む品があります。敏感肌の方はアルコールフリーの品をお選びください。",
+   "urls": [
+    "https://www.clinique.jp/tad",
+    "https://www.clinique.jp/product/1573/40550/3/2/clarifying-lotion10"
+   ]
+  },
+  "ayura": {
+   "text": "香料を含む品があります。敏感肌の方は、敏感肌用の「センシティブ」をお選びください。",
+   "urls": [
+    "https://www.ayura.co.jp/products/item/74012/",
+    "https://www.ayura.co.jp/products/item/74019/"
+   ]
+  }
+ }
+}
