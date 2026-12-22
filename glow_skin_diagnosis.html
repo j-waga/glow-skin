@@ -336,6 +336,8 @@
 .gfoot-note b{color:#6b645d}
 .gfoot-cr{font-size:11px;color:#a29a92}
 
+/* 2026-12-23 上部ヘッダー用の header{} がメニューにも効いて高さが3倍になっていた。幅の 100vw は横にずれるため、ほかのページと同じ形にそろえる */
+.gnav-bar{padding:0;overflow:visible;text-align:left}.gnav-bar,.gfoot{margin-left:0;margin-right:0;width:auto}
 #step1{background:#fffaf1}#step1 .step-q{position:relative;z-index:1;font-size:1.18rem;white-space:nowrap}
 .gd{position:relative;min-height:78px;padding-right:138px;margin:0 0 14px}.gd-b{position:relative;z-index:1;background:#fff;border:1.5px solid #e6bcc6;border-radius:14px;padding:11px 14px;font-size:.86rem;line-height:1.6;color:#4a2f42}.gd-b::after{content:'';position:absolute;right:-8px;top:50%;width:12px;height:12px;background:#fff;border:solid #e6bcc6;border-width:1.5px 1.5px 0 0;transform:translateY(-50%) rotate(45deg)}
 .gd img{position:absolute;right:-6px;bottom:-50px;width:142px;height:auto;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
@@ -955,6 +957,10 @@ function resetDiagnosis() {
   Object.assign(answers, { skin:'', concern:'', pref:'', budget:'' });
   document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
   document.querySelectorAll('.next-btn').forEach(b => b.disabled = true);
+  /* 「自分の肌が分からない」の3問も最初にもどす（2026-12-23） */
+  document.querySelectorAll('.h-q button').forEach(b => b.classList.remove('on'));
+  Object.keys(hA).forEach(k => delete hA[k]);
+  document.getElementById('hRes').hidden = true; document.getElementById('hRes').innerHTML = '';
   document.getElementById('result').classList.remove('active');
   document.getElementById('progressWrap').style.display = 'block';
   document.getElementById('progressFill').style.width = '25%';
