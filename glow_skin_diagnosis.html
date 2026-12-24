@@ -648,7 +648,8 @@ function hJudge(a){
   if(a.tight==='oil')return['oily','洗顔して30分で、もうテカっているためです。'];
   return['dry','大きなかたよりのない肌です。6つの中では、冬に乾きやすい人向けの乾燥肌がいちばん近い目安です。'];
 }
-function openHelp(){document.querySelectorAll('.step-card').forEach(c=>c.classList.remove('active'));document.getElementById('stepH').classList.add('active');
+/* 使われた回数だけを数える。選んだ答え・結果は送らない（プライバシーポリシーの説明どおり・2026-12-24） */
+function openHelp(){trackEvent('help_open',{event_category:'skindiag'});document.querySelectorAll('.step-card').forEach(c=>c.classList.remove('active'));document.getElementById('stepH').classList.add('active');
   let p=null;try{p=JSON.parse(localStorage.getItem('glow_skin_check')||'null')}catch(e){}
   const el=document.getElementById('hPrev');if(p&&HN[p.t]){const d=Math.floor((Date.now()-p.d)/864e5);el.hidden=false;el.textContent='前回（'+new Date(p.d).toLocaleDateString('ja-JP')+'・'+(d?d+'日前':'今日')+'）は「'+HN[p.t]+'」でした。変わったかどうか、確かめてみましょう。';el.dataset.t=p.t}
   const v=document.getElementById('hVid');if(matchMedia('(prefers-reduced-motion:reduce)').matches)v.controls=true;else{const q=v.play();if(q)q.catch(()=>{v.controls=true})}
@@ -657,6 +658,7 @@ function closeHelp(){document.getElementById('hVid').pause();document.getElement
 document.querySelectorAll('.h-q button').forEach(b=>b.addEventListener('click',()=>{const q=b.closest('.h-q');q.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hA[q.dataset.q]=b.dataset.v;
   if(!(hA.tight&&hA.noon&&hA.sting))return;const[t,why]=hJudge(hA),pv=document.getElementById('hPrev'),r=document.getElementById('hRes');
   const cmp=pv.hidden?'':'<p class="h-cmp">前回：'+HN[pv.dataset.t]+' → 今回：'+HN[t]+(pv.dataset.t===t?'（変わりなし）':'（変化あり）')+'</p>';
+  if(r.hidden)trackEvent('help_done',{event_category:'skindiag'});
   r.hidden=false;r.innerHTML='<p class="h-l">あなたに近いのは</p><p class="h-t">'+HN[t]+'</p>'+cmp+'<p class="h-w">'+why+'</p><p class="h-w">肌は季節や体調で変わります。2週間後に、もう一度確かめるのがおすすめです。前回と比べられるように、結果をこの端末に残します。</p><button type="button" class="next-btn" onclick="useHelp(\''+t+'\')">この肌タイプで診断を続ける →</button>';
   try{localStorage.setItem('glow_skin_check',JSON.stringify({t:t,d:Date.now()}))}catch(e){}
   r.scrollIntoView({behavior:'smooth',block:'nearest'})}));
