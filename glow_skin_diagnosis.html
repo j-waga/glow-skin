@@ -337,7 +337,7 @@
 .gfoot-cr{font-size:11px;color:#a29a92}
 
 /* 気軽に始められる入り口（2026-12-24 案） */
-.ez-top{background:var(--plum);color:#fff;text-align:center;font-size:.8rem;font-weight:700;padding:8px 12px;letter-spacing:.04em}
+.ez-top{background:var(--plum);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px 14px;font-size:.78rem;font-weight:700;padding:5px 10px}.ez-top button{font:inherit;color:var(--plum-dark);background:#fff;border:0;border-radius:20px;padding:0 13px;min-height:34px;cursor:pointer;white-space:nowrap}.ez-top button[aria-pressed=true]{background:#ffe2a6}
 #step2,#step3,#step4,#stepH{background:#fffaf1}main{padding-top:14px}.progress-wrap{margin-bottom:14px}
 .gd.ez-g{min-height:104px;padding-right:128px;margin:0}.gd.ez-g .gd-b{font-size:.95rem;line-height:1.7;padding:12px 14px}.tk{position:absolute;right:-6px;bottom:-12px;width:122px;aspect-ratio:300/316;background:url(/img/diag/guide_talk.jpg) 0 0/500% 100%;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}.ez-r{background:#fffaf1;border-radius:18px;padding:16px 140px 16px 16px!important;margin:0 0 16px!important}.ez-r .tk{right:10px;bottom:0}.gd.ez-g .gd-b:empty{visibility:hidden}
 #step1 .ez-q,.ez-q{position:relative;z-index:1;font-size:1.12rem;margin:20px 0 12px;white-space:normal}
@@ -380,7 +380,7 @@
 <body>
 <header class="gnav-bar"><div class="gnav-in"><a class="gnav-logo" href="/"><span>✦</span>Glow</a><nav class="gnav-links" aria-label="サイト内メニュー"><a href="/">ホーム</a><a href="/glow_skin_diagnosis.html" aria-current="page">無料肌診断</a><a href="/glow_prices.html">価格をくらべる</a><a href="/glow_winter_moisturizer_2026.html">特集</a><a href="/glow_cosme_card_maker_v8.html">カードメーカー</a><a href="/about.html">運営者情報</a></nav></div></header>
 
-<div class="ez-top">無料・登録なし・4回えらぶだけ</div>
+<div class="ez-top"><span>無料・登録なし・4回えらぶだけ</span><button type="button" id="vBtn" aria-pressed="false" onclick="toggleVoice()">🔈 声を聞く</button></div>
 
 
 
@@ -624,18 +624,34 @@ function selectOpt(step, value, e) {
   if (step === 1) { document.getElementById('say2').innerHTML = SAY[value]; document.getElementById('g2').dataset.l = value; }
   clearTimeout(window.__adv); window.__adv = setTimeout(() => step === 4 ? showResult() : nextStep(step + 1), 280);
 }
-// 案内役の口パク（2026-12-24）：読みの母音で口の絵を入れ替える。0=笑顔 1=とじる 2=い・え 3=う・お 4=まばたき
-const YOMI = { hello:'こんにちは、さいきん、はだのことで、きになることある', pore:'けあな、かがみでみるときになるよね。つぎは、はだのことをおしえて', acne:'くりかえすと、しんどいよね。つぎは、はだのことをおしえて', spot:'ふときづくと、きになるよね。つぎは、はだのことをおしえて', wrinkle:'わらったあとのせん、きになるよね。つぎは、はだのことをおしえて', dry:'ふゆは、とくにきになるよね。つぎは、はだのことをおしえて', redness:'あかみって、かくすのもたいへんだよね。つぎは、はだのことをおしえて', try:'ためすの、だいかんげい。つぎは、はだのことをおしえて', half:'おしえてくれて、ありがとう。もうはんぶんまできたよ', last:'これでさいご。むりのないきんがくで、だいじょうぶ', help:'だいじょうぶ。いっしょに、たしかめてみよう', result:'おつかれさま。あいそうなものをえらんだよ。みてみてね' };
-const mouthOf = c => 'あかさたなはまやらわがざだばぱゃ'.includes(c) ? 0 : 'いきしちにひみりぎじびぴえけせてねへめれげぜでべぺ'.includes(c) ? 2 : 'うくすつぬふむゆるぐずぶぷおこそとのほもよろをごぞどぼぽゅょ'.includes(c) ? 3 : 1;
-let talkT = 0;
+// 案内役の口パクと声（2026-12-24）。MOUTH は声の80msごとの口の絵：0=笑顔 1=とじる 2=い・え 3=う・お（4=まばたき）
+// 声は「声を聞く」を押した人だけに流す。音声：Irodori-TTS（MIT License）
+const MOUTH = {'hello': '13311120011001121110000313322112220011130031111', 'pore': '122000011002223322133111133322200011000003113333111321222121111', 'acne': '13210002133311221132232211131200100033111331221121111', 'spot': '111311211133311222003332111322001100001113333221121111', 'wrinkle': '1000100013322111122200332211331200100033113333221121111', 'dry': '11333000111332112200333211131200110000111331321221111', 'redness': '00100211121100133333100222100032111322001100001313313221221111', 'try': '100221331100120011112312000100331113331221221111', 'half': '132221213212110020033311333001131100112003111', 'last': '1322220022331123300221110132211002231331111', 'help': '10022333111123211002001222233111', 'result': '13110002000011233300333332001100311212212221111'};
+const voice = new Audio(); voice.preload = 'none';
+let talkT = 0, voiceOn = false, talkBox = null;
 function talk(box) {
-  clearTimeout(talkT); document.querySelectorAll('.tk').forEach(t => t.style.backgroundPosition = '0 0');
-  const el = box && box.querySelector('.tk'); if (!el || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const set = n => el.style.backgroundPosition = n * 25 + '% 0', y = YOMI[box.dataset.l] || ''; let i = 0;
-  const rest = () => { set(0); let k = 0; const b = () => { if (k++ > 4) return; talkT = setTimeout(() => { set(4); talkT = setTimeout(() => { set(0); b(); }, 130); }, 1800 + k * 700); }; b(); };
-  const go = () => { if (i >= y.length) return rest(); const c = y[i++]; set(mouthOf(c)); talkT = setTimeout(go, '、。'.includes(c) ? 260 : 112); };
-  talkT = setTimeout(go, 350);
+  clearTimeout(talkT); voice.pause(); talkBox = box;
+  document.querySelectorAll('.tk').forEach(t => t.style.backgroundPosition = '0 0');
+  if (!box) return;
+  const el = box.querySelector('.tk'), key = box.dataset.l, m = MOUTH[key] || '';
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches, set = n => { if (!still) el.style.backgroundPosition = n * 25 + '% 0'; };
+  let blinks = 0;
+  const rest = () => { set(0); if (still || blinks++ > 4) return; talkT = setTimeout(() => { set(4); talkT = setTimeout(rest, 130); }, 2300 + blinks * 700); };
+  if (voiceOn) {
+    voice.src = '/voice/' + key + '.mp3';
+    const step = () => { if (voice.ended || voice.paused) return rest(); set(m[Math.floor(voice.currentTime / .08)] || 1); talkT = setTimeout(step, 40); };
+    voice.play().then(() => { if (talkBox === box) step(); }).catch(() => rest());
+  } else {
+    let t0 = 0; const step = () => { const i = Math.floor((performance.now() - t0) / 80); if (i >= m.length) return rest(); set(m[i]); talkT = setTimeout(step, 40); };
+    talkT = setTimeout(() => { t0 = performance.now(); step(); }, 350);
+  }
 }
+function toggleVoice() {
+  voiceOn = !voiceOn; const b = document.getElementById('vBtn');
+  b.setAttribute('aria-pressed', voiceOn); b.textContent = voiceOn ? '🔊 声を止める' : '🔈 声を聞く';
+  if (voiceOn) { trackEvent('voice_on', { event_category: 'skindiag' }); talk(talkBox || document.querySelector('#step1 .ez-g')); } else { voice.pause(); }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) voice.pause(); });
 // 案内役のひとこと（気持ちに寄りそうだけ。効果や診断は書かない）
 const SAY = { pore:'毛穴、鏡で見ると<br>気になるよね。<br>次は、肌のことを教えて', acne:'くり返すと、<br>しんどいよね。<br>次は、肌のことを教えて', spot:'ふと気づくと、<br>気になるよね。<br>次は、肌のことを教えて', wrinkle:'笑ったあとの線、<br>気になるよね。<br>次は、肌のことを教えて', dry:'冬は、とくに<br>気になるよね。<br>次は、肌のことを教えて', redness:'赤みって、かくすのも<br>大変だよね。<br>次は、肌のことを教えて' };
 function tryIt(e) { answers.concern = 'dry'; document.getElementById('g2').dataset.l = 'try'; document.querySelectorAll('#step1 .opt-btn').forEach(b => b.classList.remove('selected')); document.getElementById('say2').innerHTML = 'ためすの、大歓迎！<br>次は、肌のことを教えて'; nextStep(2); }
