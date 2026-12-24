@@ -336,6 +336,16 @@
 .gfoot-note b{color:#6b645d}
 .gfoot-cr{font-size:11px;color:#a29a92}
 
+/* 気軽に始められる入り口（2026-12-24 案） */
+.ez-top{background:var(--plum);color:#fff;text-align:center;font-size:.8rem;font-weight:700;padding:8px 12px;letter-spacing:.04em}
+#step2,#step3,#step4{background:#fffaf1}main{padding-top:14px}.progress-wrap{margin-bottom:14px}
+.gd.ez-g{min-height:104px;padding-right:128px;margin:0}.gd.ez-g .gd-b{font-size:.95rem;line-height:1.7;padding:12px 14px}.gd.ez-g img{bottom:-12px;width:122px}.gd.ez-g .gd-b:empty{visibility:hidden}
+#step1 .ez-q,.ez-q{position:relative;z-index:1;font-size:1.12rem;margin:20px 0 12px;white-space:normal}
+.ez-grid{gap:10px}.opt-btn.ez-o{display:flex;align-items:center;gap:10px;min-height:66px;padding:10px 12px;background:#fff}.ez-o .opt-title{font-size:.92rem;line-height:1.45}.ez-i{font-size:1.65rem;line-height:1;flex:none}
+.ez-try,.ez-help{margin:12px 0 14px;padding:12px 14px}#step2 .z-key{padding-right:0}
+@media(max-width:600px){.ez-grid.options-grid{grid-template-columns:1fr 1fr!important;gap:9px}.opt-btn.ez-o{flex-direction:column;justify-content:center;gap:6px;min-height:104px;padding:10px 6px;text-align:center}.ez-o .opt-title{font-size:.88rem}.gd.ez-g{min-height:114px;padding-right:106px}.gd.ez-g img{width:112px;bottom:-6px;right:-12px}.gd.ez-g .gd-b{font-size:.9rem;padding:10px 12px}}
+.ez-q{clear:both}#step1 .ez-q{white-space:nowrap}#step2 .z-key{margin-top:4px}
+.ez-upd{font-size:.78rem;color:#8a5a2b;text-align:center;margin:10px 0 0}.ez-new span{color:#6b4a2a;background:#f7ecd6;border-color:#e3cda0}
 /* 2026-12-23 上部ヘッダー用の header{} がメニューにも効いて高さが3倍になっていた。幅の 100vw は横にずれるため、ほかのページと同じ形にそろえる */
 .gnav-bar{padding:0;overflow:visible;text-align:left}.gnav-bar,.gfoot{margin-left:0;margin-right:0;width:auto}
 .sens-note{font-size:.74rem;line-height:1.6;color:#8a5a2b;margin:6px 0 10px}
@@ -369,43 +379,47 @@
 <body>
 <header class="gnav-bar"><div class="gnav-in"><a class="gnav-logo" href="/"><span>✦</span>Glow</a><nav class="gnav-links" aria-label="サイト内メニュー"><a href="/">ホーム</a><a href="/glow_skin_diagnosis.html" aria-current="page">無料肌診断</a><a href="/glow_prices.html">価格をくらべる</a><a href="/glow_winter_moisturizer_2026.html">特集</a><a href="/glow_cosme_card_maker_v8.html">カードメーカー</a><a href="/about.html">運営者情報</a></nav></div></header>
 
-<header>
-  <div class="badge">✨ 無料・30秒診断</div>
-  <div class="logo">G<span>low</span></div>
-  <p>肌タイプ × 悩み × こだわり × 予算から<br>あなただけの最適スキンケアを提案</p>
-  <p style="font-size:0.80rem; color:#ff6b6b; margin-top:8px; letter-spacing:0.05em; font-weight:700;"><strong><span data-bc="updated">2026年12月19日</span>更新 ： <span data-bc="n">170</span>ブランド・最新版</strong></p>
-  <p class="upd-brands"><span class="is-new">NEW キソケア・Mマーク・セタフィル 他1件</span><span>計170ブランド</span></p>
-
-  
-
-  
-<p style="margin:10px auto 0;max-width:34em;font-size:13px;line-height:1.8;opacity:.92">特定メーカーに偏らない基準で、国内外のブランドを横断して提案します。4問・約30秒、登録不要。</p></header>
+<div class="ez-top">無料・登録なし・4回えらぶだけ</div>
 
 
 
 <main>
   <!-- PROGRESS -->
   <div class="progress-wrap" id="progressWrap">
-    <div class="progress-label" id="progressLabel">STEP 1 / 4</div>
+    <div class="progress-label" id="progressLabel">あと4つ</div>
     <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:25%"></div></div>
   </div>
 
-  <!-- STEP 1 -->
+  <!-- STEP 1：いまの気分から入る（2026-12-24 案） -->
   <div class="step-card active" id="step1">
-    <div class="step-num">QUESTION 01</div>
-    <div class="step-q">あなたの肌タイプは？</div>
-    <div class="gd"><p class="gd-b">洗顔後、何もつけていないときの肌を思い出してみてね</p><img src="/img/diag/guide.jpg" alt="" width="508" height="536"></div>
+    <div class="gd ez-g"><p class="gd-b"><b>こんにちは！</b><br>最近、肌のことで<br>気になることある？</p><img src="/img/diag/guide.jpg" alt="" width="508" height="536"></div>
+    <div class="step-q ez-q">いちばん近いものを、ひとつだけ</div>
+    <div class="options-grid cols2 ez-grid">
+      <button class="opt-btn ez-o" onclick="selectOpt(1,'pore',event)"><span class="ez-i" aria-hidden="true">🍓</span><span class="opt-title">毛穴が目立つ</span></button>
+      <button class="opt-btn ez-o" onclick="selectOpt(1,'acne',event)"><span class="ez-i" aria-hidden="true">😣</span><span class="opt-title">ニキビ・肌荒れを<br>くり返す</span></button>
+      <button class="opt-btn ez-o" onclick="selectOpt(1,'spot',event)"><span class="ez-i" aria-hidden="true">☀️</span><span class="opt-title">シミ・くすみが<br>気になる</span></button>
+      <button class="opt-btn ez-o" onclick="selectOpt(1,'wrinkle',event)"><span class="ez-i" aria-hidden="true">🪞</span><span class="opt-title">小じわ・ハリが<br>気になる</span></button>
+      <button class="opt-btn ez-o" onclick="selectOpt(1,'dry',event)"><span class="ez-i" aria-hidden="true">🍂</span><span class="opt-title">カサカサ・<br>つっぱる</span></button>
+      <button class="opt-btn ez-o" onclick="selectOpt(1,'redness',event)"><span class="ez-i" aria-hidden="true">😳</span><span class="opt-title">赤みが出やすい</span></button>
+    </div>
+    <button type="button" class="help-btn ez-try" onclick="tryIt(event)"><b>とくに無いけど、ためしてみる</b><span>冬なので、まず「乾燥」で見てみます</span></button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-card" id="step2">
+    <div class="gd ez-g"><p class="gd-b" id="say2"></p><img src="/img/diag/guide.jpg" alt="" width="508" height="536"></div>
+    <div class="step-q ez-q">ふだんの肌に近いのは？</div>
+    <button type="button" class="help-btn ez-help" onclick="openHelp()"><b>よく分からない</b><span>3つの質問で、いっしょに確かめる</span></button>
     <p class="z-key"><span class="k-oil">テカる所</span><span class="k-dry">つっぱる・乾く所</span><span class="k-red">反応しやすい所</span></p>
     <div class="options-grid cols2 ph-grid">
-      <button class="opt-btn has-ph c-dry" onclick="selectOpt(1,'dry',event)"><span class="il"><img src="/img/diag/dry.jpg" alt="" width="440" height="440"></span><span class="opt-title">乾燥肌</span><span class="opt-desc">顔全体がつっぱる・粉をふく</span></button>
-      <button class="opt-btn has-ph c-oily" onclick="selectOpt(1,'oily',event)"><span class="il"><img src="/img/diag/oily.jpg" alt="" width="440" height="440"></span><span class="opt-title">脂性肌(オイリー)</span><span class="opt-desc">顔全体がテカる・つっぱらない</span></button>
-      <button class="opt-btn has-ph c-combo" onclick="selectOpt(1,'combo',event)"><span class="il"><img src="/img/diag/combo.jpg" alt="" width="440" height="440"></span><span class="opt-title">混合肌</span><span class="opt-desc">おでこと鼻はテカる、ほおは乾く</span></button>
-      <button class="opt-btn has-ph c-sensitive" onclick="selectOpt(1,'sensitive',event)"><span class="il"><img src="/img/diag/sensitive.jpg" alt="" width="440" height="440"></span><span class="opt-title">敏感肌</span><span class="opt-desc">化粧品でピリピリ・かゆみが出やすい</span></button>
-      <button class="opt-btn has-ph c-innerdry" onclick="selectOpt(1,'innerdry',event)"><span class="il"><img src="/img/diag/innerdry.jpg" alt="" width="440" height="440"><span class="ap a">朝</span><span class="ap p">昼</span></span><span class="opt-title">インナードライ</span><span class="opt-desc">朝はつっぱるのに、昼は全体がテカる</span></button>
-      <button class="opt-btn has-ph c-aging" onclick="selectOpt(1,'aging',event)"><span class="il"><img src="/img/diag/aging.jpg" alt="" width="440" height="440"></span><span class="opt-title">エイジング肌</span><span class="opt-desc">ハリの低下・小じわが気になる</span></button>
+      <button class="opt-btn has-ph c-dry" onclick="selectOpt(2,'dry',event)"><span class="il"><img src="/img/diag/dry.jpg" alt="" width="440" height="440"></span><span class="opt-title">乾燥肌</span><span class="opt-desc">顔全体がつっぱる・粉をふく</span></button>
+      <button class="opt-btn has-ph c-oily" onclick="selectOpt(2,'oily',event)"><span class="il"><img src="/img/diag/oily.jpg" alt="" width="440" height="440"></span><span class="opt-title">脂性肌(オイリー)</span><span class="opt-desc">顔全体がテカる・つっぱらない</span></button>
+      <button class="opt-btn has-ph c-combo" onclick="selectOpt(2,'combo',event)"><span class="il"><img src="/img/diag/combo.jpg" alt="" width="440" height="440"></span><span class="opt-title">混合肌</span><span class="opt-desc">おでこと鼻はテカる、ほおは乾く</span></button>
+      <button class="opt-btn has-ph c-sensitive" onclick="selectOpt(2,'sensitive',event)"><span class="il"><img src="/img/diag/sensitive.jpg" alt="" width="440" height="440"></span><span class="opt-title">敏感肌</span><span class="opt-desc">化粧品でピリピリ・かゆみが出やすい</span></button>
+      <button class="opt-btn has-ph c-innerdry" onclick="selectOpt(2,'innerdry',event)"><span class="il"><img src="/img/diag/innerdry.jpg" alt="" width="440" height="440"><span class="ap a">朝</span><span class="ap p">昼</span></span><span class="opt-title">インナードライ</span><span class="opt-desc">朝はつっぱるのに、昼は全体がテカる</span></button>
+      <button class="opt-btn has-ph c-aging" onclick="selectOpt(2,'aging',event)"><span class="il"><img src="/img/diag/aging.jpg" alt="" width="440" height="440"></span><span class="opt-title">エイジング肌</span><span class="opt-desc">ハリの低下・小じわが気になる</span></button>
     </div>
-    <button type="button" class="help-btn" onclick="openHelp()"><b>自分の肌が分からない</b><span>3つの質問で、近いタイプを確かめる</span></button>
-    <button class="next-btn" id="next1" onclick="nextStep(2)" disabled="">次の質問へ →</button>
+    <button type="button" class="h-back" onclick="nextStep(1)">← ひとつ前にもどる</button>
   </div>
 
   <div class="step-card" id="stepH">
@@ -420,30 +434,13 @@
     <div class="h-q" data-q="noon"><p><b>2</b>昼ごろ、テカるのはどこ？</p><div><button data-v="none">ほとんどテカらない</button><button data-v="t">おでこ・鼻だけ</button><button data-v="all">ほおまで全体</button></div></div>
     <div class="h-q" data-q="sting"><p><b>3</b>化粧品で、ピリピリ・ヒリヒリ・かゆみが出ることは？</p><div><button data-v="yes">よくある</button><button data-v="some">たまにある</button><button data-v="no">ほとんどない</button></div></div>
     <div class="h-res" id="hRes" hidden></div>
-    <button type="button" class="h-back" onclick="closeHelp()">← 肌タイプの選択にもどる</button>
-  </div>
-
-  <!-- STEP 2 -->
-  <div class="step-card" id="step2">
-    <div class="step-num">QUESTION 02</div>
-    <div class="step-q">一番気になる肌の悩みは？</div>
-    <div class="step-sub">複数ある場合は最も優先度の高いものを選んでください。</div>
-    <div class="options-grid cols2">
-      <button class="opt-btn" onclick="selectOpt(2,'pore',event)"><span class="opt-icon">🔬</span><span class="opt-title">毛穴・黒ずみ</span><span class="opt-desc">開き毛穴・詰まり毛穴が気になる</span></button>
-      <button class="opt-btn" onclick="selectOpt(2,'acne',event)"><span class="opt-icon">🩹</span><span class="opt-title">ニキビ・肌荒れ</span><span class="opt-desc">ニキビ跡・繰り返す肌荒れ</span></button>
-      <button class="opt-btn" onclick="selectOpt(2,'spot',event)"><span class="opt-icon">☀</span><span class="opt-title">シミ・くすみ</span><span class="opt-desc">シミ・くすみ・全体的なくすみ</span></button>
-      <button class="opt-btn" onclick="selectOpt(2,'wrinkle',event)"><span class="opt-icon">⏳</span><span class="opt-title">シワ・たるみ</span><span class="opt-desc">小じわ・ほうれい線・ハリ低下</span></button>
-      <button class="opt-btn" onclick="selectOpt(2,'dry',event)"><span class="opt-icon">🌵</span><span class="opt-title">乾燥・インナードライ</span><span class="opt-desc">保湿しても長続きしない、内側の乾燥感</span></button>
-      <button class="opt-btn" onclick="selectOpt(2,'redness',event)"><span class="opt-icon">🌹</span><span class="opt-title">赤み・炎症</span><span class="opt-desc">赤み・ニキビ炎症・肌の敏感さ</span></button>
-    </div>
-    <button class="next-btn" id="next2" onclick="nextStep(3)" disabled="">次の質問へ →</button>
+    <button type="button" class="h-back" onclick="closeHelp()">← 肌の絵からえらぶ</button>
   </div>
 
   <!-- STEP 3 -->
   <div class="step-card" id="step3">
-    <div class="step-num">QUESTION 03</div>
-    <div class="step-q">スキンケア選びで大切にしていることは？</div>
-    <div class="step-sub">あなたのスキンケア哲学を教えてください。Z世代の方はSNSトレンドも参考に👀</div>
+    <div class="gd ez-g"><p class="gd-b">教えてくれて、<br>ありがとう！<br>もう半分まで来たよ</p><img src="/img/diag/guide.jpg" alt="" width="508" height="536"></div>
+    <div class="step-q ez-q">えらぶなら、どれが好み？</div>
     <div class="options-grid cols2">
       <button class="opt-btn" onclick="selectOpt(3,'ingredient',event)"><span class="opt-icon">🧪</span><span class="opt-title">成分・効果重視</span><span class="opt-desc">配合成分・濃度・エビデンスを確認して選ぶ</span></button>
       <button class="opt-btn" onclick="selectOpt(3,'brand',event)"><span class="opt-icon">🏷</span><span class="opt-title">ブランド・信頼性重視</span><span class="opt-desc">老舗ブランド・皮膚科医推奨を重視する</span></button>
@@ -452,21 +449,20 @@
       <button class="opt-btn" onclick="selectOpt(3,'pharma',event)"><span class="opt-icon">💊</span><span class="opt-title">製薬系・医薬部外品</span><span class="opt-desc">医薬品・製薬会社ブランドの信頼性を重視</span></button>
       <button class="opt-btn" onclick="selectOpt(3,'luxury',event)"><span class="opt-icon">💎</span><span class="opt-title">プレステージ志向</span><span class="opt-desc">デパコス・高級ブランドで本格的なケアがしたい</span></button>
     </div>
-    <button class="next-btn" id="next3" onclick="nextStep(4)" disabled="">次の質問へ →</button>
+    <button type="button" class="h-back" onclick="nextStep(2)">← ひとつ前にもどる</button>
   </div>
 
   <!-- STEP 4 -->
   <div class="step-card" id="step4">
-    <div class="step-num">QUESTION 04</div>
-    <div class="step-q">スキンケアに使える1回の予算は？</div>
-    <div class="step-sub">1アイテムあたりの価格帯を目安にしてください。</div>
+    <div class="gd ez-g"><p class="gd-b">これで最後！<br>むりのない金額で<br>だいじょうぶ</p><img src="/img/diag/guide.jpg" alt="" width="508" height="536"></div>
+    <div class="step-q ez-q">1つ買うなら、いくらくらい？</div>
     <div class="options-grid cols1">
-      <button class="opt-btn" onclick="selectOpt(4,'under1500',event)"><span class="opt-title">🛍 〜¥1,500 ｜ プチプラ重視</span><span class="opt-desc">ドラッグストア・コンビニで買えるコスパ最強を探している</span></button>
-      <button class="opt-btn" onclick="selectOpt(4,'1500to5000',event)"><span class="opt-title">💄 ¥1,500〜¥5,000 ｜ ミドルレンジ</span><span class="opt-desc">品質にこだわりつつバランスのいいコスパを意識する</span></button>
-      <button class="opt-btn" onclick="selectOpt(4,'5000to15000',event)"><span class="opt-title">💼 ¥5,000〜¥15,000 ｜ プレステージ入口</span><span class="opt-desc">デパコス・高機能スキンケアへの投資を検討中</span></button>
-      <button class="opt-btn" onclick="selectOpt(4,'over15000',event)"><span class="opt-title">👑 ¥15,000〜 ｜ ラグジュアリー</span><span class="opt-desc">最高品質のスキンケアに惜しみなく投資する</span></button>
+      <button class="opt-btn" onclick="selectOpt(4,'under1500',event)"><span class="opt-title">〜1,500円</span><span class="opt-desc">ドラッグストアで気軽に</span></button>
+      <button class="opt-btn" onclick="selectOpt(4,'1500to5000',event)"><span class="opt-title">1,500〜5,000円</span><span class="opt-desc">ちょうどいいバランスで</span></button>
+      <button class="opt-btn" onclick="selectOpt(4,'5000to15000',event)"><span class="opt-title">5,000〜15,000円</span><span class="opt-desc">少しいいものを</span></button>
+      <button class="opt-btn" onclick="selectOpt(4,'over15000',event)"><span class="opt-title">15,000円〜</span><span class="opt-desc">とっておきを</span></button>
     </div>
-    <button class="next-btn" id="next4" onclick="showResult()" disabled="">診断結果を見る ✨</button>
+    <button type="button" class="h-back" onclick="nextStep(3)">← ひとつ前にもどる</button>
   </div>
 
   <!-- RESULT -->
@@ -514,6 +510,8 @@
   <div class="hero-promise">
     <span class="eyebrow">特定メーカーに偏らない肌診断</span>
     <h1>肌タイプ診断｜乾燥・脂性・混合・敏感肌を4問で判定し、<br><span class="hl">成分から選びます。</span></h1>
+    <p class="ez-upd"><span data-bc="updated">2026年12月19日</span>更新 ： <span data-bc="n">170</span>ブランド・最新版</p>
+    <p class="upd-brands ez-new"><span class="is-new">NEW キソケア・Mマーク・セタフィル 他1件</span><span>計170ブランド</span></p>
     <p class="sub">資生堂も、韓国コスメも、ドラッグストアのプチプラも、同じ基準で比べています。<br>特定のメーカーを売るためのサイトではありません。国内外<span data-bc="n">170</span>ブランドを横断し、成分と肌科学のデータからあなたに合う5つを選びます。</p>
     <div class="facts">
       <span>🇯🇵日本108・🇰🇷韓国31・🇺🇸米国15・🇪🇺欧州15・🇦🇺豪州1</span>
@@ -617,22 +615,26 @@ function scrollToDiagnosis() {
 
 // ── 診断ロジック ──
 function selectOpt(step, value, e) {
-  const keys = ['', 'skin', 'concern', 'pref', 'budget'];
+  const keys = ['', 'concern', 'skin', 'pref', 'budget'];
   answers[keys[step]] = value;
   document.querySelectorAll(`#step${step} .opt-btn`).forEach(b => b.classList.remove('selected'));
   e.currentTarget.classList.add('selected');
-  document.getElementById(`next${step}`).disabled = false;
+  if (step === 1) document.getElementById('say2').innerHTML = SAY[value];
+  clearTimeout(window.__adv); window.__adv = setTimeout(() => step === 4 ? showResult() : nextStep(step + 1), 280);
 }
+// 案内役のひとこと（気持ちに寄りそうだけ。効果や診断は書かない）
+const SAY = { pore:'毛穴、鏡で見ると<br>気になるよね。<br>次は、肌のことを教えて', acne:'くり返すと、<br>しんどいよね。<br>次は、肌のことを教えて', spot:'ふと気づくと、<br>気になるよね。<br>次は、肌のことを教えて', wrinkle:'笑ったあとの線、<br>気になるよね。<br>次は、肌のことを教えて', dry:'冬は、とくに<br>気になるよね。<br>次は、肌のことを教えて', redness:'赤みって、かくすのも<br>大変だよね。<br>次は、肌のことを教えて' };
+function tryIt(e) { answers.concern = 'dry'; document.querySelectorAll('#step1 .opt-btn').forEach(b => b.classList.remove('selected')); document.getElementById('say2').innerHTML = 'ためすの、大歓迎！<br>次は、肌のことを教えて'; nextStep(2); }
 
 function nextStep(n) {
   document.querySelectorAll('.step-card').forEach(c => c.classList.remove('active'));
   document.getElementById(`step${n}`).classList.add('active');
   const pct = (n / 4) * 100;
   document.getElementById('progressFill').style.width = pct + '%';
-  document.getElementById('progressLabel').textContent = `STEP ${n} / 4`;
+  document.getElementById('progressLabel').textContent = n === 4 ? 'これで最後' : `あと${5 - n}つ`;
   window.scrollTo({ top: 0, behavior: 'smooth' });
   trackEvent('step_view', { event_category: 'skindiag', step: n });
-  if (n === 2) {
+  if (n === 2 && !window.__started) { window.__started = 1;
     gtag('event', 'diagnosis_start', { event_category: 'skindiag', event_label: '診断開始' });
   }
 }
@@ -654,7 +656,7 @@ function openHelp(){trackEvent('help_open',{event_category:'skindiag'});document
   const el=document.getElementById('hPrev');if(p&&HN[p.t]){const d=Math.floor((Date.now()-p.d)/864e5);el.hidden=false;el.textContent='前回（'+new Date(p.d).toLocaleDateString('ja-JP')+'・'+(d?d+'日前':'今日')+'）は「'+HN[p.t]+'」でした。変わったかどうか、確かめてみましょう。';el.dataset.t=p.t}
   const v=document.getElementById('hVid');if(matchMedia('(prefers-reduced-motion:reduce)').matches)v.controls=true;else{const q=v.play();if(q)q.catch(()=>{v.controls=true})}
   window.scrollTo({top:0})}
-function closeHelp(){document.getElementById('hVid').pause();document.getElementById('stepH').classList.remove('active');document.getElementById('step1').classList.add('active');window.scrollTo({top:0})}
+function closeHelp(){document.getElementById('hVid').pause();document.getElementById('stepH').classList.remove('active');document.getElementById('step2').classList.add('active');window.scrollTo({top:0})}
 document.querySelectorAll('.h-q button').forEach(b=>b.addEventListener('click',()=>{const q=b.closest('.h-q');q.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hA[q.dataset.q]=b.dataset.v;
   if(!(hA.tight&&hA.noon&&hA.sting))return;const[t,why]=hJudge(hA),pv=document.getElementById('hPrev'),r=document.getElementById('hRes');
   const cmp=pv.hidden?'':'<p class="h-cmp">前回：'+HN[pv.dataset.t]+' → 今回：'+HN[t]+(pv.dataset.t===t?'（変わりなし）':'（変化あり）')+'</p>';
@@ -662,7 +664,7 @@ document.querySelectorAll('.h-q button').forEach(b=>b.addEventListener('click',(
   r.hidden=false;r.innerHTML='<p class="h-l">あなたに近いのは</p><p class="h-t">'+HN[t]+'</p>'+cmp+'<p class="h-w">'+why+'</p><p class="h-w">肌は季節や体調で変わります。2週間後に、もう一度確かめるのがおすすめです。前回と比べられるように、結果をこの端末に残します。</p><button type="button" class="next-btn" onclick="useHelp(\''+t+'\')">この肌タイプで診断を続ける →</button>';
   try{localStorage.setItem('glow_skin_check',JSON.stringify({t:t,d:Date.now()}))}catch(e){}
   r.scrollIntoView({behavior:'smooth',block:'nearest'})}));
-function useHelp(t){closeHelp();const b=document.querySelector('#step1 .opt-btn[onclick*="\''+t+'\'"]');b.click();nextStep(2)}
+function useHelp(t){closeHelp();document.querySelector('#step2 .opt-btn[onclick*="\''+t+'\'"]').click()}
 
 function stars(n) { return '★'.repeat(n) + '☆'.repeat(5 - n); }
 
@@ -960,6 +962,7 @@ function copyShareLink() {
 }
 
 function resetDiagnosis() {
+  window.__started = 0;
   Object.assign(answers, { skin:'', concern:'', pref:'', budget:'' });
   document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
   document.querySelectorAll('.next-btn').forEach(b => b.disabled = true);
@@ -970,7 +973,7 @@ function resetDiagnosis() {
   document.getElementById('result').classList.remove('active');
   document.getElementById('progressWrap').style.display = 'block';
   document.getElementById('progressFill').style.width = '25%';
-  document.getElementById('progressLabel').textContent = 'STEP 1 / 4';
+  document.getElementById('progressLabel').textContent = 'あと4つ';
   document.querySelectorAll('.step-card').forEach(c => c.classList.remove('active'));
   document.getElementById('step1').classList.add('active');
   gtag('event', 'diagnosis_retry', { event_category: 'skindiag', event_label: 'もう一度診断' });
