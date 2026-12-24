@@ -100,6 +100,9 @@ def snapshot(rank_csv, pop_csv, qoo=None):
     out = {}
     for it in ITEMS:
         r, p = rank.get(it["rank_code"]), pop.get(it["key"])
+        # 2026-12-25：売れ筋の店の出品も同じく、狙いと違う容量が商品名にあれば外す（12/24 アテニアの「175mL / 350mL」ページが 2,200円＝175mLの値段で出た）
+        if r and other_amount(r.get("itemName", ""), it):
+            r = None
         cands = []
         if r:
             cands.append(dict(kind="rank", media="楽天市場", shop=r["shopName"].replace("　", " "), price=int(r["itemPrice"]),
@@ -161,7 +164,9 @@ def collect(rank_csvs, pop_csvs, qoo=None, qoo_prev=None):
     for it in ITEMS:
         s = now[it["slug"]]
         if not s["best"]:
-            raise SystemExit(f"⛔️{it['key']} の最新データがそろっていません")
+            # 2026-12-25：狙いの容量の値段が取れなかった品は、推測で値段を作らず今週は載せない（商品ページは前回のまま）
+            print(f"⚠️{it['key']}（{it['slug']}）は今週、狙いの容量の値段が取れなかったので載せません", file=sys.stderr)
+            continue
         hist = [dict(at=t.strftime("%Y-%m-%d %H:%M"), price=sn[it["slug"]]["best"]["price"],
                      shop=sn[it["slug"]]["best"]["shop"]) for t, _, sn in snaps if sn[it["slug"]]["best"]]
         # 値下がりは同じ土台（楽天市場の送料込み最安）どうしでしか比べない
