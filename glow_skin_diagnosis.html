@@ -338,13 +338,13 @@
 
 /* 気軽に始められる入り口（2026-12-24 案） */
 .ez-top{background:var(--plum);color:#fff;text-align:center;font-size:.8rem;font-weight:700;padding:8px 12px;letter-spacing:.04em}
-#step2,#step3,#step4{background:#fffaf1}main{padding-top:14px}.progress-wrap{margin-bottom:14px}
-.gd.ez-g{min-height:104px;padding-right:128px;margin:0}.gd.ez-g .gd-b{font-size:.95rem;line-height:1.7;padding:12px 14px}.gd.ez-g img{bottom:-12px;width:122px}.gd.ez-g .gd-b:empty{visibility:hidden}
+#step2,#step3,#step4,#stepH{background:#fffaf1}main{padding-top:14px}.progress-wrap{margin-bottom:14px}
+.gd.ez-g{min-height:104px;padding-right:128px;margin:0}.gd.ez-g .gd-b{font-size:.95rem;line-height:1.7;padding:12px 14px}.tk{position:absolute;right:-6px;bottom:-12px;width:122px;aspect-ratio:300/316;background:url(/img/diag/guide_talk.jpg) 0 0/500% 100%;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}.ez-r{background:#fffaf1;border-radius:18px;padding:16px 140px 16px 16px!important;margin:0 0 16px!important}.ez-r .tk{right:10px;bottom:0}.gd.ez-g .gd-b:empty{visibility:hidden}
 #step1 .ez-q,.ez-q{position:relative;z-index:1;font-size:1.12rem;margin:20px 0 12px;white-space:normal}
 .ez-grid.options-grid{grid-template-columns:repeat(3,1fr)!important;gap:12px}.opt-btn.ez-o{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:0;overflow:hidden;background:#fff;border-color:var(--c);text-align:center}.ez-i{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 25%;height:auto}.ez-o .opt-title{display:flex;align-items:center;justify-content:center;padding:9px 4px 10px;font-size:.95rem;line-height:1.4}
 .opt-btn.ez-o.selected{border-color:var(--rose);box-shadow:0 0 0 3px rgba(201,104,122,.35)}.opt-btn.ez-o.selected::before{top:8px;right:8px;transform:none;background:var(--rose);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1}
 .ez-try,.ez-help{margin:12px 0 14px;padding:12px 14px}#step2 .z-key{padding-right:0}
-@media(max-width:600px){.ez-grid.options-grid{grid-template-columns:1fr 1fr!important;gap:9px}.ez-i{aspect-ratio:8/5}.ez-o .opt-title{font-size:.9rem;padding:5px 2px 6px}.step-card{padding-top:20px}#step1 .ez-q{margin:14px 0 10px}#step1 .ez-try{margin:10px 0 0;padding:9px 12px}.gd.ez-g{min-height:114px;padding-right:106px}.gd.ez-g img{width:112px;bottom:-6px;right:-12px}.gd.ez-g .gd-b{font-size:.9rem;padding:10px 12px}}
+@media(max-width:600px){.ez-grid.options-grid{grid-template-columns:1fr 1fr!important;gap:9px}.ez-i{aspect-ratio:8/5}.ez-o .opt-title{font-size:.9rem;padding:5px 2px 6px}.step-card{padding-top:20px}#step1 .ez-q{margin:14px 0 10px}#step1 .ez-try{margin:10px 0 0;padding:9px 12px}.gd.ez-g{min-height:114px;padding-right:106px}.tk{width:112px;bottom:-6px;right:-12px}.ez-r{padding-right:124px!important}.ez-r .tk{right:6px;bottom:0}.gd.ez-g .gd-b{font-size:.9rem;padding:10px 12px}}
 .ez-q{clear:both}#step1 .ez-q{white-space:nowrap}#step2 .z-key{margin-top:4px}
 .ez-upd{font-size:.78rem;color:#8a5a2b;text-align:center;margin:10px 0 0}.ez-new span{color:#6b4a2a;background:#f7ecd6;border-color:#e3cda0}
 /* 2026-12-23 上部ヘッダー用の header{} がメニューにも効いて高さが3倍になっていた。幅の 100vw は横にずれるため、ほかのページと同じ形にそろえる */
@@ -393,7 +393,7 @@
 
   <!-- STEP 1：いまの気分から入る（2026-12-24 案） -->
   <div class="step-card active" id="step1">
-    <div class="gd ez-g"><p class="gd-b"><b>こんにちは！</b><br>最近、肌のことで<br>気になることある？</p><img src="/img/diag/guide.jpg" alt="" width="508" height="536"></div>
+    <div class="gd ez-g" data-l="hello"><p class="gd-b"><b>こんにちは！</b><br>最近、肌のことで<br>気になることある？</p><span class="tk" aria-hidden="true"></span></div>
     <div class="step-q ez-q">いちばん近いものを、ひとつだけ</div>
     <div class="options-grid cols2 ez-grid">
       <button class="opt-btn ez-o" style="--c:#f3bcc4" onclick="selectOpt(1,'pore',event)"><img class="ez-i" src="/img/diag/w_pore.jpg" alt="" width="400" height="400"><span class="opt-title">毛穴の目立ち</span></button>
@@ -408,7 +408,7 @@
 
   <!-- STEP 2 -->
   <div class="step-card" id="step2">
-    <div class="gd ez-g"><p class="gd-b" id="say2"></p><img src="/img/diag/guide.jpg" alt="" width="508" height="536"></div>
+    <div class="gd ez-g" id="g2" data-l="pore"><p class="gd-b" id="say2"></p><span class="tk" aria-hidden="true"></span></div>
     <div class="step-q ez-q">ふだんの肌に近いのは？</div>
     <button type="button" class="help-btn ez-help" onclick="openHelp()"><b>よく分からない</b><span>3つの質問で、いっしょに確かめる</span></button>
     <p class="z-key"><span class="k-oil">テカる所</span><span class="k-dry">つっぱる・乾く所</span><span class="k-red">反応しやすい所</span></p>
@@ -424,8 +424,8 @@
   </div>
 
   <div class="step-card" id="stepH">
-    <div class="step-num">肌を知る</div>
-    <div class="step-q">自分の肌を確かめる</div>
+    <div class="gd ez-g" data-l="help"><p class="gd-b">だいじょうぶ！<br>いっしょに<br>確かめてみよう</p><span class="tk" aria-hidden="true"></span></div>
+    <div class="step-q ez-q">自分の肌を確かめる</div>
     <div class="h-prev" id="hPrev" hidden></div>
     <video class="h-med" id="hVid" muted loop playsinline preload="none" poster="/img/diag/poster.jpg" src="/img/diag/wash.mp4" aria-label="洗顔後にタオルで軽くおさえ、何もつけずに30分待ち、鏡で見てさわるまでの動画"></video>
     <p class="h-ai">AIで作成した映像です</p>
@@ -440,7 +440,7 @@
 
   <!-- STEP 3 -->
   <div class="step-card" id="step3">
-    <div class="gd ez-g"><p class="gd-b">教えてくれて、<br>ありがとう！<br>もう半分まで来たよ</p><img src="/img/diag/guide.jpg" alt="" width="508" height="536"></div>
+    <div class="gd ez-g" data-l="half"><p class="gd-b">教えてくれて、<br>ありがとう！<br>もう半分まで来たよ</p><span class="tk" aria-hidden="true"></span></div>
     <div class="step-q ez-q">えらぶなら、どれが好み？</div>
     <div class="options-grid cols2">
       <button class="opt-btn" onclick="selectOpt(3,'ingredient',event)"><span class="opt-icon">🧪</span><span class="opt-title">成分・効果重視</span><span class="opt-desc">配合成分・濃度・エビデンスを確認して選ぶ</span></button>
@@ -455,7 +455,7 @@
 
   <!-- STEP 4 -->
   <div class="step-card" id="step4">
-    <div class="gd ez-g"><p class="gd-b">これで最後！<br>むりのない金額で<br>だいじょうぶ</p><img src="/img/diag/guide.jpg" alt="" width="508" height="536"></div>
+    <div class="gd ez-g" data-l="last"><p class="gd-b">これで最後！<br>むりのない金額で<br>だいじょうぶ</p><span class="tk" aria-hidden="true"></span></div>
     <div class="step-q ez-q">1つ買うなら、いくらくらい？</div>
     <div class="options-grid cols1">
       <button class="opt-btn" onclick="selectOpt(4,'under1500',event)"><span class="opt-title">〜1,500円</span><span class="opt-desc">ドラッグストアで気軽に</span></button>
@@ -468,6 +468,7 @@
 
   <!-- RESULT -->
   <div id="result">
+    <div class="gd ez-g ez-r" data-l="result"><p class="gd-b">おつかれさま！<br>合いそうなものを<br>選んだよ。見てみてね</p><span class="tk" aria-hidden="true"></span></div>
     <div class="result-hero">
       <h2 id="resultTitle">診断結果</h2>
       <p id="resultDesc"></p>
@@ -620,14 +621,27 @@ function selectOpt(step, value, e) {
   answers[keys[step]] = value;
   document.querySelectorAll(`#step${step} .opt-btn`).forEach(b => b.classList.remove('selected'));
   e.currentTarget.classList.add('selected');
-  if (step === 1) document.getElementById('say2').innerHTML = SAY[value];
+  if (step === 1) { document.getElementById('say2').innerHTML = SAY[value]; document.getElementById('g2').dataset.l = value; }
   clearTimeout(window.__adv); window.__adv = setTimeout(() => step === 4 ? showResult() : nextStep(step + 1), 280);
+}
+// 案内役の口パク（2026-12-24）：読みの母音で口の絵を入れ替える。0=笑顔 1=とじる 2=い・え 3=う・お 4=まばたき
+const YOMI = { hello:'こんにちは、さいきん、はだのことで、きになることある', pore:'けあな、かがみでみるときになるよね。つぎは、はだのことをおしえて', acne:'くりかえすと、しんどいよね。つぎは、はだのことをおしえて', spot:'ふときづくと、きになるよね。つぎは、はだのことをおしえて', wrinkle:'わらったあとのせん、きになるよね。つぎは、はだのことをおしえて', dry:'ふゆは、とくにきになるよね。つぎは、はだのことをおしえて', redness:'あかみって、かくすのもたいへんだよね。つぎは、はだのことをおしえて', try:'ためすの、だいかんげい。つぎは、はだのことをおしえて', half:'おしえてくれて、ありがとう。もうはんぶんまできたよ', last:'これでさいご。むりのないきんがくで、だいじょうぶ', help:'だいじょうぶ。いっしょに、たしかめてみよう', result:'おつかれさま。あいそうなものをえらんだよ。みてみてね' };
+const mouthOf = c => 'あかさたなはまやらわがざだばぱゃ'.includes(c) ? 0 : 'いきしちにひみりぎじびぴえけせてねへめれげぜでべぺ'.includes(c) ? 2 : 'うくすつぬふむゆるぐずぶぷおこそとのほもよろをごぞどぼぽゅょ'.includes(c) ? 3 : 1;
+let talkT = 0;
+function talk(box) {
+  clearTimeout(talkT); document.querySelectorAll('.tk').forEach(t => t.style.backgroundPosition = '0 0');
+  const el = box && box.querySelector('.tk'); if (!el || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const set = n => el.style.backgroundPosition = n * 25 + '% 0', y = YOMI[box.dataset.l] || ''; let i = 0;
+  const rest = () => { set(0); let k = 0; const b = () => { if (k++ > 4) return; talkT = setTimeout(() => { set(4); talkT = setTimeout(() => { set(0); b(); }, 130); }, 1800 + k * 700); }; b(); };
+  const go = () => { if (i >= y.length) return rest(); const c = y[i++]; set(mouthOf(c)); talkT = setTimeout(go, '、。'.includes(c) ? 260 : 112); };
+  talkT = setTimeout(go, 350);
 }
 // 案内役のひとこと（気持ちに寄りそうだけ。効果や診断は書かない）
 const SAY = { pore:'毛穴、鏡で見ると<br>気になるよね。<br>次は、肌のことを教えて', acne:'くり返すと、<br>しんどいよね。<br>次は、肌のことを教えて', spot:'ふと気づくと、<br>気になるよね。<br>次は、肌のことを教えて', wrinkle:'笑ったあとの線、<br>気になるよね。<br>次は、肌のことを教えて', dry:'冬は、とくに<br>気になるよね。<br>次は、肌のことを教えて', redness:'赤みって、かくすのも<br>大変だよね。<br>次は、肌のことを教えて' };
-function tryIt(e) { answers.concern = 'dry'; document.querySelectorAll('#step1 .opt-btn').forEach(b => b.classList.remove('selected')); document.getElementById('say2').innerHTML = 'ためすの、大歓迎！<br>次は、肌のことを教えて'; nextStep(2); }
+function tryIt(e) { answers.concern = 'dry'; document.getElementById('g2').dataset.l = 'try'; document.querySelectorAll('#step1 .opt-btn').forEach(b => b.classList.remove('selected')); document.getElementById('say2').innerHTML = 'ためすの、大歓迎！<br>次は、肌のことを教えて'; nextStep(2); }
 
 function nextStep(n) {
+  talk(document.querySelector(`#step${n} .ez-g`));
   document.querySelectorAll('.step-card').forEach(c => c.classList.remove('active'));
   document.getElementById(`step${n}`).classList.add('active');
   const pct = (n / 4) * 100;
@@ -652,12 +666,12 @@ function hJudge(a){
   return['dry','大きなかたよりのない肌です。6つの中では、冬に乾きやすい人向けの乾燥肌がいちばん近い目安です。'];
 }
 /* 使われた回数だけを数える。選んだ答え・結果は送らない（プライバシーポリシーの説明どおり・2026-12-24） */
-function openHelp(){trackEvent('help_open',{event_category:'skindiag'});document.querySelectorAll('.step-card').forEach(c=>c.classList.remove('active'));document.getElementById('stepH').classList.add('active');
+function openHelp(){talk(document.querySelector('#stepH .ez-g'));trackEvent('help_open',{event_category:'skindiag'});document.querySelectorAll('.step-card').forEach(c=>c.classList.remove('active'));document.getElementById('stepH').classList.add('active');
   let p=null;try{p=JSON.parse(localStorage.getItem('glow_skin_check')||'null')}catch(e){}
   const el=document.getElementById('hPrev');if(p&&HN[p.t]){const d=Math.floor((Date.now()-p.d)/864e5);el.hidden=false;el.textContent='前回（'+new Date(p.d).toLocaleDateString('ja-JP')+'・'+(d?d+'日前':'今日')+'）は「'+HN[p.t]+'」でした。変わったかどうか、確かめてみましょう。';el.dataset.t=p.t}
   const v=document.getElementById('hVid');if(matchMedia('(prefers-reduced-motion:reduce)').matches)v.controls=true;else{const q=v.play();if(q)q.catch(()=>{v.controls=true})}
   window.scrollTo({top:0})}
-function closeHelp(){document.getElementById('hVid').pause();document.getElementById('stepH').classList.remove('active');document.getElementById('step2').classList.add('active');window.scrollTo({top:0})}
+function closeHelp(){talk(document.getElementById('g2'));document.getElementById('hVid').pause();document.getElementById('stepH').classList.remove('active');document.getElementById('step2').classList.add('active');window.scrollTo({top:0})}
 document.querySelectorAll('.h-q button').forEach(b=>b.addEventListener('click',()=>{const q=b.closest('.h-q');q.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hA[q.dataset.q]=b.dataset.v;
   if(!(hA.tight&&hA.noon&&hA.sting))return;const[t,why]=hJudge(hA),pv=document.getElementById('hPrev'),r=document.getElementById('hRes');
   const cmp=pv.hidden?'':'<p class="h-cmp">前回：'+HN[pv.dataset.t]+' → 今回：'+HN[t]+(pv.dataset.t===t?'（変わりなし）':'（変化あり）')+'</p>';
@@ -726,7 +740,7 @@ function pimgHtml(id, b, rank, ctx) {
 }
 function showResult() {
   document.querySelectorAll('.step-card').forEach(c => c.classList.remove('active'));
-  document.getElementById('progressWrap').style.display = 'none';
+  document.getElementById('progressWrap').style.display = 'none'; talk(document.querySelector('#result .ez-g'));
 
   const { skin, concern, pref, budget } = answers;
 
@@ -976,11 +990,12 @@ function resetDiagnosis() {
   document.getElementById('progressFill').style.width = '25%';
   document.getElementById('progressLabel').textContent = 'あと4つ';
   document.querySelectorAll('.step-card').forEach(c => c.classList.remove('active'));
-  document.getElementById('step1').classList.add('active');
+  document.getElementById('step1').classList.add('active'); talk(document.querySelector('#step1 .ez-g'));
   gtag('event', 'diagnosis_retry', { event_category: 'skindiag', event_label: 'もう一度診断' });
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
+<script>talk(document.querySelector('#step1 .ez-g'));</script>
 <div class="share-toast" id="shareToast"></div>
 <footer class="gfoot"><div class="gfoot-in">
 <div class="gfoot-brand">✦ Glow</div>
