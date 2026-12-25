@@ -96,6 +96,15 @@
     "https://www.ayura.co.jp/products/item/74012/",
     "https://www.ayura.co.jp/products/item/74019/"
    ]
+  },
+  "bioderma": {
+   "text": "香料やサリチル酸を含むシリーズもあります。敏感肌の人は、香料なしの「サンシビオ」を選んでください。",
+   "urls": [
+    "https://www.bioderma.jp/products/sebium-lotion",
+    "https://www.bioderma.jp/products/hydrabio-essence-lotion",
+    "https://www.bioderma.jp/products/sensibio-lotion"
+   ],
+   "checked": "2026-12-25"
   }
  }
 }
