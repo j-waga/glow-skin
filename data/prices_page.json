@@ -1,8 +1,8 @@
 {
  "schema": "glow-prices-page-1",
- "generated_at": "2026-12-24T11:12:00+09:00",
- "prev_at": "2026-12-17T11:12:00+09:00",
- "source": "n8n CSV原本 rakuten_20261224_1101.csv / yahoo_20261224_1112.csv（値段帳ページ専用。診断は読まない）",
+ "generated_at": "2026-12-31T11:12:00+09:00",
+ "prev_at": "2026-12-24T11:12:00+09:00",
+ "source": "n8n CSV原本 rakuten_20261231_1101.csv / yahoo_20261231_1112.csv（値段帳ページ専用。診断は読まない）",
  "items": {
   "cosrx": {
    "live": {
@@ -36,7 +36,7 @@
   },
   "sofina_ip": {
    "live": {
-    "product": "【花王認定ショップ】ソフィーナ iP ベースケア セラム (土台美容液) レフィル(90g) 本体(90g) レフィル(180g) SOFINA iP 美容液…",
+    "product": "◆初売！最大2000円OFF&5点で5%OFF◆【花王認定ショップ】ソフィーナ iP ベースケア セラム (土台美容液) レフィル(90g) 本体(90g) …",
     "media": "楽天",
     "total": 2970,
     "shop": "シャン コスメディア楽天市場店",
@@ -48,27 +48,27 @@
    "live": {
     "product": "MUJI 無印良品 化粧水 敏感肌用 高保湿 300mL 83434991",
     "media": "Yahoo!",
-    "total": 1472,
+    "total": 1473,
     "shop": "雑貨屋MelloMellow",
-    "prev": 1471
+    "prev": 1472
    }
   },
   "muji_age": {
    "live": {
     "product": "MUJI 無印良品 エイジングケア化粧水 300mL 83451141",
     "media": "Yahoo!",
-    "total": 3070,
+    "total": 2994,
     "shop": "雑貨屋MelloMellow",
-    "prev": 3069
+    "prev": 3070
    }
   },
   "muji_clear": {
    "live": {
     "product": "MUJI 無印良品 薬用クリアケア化粧水 300mL OAQ16A4S 83924430",
     "media": "Yahoo!",
-    "total": 2336,
+    "total": 2337,
     "shop": "雑貨屋MelloMellow",
-    "prev": 2334
+    "prev": 2336
    }
   },
   "laneige": {
@@ -88,8 +88,7 @@
     "total": 3495,
     "shop": "ダイキ楽天市場店",
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00u1ixm.g1h9q7d6.g00u1ixm.g1h9r081/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdaikisone%2Fobagi9921%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdaikisone%2Fi%2F10012513%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "prev": 3069,
-    "prev_note": "前回はYahoo!の価格でした"
+    "prev": 3495
    }
   },
   "pola": {
@@ -98,17 +97,16 @@
     "media": "Yahoo!",
     "total": 8880,
     "shop": "プライスラボ ヤフー店",
-    "prev": 9468,
-    "prev_note": "前回は楽天の価格でした"
+    "prev": 8880
    }
   },
   "curel": {
    "live": {
-    "product": "キュレル 潤浸保湿 化粧水III とてもしっとり 150ml",
+    "product": "キュレル 潤浸保湿 化粧水III とてもしっとり １５０ｍＬ(M)",
     "media": "Yahoo!",
-    "total": 1880,
-    "shop": "セラフィーネット Yahoo!ショッピング店",
-    "prev": 1922,
+    "total": 1879,
+    "shop": "ウェルパークヤフーショッピング店",
+    "prev": 1880,
     "prev_note": "安い店が入れ替わりました"
    }
   },
@@ -124,12 +122,12 @@
   },
   "anua": {
    "live": {
-    "product": "[Anua] アヌア ドクダミ 77% 鎮静トナー 250ml / 水分鎮静 トラブル鎮静 [送料無料]",
+    "product": "ANUA アヌア ドクダミ 77スージングトナー 250ml",
     "media": "楽天",
     "total": 2480,
-    "shop": "faceblingday楽天市場店",
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00trrfm.g1h9qa59.g00trrfm.g1h9r74d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ffaceblingday%2F20241227%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ffaceblingday%2Fi%2F10001456%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "prev": 2280,
+    "shop": "RUSION 楽天市場店",
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00tsj3m.g1h9q920.g00tsj3m.g1h9r20d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frusion%2Fsdth_x00128st0h%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Frusion%2Fi%2F10007605%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
+    "prev": 2480,
     "prev_note": "安い店が入れ替わりました"
    }
   },
@@ -166,13 +164,12 @@
   },
   "chifure": {
    "live": {
-    "product": "ちふれ(CHIFURE)保湿化粧水 180mL さっぱりタイプ 保湿化粧水 ヒアルロン酸配合 脂性肌",
-    "media": "楽天",
-    "total": 1035,
-    "shop": "LifeForest",
-    "url": "https://hb.afl.rakuten.co.jp/hgc/g00uxl2m.g1h9q178.g00uxl2m.g1h9rd2d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flifeforest%2F20261221131227_187_be2d%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flifeforest%2Fi%2F10095419%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "prev": 660,
-    "prev_note": "前回は送料別の価格でした"
+    "product": "【送料無料】 ちふれ 保湿化粧水 さっぱり 180ml",
+    "media": "Yahoo!",
+    "total": 900,
+    "shop": "Goodsaniaマック土居店2ndstore",
+    "prev": 1035,
+    "prev_note": "前回は楽天の価格でした"
    }
   },
   "hadalabo": {
@@ -192,7 +189,7 @@
     "total": 7230,
     "shop": "おしゃれcafe楽天市場店",
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00quiom.g1h9qdbd.g00quiom.g1h9r332/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fosharecafe%2F6047733%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fosharecafe%2Fi%2F10085420%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "prev": 7120
+    "prev": 7230
    }
   },
   "minon": {
@@ -207,11 +204,12 @@
   },
   "transino": {
    "live": {
-    "product": "【医薬部外品】トランシーノ 薬用 ブライトニングクリアローション 150ml",
+    "product": "トランシーノ 薬用ブライトニングクリアローション 150mL 化粧水 スキンケア 第一三共ヘルスケア TRANSINO 薬用美白 シミ予防",
     "media": "Yahoo!",
-    "total": 2811,
-    "shop": "くすりのレデイハートショップnice",
-    "prev": 2811
+    "total": 2579,
+    "shop": "杏林堂ヤフーショップ",
+    "prev": 2811,
+    "prev_note": "安い店が入れ替わりました"
    }
   },
   "arouge": {
@@ -231,8 +229,7 @@
     "total": 3570,
     "shop": "ファンシーコスメ",
     "url": "https://hb.afl.rakuten.co.jp/hgc/g00tnwtm.g1h9q24c.g00tnwtm.g1h9r74c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ffancylifecosme%2F4547410479720%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ffancylifecosme%2Fi%2F10002029%2F&rafcid=wsc_i_is_41e39a6b-2760-4f7f-bf91-697ceeb1a4f2",
-    "prev": 3570,
-    "prev_note": "安い店が入れ替わりました"
+    "prev": 3570
    }
   },
   "sulwhasoo": {
